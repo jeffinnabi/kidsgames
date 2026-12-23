@@ -669,7 +669,7 @@ let tEl,tT;function toast(m,ms=1500){if(tEl)tEl.remove();clearTimeout(tT);tEl=el
 
 /* canvas that follows its box */
 function fit(cv,cb,mx=2){const go=()=>{const r=cv.getBoundingClientRect(),d=Math.min(mx,devicePixelRatio||1);if(!r.width||!r.height)return;cv.width=Math.round(r.width*d);cv.height=Math.round(r.height*d);cb&&cb(r.width,r.height,d)};const o=new ResizeObserver(go);o.observe(cv);go();return()=>o.disconnect()}
-function loop(fn){let last=performance.now(),id,run=true;const f=t=>{if(!run)return;const dt=Math.min(.05,Math.max(0,(t-last)/1000));last=t;fn(dt);if(run)id=requestAnimationFrame(f)};id=requestAnimationFrame(f);return()=>{run=false;cancelAnimationFrame(id)}}
+function loop(fn){let last=performance.now(),id,run=true,errs=0;const f=t=>{if(!run)return;id=requestAnimationFrame(f);const dt=Math.min(.05,Math.max(0,(t-last)/1000));last=t;try{fn(dt)}catch(e){if(errs++<5)console.error('frame error',e&&e.stack||e)}};id=requestAnimationFrame(f);return()=>{run=false;cancelAnimationFrame(id)}}
 
 const setT=(e,t)=>{if(e._t!==t){e._t=t;e.textContent=t}};
 /* iPad Safari drops taps when the page is changing or another finger is down, so buttons answer the finger directly */
@@ -688,7 +688,7 @@ function showPlayers(){clear();tint('#ffc730');const s=el(`<div class="players">
  db.players.forEach(p=>{const b=el(`<button class="seat"><span class="av">${p.av}</span><span class="n"></span></button>`);b.querySelector('.n').textContent=p.name;b.onclick=()=>{db.cur=p.id;save();sfx.good();showStreet()};r.append(b)});
  if(db.players.length<6){const a=el(`<button class="seat add"><span class="av">+</span><span>New player</span></button>`);a.onclick=()=>editPlayer();r.append(a)}
  if(db.players.length){const e=el(`<button class="btn plain">Change a player</button>`);let on=false;e.onclick=()=>{on=!on;e.textContent=on?'Now tap a player':'Change a player';r.querySelectorAll('.seat:not(.add)').forEach((b,i)=>b.onclick=on?()=>editPlayer(db.players[i]):()=>{db.cur=db.players[i].id;save();showStreet()})};s.append(e)}
- s.append(fsBtn(1));s.append(el('<small style="opacity:.6">Version 50</small>'));app.append(s)}
+ s.append(fsBtn(1));s.append(el('<small style="opacity:.6">Version 51</small>'));app.append(s)}
 const AVS=['🦊','🐼','🦄','🐯','🐸','🐙','🦖','🐱','🐶','🦋','🐲','🤖','🐵','🦁','🐧','🐰','👾','🦈'];
 function editPlayer(p){clear();let av=p?p.av:pick(AVS.filter(a=>!db.players.some(q=>q.av===a)));
  const s=el(`<form class="players"><h1>${p?'Change player':'Pick your animal'}</h1><div class="avs"></div><input class="name" maxlength="12" placeholder="Type a nickname" aria-label="Nickname" autocomplete="off" autocorrect="off"><div class="row"><button type="button" class="btn plain bk">Back</button><button type="submit" class="btn go">${p?'Save':"Let's play"}</button></div></form>`);
@@ -10325,7 +10325,7 @@ function drawBaron(L,G,X,Y,Z,yaw,t,s={}){const R=M4.t(X,Y,Z,yaw,0,s.dizzy?Math.s
 KD.drawMist=drawMist;KD.drawThorn=drawThorn;KD.drawBat=drawBat;KD.drawBaron=drawBaron;
 
 /* ---------- pickups and objects ---------- */
-const SEEDC={1:'#ffe14a',5:'#ff9a3c',10:'#ff5fa8'};KD.SEEDC=SEEDC;
+const SEEDC={1:'#ffe14a',2:'#b8f04a',5:'#ff9a3c',10:'#ff5fa8'};KD.SEEDC=SEEDC;
 function drawSeed(L,G,X,Y,Z,v,t){const s=v===1?.32:v===5?.42:.55,R=M4.t(X,Y+Math.sin(t*3+X)*.12,Z,t*2+X,0,0,s);L.push(['lb',M4.mul(R,M4.t(0,.5,0,0,0,0,1,1.4,1)),mc(SEEDC[v]),.55],['cone',M4.mul(R,M4.t(0,1.25,0,0,0,0,.35,.6,.35)),mc(SEEDC[v]),.55],['lb',M4.mul(R,M4.t(.35,1.35,0,0,0,.8,.45,.12,.25)),mc('#5fd06a'),.2],['lb',M4.mul(R,M4.t(-.18,.75,.32,0,0,0,.2,.3,.1)),mc('#ffffff'),.9])}
 function drawLantern(L,G,X,Y,Z,lit,t){L.push(['lcy',M4.t(X,Y+1.6,Z,0,0,0,.22,3.2,.22),mc('#5a3a6a'),0],['box',M4.t(X,Y+3.2,Z+.5,0,0,0,.14,.14,1.1),mc('#5a3a6a'),0],['lcy',M4.t(X,Y+3.05,Z+1,0,0,0,.05,.3,.05),mc('#2a2a32'),0]);const sw=Math.sin(t*1.5+X)*.08,LM=M4.t(X,Y+2.3,Z+1,0,sw,0);
  L.push(['ball',M4.mul(LM,M4.t(0,0,0,0,0,0,1,1.25,1)),mc(lit?'#ffd06a':'#6a6478'),lit?.85:0],['lcy',M4.mul(LM,M4.t(0,.68,0,0,0,0,.6,.14,.6)),mc('#c9283f'),0],['lcy',M4.mul(LM,M4.t(0,-.68,0,0,0,0,.6,.14,.6)),mc('#c9283f'),0]);for(let i=0;i<4;i++)L.push(['lcy',M4.mul(LM,M4.t(0,0,0,i*.785,0,0,1.02,1.15,.04)),mc(lit?'#ff8a2a':'#4a4458'),lit?.4:0]);
@@ -10643,7 +10643,7 @@ function kdPlay(root,api,li,onDone){const SV=api.d.kd,LV=KD.build(li),cv=el('<ca
  const sCollect=v=>{tone(v>=10?1320:v>=5?1100:900,0,.08,'square',.04);tone(v>=10?1760:1400,.06,.1,'square',.035)},sJump=()=>tone(380,0,.12,'sine',.07,720),sLand=()=>tone(120,0,.08,'triangle',.06,80),sFlame=()=>{for(let i=0;i<5;i++)tone(140+R()*80,i*.05,.08,'sawtooth',.03,80)},sSpin=()=>tone(300,0,.25,'triangle',.06,900),sHit=()=>tone(220,0,.18,'square',.08,90);
  const sBoom=big=>{tone(big?110:150,0,.35,'sine',.22,35);tone(big?70:90,0,.25,'square',.08,40);typeof burst==='function'&&burst(big?500:900,big?.3:.18,big?.16:.11);tone(880,.02,.12,'square',.04,1760)};
  /* ---------- particles ---------- */
- const PS=[];const part=o=>{if(PS.length<420)PS.push(Object.assign({vx:0,vy:0,vz:0,life:1,max:1,s:.2,c:'#ffffff',gl:1,gr:0,grow:0,k:'lb',bounce:0,rot:0},o))};
+ const PS=[];const part=o=>{if(o.c==null)delete o.c;if(PS.length<420)PS.push(Object.assign({vx:0,vy:0,vz:0,life:1,max:1,s:.2,c:'#ffffff',gl:1,gr:0,grow:0,k:'lb',bounce:0,rot:0},o))};
  const sparkle=(px,py,pz,c,n=10)=>{for(let i=0;i<n;i++){const a=R()*TAU,u=R()*2;part({x:px,y:py,z:pz,vx:Math.cos(a)*3*u,vy:2+R()*3,vz:Math.sin(a)*3*u,life:.7,max:.7,s:.12+R()*.1,c,gr:6})}};
  const dust=(px,py,pz,n=6)=>{for(let i=0;i<n;i++){const a=R()*TAU;part({x:px,y:py+.1,z:pz,vx:Math.cos(a)*2.5,vy:.6+R(),vz:Math.sin(a)*2.5,life:.5,max:.5,s:.25,c:'#ffffff',gl:.2,grow:1.5})}};
  const COLS={mist:['#b8b0d8','#d8d2f0','#5a4a80'],thorn:['#3f8a4a','#ffcc4a','#ff8a2a'],crab:['#ff5a4a','#ffb08a','#ffffff'],bat:['#6a5a9a','#c8b8f0','#ffee66'],spit:['#b048d0','#ffd23f','#3faa4a'],ram:['#f4ecd8','#c8a070','#ffd23f']};
@@ -10706,7 +10706,7 @@ function kdPlay(root,api,li,onDone){const SV=api.d.kd,LV=KD.build(li),cv=el('<ca
    P.sq+=(0-P.sq)*Math.min(1,dt*10);if(P.hurt>0)P.hurt-=dt;
    if(P.breath>0){P.breath-=dt;const mx2=P.x+Math.sin(P.yaw)*1.2,mz2=P.z+Math.cos(P.yaw)*1.2;for(let i=0;i<3;i++){const sp2=7+R()*3,a=P.yaw+(R()-.5)*.35;part({x:mx2,y:P.y+1.15,z:mz2,vx:Math.sin(a)*sp2+P.vx,vy:(R()-.3)*1.5,vz:Math.cos(a)*sp2+P.vz,life:.4,max:.4,s:.22,c:R()<.5?'#ffd23f':'#ff7a1f',grow:2.2})}flameHits()}
    if(P.blinkT===undefined)P.blinkT=2;P.blinkT-=dt;P.blink=P.blinkT<.12;if(P.blinkT<0)P.blinkT=2+R()*3;
-   for(const s of SEEDS){if(s.got)continue;if(s.pop>0){s.pop-=dt;if(s.sy!=null){s.sy+=s.vy*dt;s.vy-=16*dt;if(s.sy<s.y)s.sy=s.y}continue}s.sy=null;const d=Math.hypot(P.x-s.x,P.z-s.z),dy=Math.abs(P.y+.6-s.y);if(d<1.2&&dy<1.5){s.got=1;seeds+=s.v;sCollect(s.v);sparkle(s.x,s.y,s.z,KD.SEEDC[s.v],8)}else if(d<3.4&&dy<2.2){s.x+=(P.x-s.x)*dt*4;s.z+=(P.z-s.z)*dt*4;s.y+=(P.y+.6-s.y)*dt*4}}
+   for(const s of SEEDS){if(s.got)continue;if(s.pop>0){s.pop-=dt;if(s.sy!=null){s.sy+=s.vy*dt;s.vy-=16*dt;if(s.sy<s.y)s.sy=s.y}continue}s.sy=null;const d=Math.hypot(P.x-s.x,P.z-s.z),dy=Math.abs(P.y+.6-s.y);if(d<1.2&&dy<1.5){s.got=1;seeds+=s.v;sCollect(s.v);sparkle(s.x,s.y,s.z,KD.SEEDC[s.v]||'#ffe14a',8)}else if(d<3.4&&dy<2.2){s.x+=(P.x-s.x)*dt*4;s.z+=(P.z-s.z)*dt*4;s.y+=(P.y+.6-s.y)*dt*4}}
    for(const b of BER)if(!b.got&&Math.hypot(P.x-b.x,P.z-b.z)<1.3&&Math.abs(P.y-b.y)<1.6){b.got=1;if(P.hearts<4)P.hearts++;tone(700,0,.1,'sine',.07,1100);tone(1000,.08,.15,'sine',.06,1500);sparkle(b.x,b.y+.6,b.z,'#ff3f6a',10)}
    if(!FE.got&&Math.hypot(P.x-FE.x,P.z-FE.z)<1.5&&Math.abs(P.y-FE.y)<2.2){FE.got=1;sfx.win();sparkle(FE.x,FE.y+1,FE.z,'#ffd23f',30);say('You found the Golden Feather! Wow!',3)}
    for(const e of EGGS)if(!e.got&&Math.hypot(P.x-e.x,P.z-e.z)<1.4&&Math.abs(P.y-e.y)<2){e.got=1;sfx.win();typeof confetti==='function'&&confetti(70);sparkle(e.x,e.y+1,e.z,'#fff6e0',30);const n=EGGS.filter(q=>q.got).length;say(`A hidden Star Egg! ${n} of 3 on this isle.`,3);const all=SV.eggs[LV.id]||(SV.eggs[LV.id]=[]);if(!all.includes(e.i)){all.push(e.i);save();const tot=Object.values(SV.eggs).reduce((a,v)=>a+v.length,0);const sk=KD.SKINS.find(s=>s.need===tot);if(sk)say(`New dragon colors unlocked: ${sk.n}! Change them on the isle map.`,4)}}
@@ -10768,7 +10768,7 @@ function kdPlay(root,api,li,onDone){const SV=api.d.kd,LV=KD.build(li),cv=el('<ca
  const near=(px,pz,r=70)=>{const dx=px-CAM[0],dz=pz-CAM[2];return dx*dx+dz*dz<r*r};
  function draw(){cam();g.F=hx3(LV.fog);g.R=LV.fogR;g.V=VW;g.E=CAM;g.begin(cv.width,cv.height);if(MESH)g.stat(MESH);const L=[],G=[];
   for(const p of PL)if(p.mv&&MOD){if(!p.o)p.o=g.place('platform-grass-large-round',p.cx,p.y-.5,p.cz,0,p.r/2.5,1);p.o.position.set(p.cx,p.y-.5,p.cz)}else if(p.mv&&near(p.cx,p.cz,110)){L.push(['lcy',M4.t(p.cx,p.y-.4,p.cz,0,0,0,p.r*2,.8,p.r*2),mc('#ffd06a'),0],['lcy',M4.t(p.cx,p.y-.02,p.cz,0,0,0,p.r*2-.2,.06,p.r*2-.2),mc('#ff8fc8'),.2],['cone',M4.t(p.cx,p.y-1.5,p.cz,0,Math.PI,0,p.r*1.5,1.5,p.r*1.5),mc('#c8a8e8'),0])}
-  for(const s of SEEDS)if(!s.got&&near(s.x,s.z,58)){if(MOD){const e=g.dyn(s,s.v===1?'Gem_Green':s.v===5?'Gem_Blue':'Gem_Pink',{mid:1,glow:.35}),sc=s.v===1?.36:s.v===5?.44:.56;e.w.position.set(s.x,(s.sy??s.y)-.5+.55+Math.sin(t*3+s.x)*.12,s.z);e.w.rotation.y=t*2+s.x;e.w.scale.setScalar(sc)}else KD.drawSeed(L,G,s.x,(s.sy??s.y)-.5,s.z,s.v,t)}
+  for(const s of SEEDS)if(!s.got&&near(s.x,s.z,58)){if(MOD){const e=g.dyn(s,s.v<=2?'Gem_Green':s.v<=5?'Gem_Blue':'Gem_Pink',{mid:1,glow:.35}),sc=s.v===1?.36:s.v===2?.4:s.v<=5?.44:.56;e.w.position.set(s.x,(s.sy??s.y)-.5+.55+Math.sin(t*3+s.x)*.12,s.z);e.w.rotation.y=t*2+s.x;e.w.scale.setScalar(sc)}else KD.drawSeed(L,G,s.x,(s.sy??s.y)-.5,s.z,s.v,t)}
   for(const l of LAN)if(near(l.x,l.z,150))KD.drawLantern(L,G,l.x,l.y,l.z,l.lit,t);
   if(!FE.got&&near(FE.x,FE.z,150))KD.drawFeather(L,G,FE.x,FE.y,FE.z,t);
   for(const e of EGGS)if(!e.got&&near(e.x,e.z,70))KD.drawEgg(L,G,e.x,e.y,e.z,t);
