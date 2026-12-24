@@ -688,7 +688,7 @@ function showPlayers(){clear();tint('#ffc730');const s=el(`<div class="players">
  db.players.forEach(p=>{const b=el(`<button class="seat"><span class="av">${p.av}</span><span class="n"></span></button>`);b.querySelector('.n').textContent=p.name;b.onclick=()=>{db.cur=p.id;save();sfx.good();showStreet()};r.append(b)});
  if(db.players.length<6){const a=el(`<button class="seat add"><span class="av">+</span><span>New player</span></button>`);a.onclick=()=>editPlayer();r.append(a)}
  if(db.players.length){const e=el(`<button class="btn plain">Change a player</button>`);let on=false;e.onclick=()=>{on=!on;e.textContent=on?'Now tap a player':'Change a player';r.querySelectorAll('.seat:not(.add)').forEach((b,i)=>b.onclick=on?()=>editPlayer(db.players[i]):()=>{db.cur=db.players[i].id;save();showStreet()})};s.append(e)}
- s.append(fsBtn(1));s.append(el('<small style="opacity:.6">Version 54</small>'));app.append(s)}
+ s.append(fsBtn(1));s.append(el('<small style="opacity:.6">Version 55</small>'));app.append(s)}
 const AVS=['🦊','🐼','🦄','🐯','🐸','🐙','🦖','🐱','🐶','🦋','🐲','🤖','🐵','🦁','🐧','🐰','👾','🦈'];
 function editPlayer(p){clear();let av=p?p.av:pick(AVS.filter(a=>!db.players.some(q=>q.av===a)));
  const s=el(`<form class="players"><h1>${p?'Change player':'Pick your animal'}</h1><div class="avs"></div><input class="name" maxlength="12" placeholder="Type a nickname" aria-label="Nickname" autocomplete="off" autocorrect="off"><div class="row"><button type="button" class="btn plain bk">Back</button><button type="submit" class="btn go">${p?'Save':"Let's play"}</button></div></form>`);
@@ -1668,7 +1668,7 @@ const DTPL={
 /* id|name|scientific|zone|length m|diet|template|colors top,belly,pattern,fins|flags|fact
    flags: n=school size, p=pattern/scale, g=glow colour, e=eye colour, r=rough, i=iridescent, R=rare, S=scary giant, L=legend */
 const DSRC=`
-clown|Clownfish|Amphiprion ocellaris|0|.1|Tiny animals and algae|reef|#ff7a1a,#ff9a3a,#ffffff,#ff7a1a|p=5/2.2|Clownfish live safely inside stinging sea anemones. A coat of slime keeps them from getting stung.
+clown|Clownfish|Amphiprion ocellaris|0|.1|Tiny animals and algae|reef|#ff7a1a,#ff9a3a,#ffffff,#ff7a1a|p=5/3.45|Clownfish live safely inside stinging sea anemones. A coat of slime keeps them from getting stung.
 bluetang|Blue Tang|Paracanthurus hepatus|0|.25|Algae|oval|#1a4ad8,#2a6ae8,#101830,#f2d020|p=12/3 n=5|Blue tangs have a sharp spine near the tail, like a tiny hidden knife, to protect themselves.
 yellowtang|Yellow Tang|Zebrasoma flavescens|0|.2|Algae|oval|#f8d820,#f8e050,#f0d010,#f8d820|n=6|Yellow tangs graze on algae all day, helping keep coral reefs clean.
 moorish|Moorish Idol|Zanclus cornutus|0|.2|Sponges and algae|disc|#f8f0c0,#ffffff,#101010,#f2d040|p=1/3|The Moorish idol has a long white streamer flowing from its back fin.
@@ -1776,9 +1776,9 @@ tuna|Yellowfin Tuna|Thunnus albacares|1|1.8|Fish and squid|torp|#1a3a7a,#d8e0e8,
 bluefin|Atlantic Bluefin Tuna|Thunnus thynnus|1|2.5|Fish and squid|torp|#102a6a,#d0d8e0,#c0c8d0,#203a7a|i=.4 n=3 R|Bluefin tuna are warm-blooded fish that can cross whole oceans.
 mackerel|Atlantic Mackerel|Scomber scombrus|1|.35|Plankton and small fish|slim|#2a6a7a,#e8f0f0,#101820,#2a6a7a|p=8/14 n=14 i=.5|Mackerel swim in huge schools that flash silver in the light.
 sardine|Pacific Sardine|Sardinops sagax|1|.2|Plankton|slim|#3a6a9a,#e8f0f8,#3a6a9a,#3a6a9a|n=16 i=.6|Millions of sardines swirl together in giant bait balls.
-marlin|Blue Marlin|Makaira nigricans|1|4|Tuna and squid|long|#1a3a8a,#e0e8f0,#6a9ae8,#2a4a9a|p=1/10 i=.3 R|Marlins use their long spear-like bill to slash through schools of fish.
+marlin|Blue Marlin|Makaira nigricans|1|4|Tuna and squid|long|#1a3a8a,#e0e8f0,#5a88d8,#2a4a9a|p=1/14 i=.3 R|Marlins use their long spear-like bill to slash through schools of fish.
 swordfish|Swordfish|Xiphias gladius|1|3|Squid and fish|long|#3a3a4a,#c8c8d0,#3a3a4a,#3a3a4a|R|Swordfish can heat up their eyes to see better in cold, deep water.
-sailfish|Sailfish|Istiophorus platypterus|1|3|Small fish|long|#1a3a7a,#d8e0e8,#6a9ae8,#1a3a7a|p=1/12 i=.4|The fastest fish in the sea raises its huge sail-like fin when it hunts.
+sailfish|Sailfish|Istiophorus platypterus|1|3|Small fish|long|#1a3a7a,#d8e0e8,#5a88d8,#1a3a7a|p=1/16 i=.4|The fastest fish in the sea raises its huge sail-like fin when it hunts.
 mahi|Mahi-mahi|Coryphaena hippurus|1|1.2|Flying fish and squid|slim|#3ab870,#f8e050,#2a6af0,#3ab870|p=11/14 i=.5|Mahi-mahi glow green, blue and gold, and their colors fade quickly.
 flyingfish|Flying Fish|Exocoetus volitans|0|.25|Plankton|slim|#2a5aa8,#e8f0f8,#2a5aa8,#9ac0e8|n=6 i=.5|Flying fish spread their wing-like fins and glide above the waves to escape predators.
 mola|Ocean Sunfish|Mola mola|1|3|Jellyfish|sunfish|#8a9aa8,#d8dde0,#8a9aa8,#8a9aa8|R|The heaviest bony fish in the world looks like a giant swimming head.
@@ -1786,7 +1786,7 @@ oceanicwt|Oceanic Whitetip|Carcharhinus longimanus|1|3|Fish and squid|shark|#7a7
 blueshark|Blue Shark|Prionace glauca|1|3|Squid and fish|shark|#2a5ad8,#f0f4f8,#2a5ad8,#2a5ad8||Blue sharks travel thousands of kilometers across the ocean.
 humpback|Humpback Whale|Megaptera novaeangliae|1|15|Krill and small fish|humpback|#2a3038,#e8e8e8,#2a3038,#e8e8e8|S|Male humpbacks sing long songs that can be heard far across the ocean.
 bluewhale|Blue Whale|Balaenoptera musculus|1|25|Krill|whale|#4a5a70,#8a9ab0,#3a4a60,#4a5a70|p=6/2 S|The biggest animal that ever lived. Its heart is as big as a small car.
-orca|Orca|Orcinus orca|1|7|Fish, seals and squid|orca|#101014,#f4f4f4,#f4f4f4,#101014|p=7/1 S|Orcas are actually the biggest kind of dolphin and hunt in family groups.
+orca|Orca|Orcinus orca|1|7|Fish, seals and squid|orca|#101014,#141418,#f4f4f4,#101014|p=7/1 S|Orcas are actually the biggest kind of dolphin and hunt in family groups.
 beluga|Beluga Whale|Delphinapterus leucas|1|4.5|Fish and squid|beluga|#e8ecf0,#f8f8f8,#e8ecf0,#e8ecf0||Belugas are so chatty with their clicks and whistles they are called sea canaries.
 narwhal|Narwhal|Monodon monoceros|1|4.5|Fish and squid|narwhal|#8a8a88,#e8e8e8,#3a3a38,#8a8a88|p=11/14 R|The narwhal's spiral tusk is actually a very long tooth.
 risso|Risso's Dolphin|Grampus griseus|1|3.5|Squid|beluga|#9a9aa0,#e0e0e0,#ffffff,#9a9aa0|p=6/4|Risso's dolphins get covered in white scars from playing and from fighting squid.
@@ -1929,6 +1929,293 @@ kraken|Kraken|Krakenus giganteus|4|30|Ships, in the stories|giantsquid|#5a1a2a,#
 leviathan|Leviathan|Leviathan profundus|4|60|Unknown|whale|#1a1a2a,#2a2a3a,#3a6aff,#1a1a2a|g=#5a8aff p=11/30 e=#80c0ff L|LEGEND. The deepest, largest creature of ancient stories. If you see it, you are a true explorer.
 ghostshark|Ghost Shark|Chimaera phantasma|3|1|Shellfish|rattail|#c8c8d0,#e8e8f0,#a8a8b0,#c8c8d0|i=.5 e=#80c0ff R|Ghost sharks are not true sharks. They have been around for 400 million years.
 `;
+/* ---------- skin: family defaults, then one line per species ---------- */
+const DSKDEF={
+ reef:'sk=0 sc=38 ir=#d8b040 ll=.5 rf=.4 fa=.62 fr=28',oval:'sk=0 sc=64 bp=.45 ir=#e0c060 rf=.45 fa=.62 fr=26',disc:'sk=0 sc=42 bp=.8 ir=#d8b850 fa=.6 fr=30',
+ slim:'sk=0 sc=42 sv=.25 ll=.6 ir=#d0c080 fa=.62 fr=26',torp:'sk=0 sc=90 bp=.35 sv=.7 rf=.25 ir=#b8c4cc ll=.3 cs=1.8',long:'sk=0 sc=80 bp=.35 sv=.6 rf=.28 ir=#c8d0d8 cs=1.6',
+ grouper:'sk=0 sc=32 mo=.3 ir=#c8a050 bp=.9',puffer:'sk=2 sc=9 sp=.5 bp=.6 rf=.35 ir=#40b0a0 pz=.45',porcu:'sk=2 sc=7 bp=.6 rf=.4 ir=#40a070 pz=.45',box:'sk=3 sc=9 bp=1.2 rf=.4 ir=#303030',
+ cat:'sk=2 sc=7 rf=.28 cc=.7 ir=#c8c0a0',angler:'sk=5 sc=20 bp=1.4 rf=.7 ir=#c8d0d8 pz=.38',viper:'sk=2 sc=5 sv=.55 rf=.25 ir=#a8b8c8 pz=.6',dragon:'sk=2 sc=5 rf=.3 cc=.8 ir=#405058 pz=.6',
+ hatchet:'sk=0 sc=22 sv=.95 rf=.12 ir=#d8e0e8 pz=.62 cs=.6',lantern:'sk=0 sc=22 sv=.65 rf=.22 ir=#b8c0d0 pz=.65',fang:'sk=5 sc=24 bp=1.2 rf=.75 ir=#707070',deep:'sk=2 sc=6 rf=.5 ir=#909aa0 pz=.6',
+ rattail:'sk=0 sc=36 bp=.8 ir=#a8b4c0 pz=.62',coel:'sk=0 sc=13 bp=1.5 rf=.55 ir=#40e0c8',sunfish:'sk=2 sc=11 rf=.75 bp=1 ir=#384048',blob:'sk=5 sc=6 bp=.5 rf=.35 cc=.8 ir=#303030',
+ seahorse:'sk=4 sc=16 bp=1 rf=.5 ir=#c8a040',seadragon:'sk=4 sc=16 bp=1 rf=.5 ir=#c89040',pipe:'sk=3 sc=24 bp=.9 ir=#c8a040',eel:'sk=2 sc=5 rf=.18 cc=.9 ir=#e8d890 pz=.42',
+ garden:'sk=2 sc=8 rf=.3 ir=#303030',gulper:'sk=2 sc=4 rf=.3 ir=#202020',oar:'sk=2 sc=3 sv=.85 rf=.12 ir=#c8d0d8 cs=.4',serpent:'sk=0 sc=34 bp=1.5 rf=.35 cc=.6',
+ shark:'sk=1 sc=130 bp=.45 rf=.5 ir=#4a5a50 pu=s pz=.5 cs=.8',hammer:'sk=1 sc=130 bp=.45 rf=.5 ir=#5a6040 pu=s cs=.8',whaleshark:'sk=1 sc=60 bp=.5 rf=.5 ir=#303030 cs=.9',
+ goblin:'sk=1 sc=90 bp=.35 rf=.35 cc=.7 ir=#4060a0 pz=.6',saw:'sk=1 sc=100 bp=.4 rf=.5 ir=#3a3a30 pu=s',thresher:'sk=1 sc=130 bp=.4 rf=.4 ir=#202030 pz=.7 cs=.8',frilled:'sk=1 sc=90 bp=.4 rf=.55 ir=#506050 pz=.55',
+ mega:'sk=1 sc=60 bp=.4 rf=.45 ir=#202020',sleeper:'sk=1 sc=90 bp=.5 rf=.55 ir=#506048 pu=s',ray:'sk=1 sc=70 bp=.5 rf=.45 ir=#605a40 pu=h',manta:'sk=2 sc=5 bp=.3 rf=.35 ir=#202020',
+ flat:'sk=0 sc=40 bp=.6 mo=.4 sp=.3 ir=#808060',dolphin:'sk=2 sc=4 bp=.35 rf=.2 cc=.8 ir=#2a1a10 pz=.7 cs=1.4',orca:'sk=2 sc=4 bp=.3 rf=.2 cc=.8 ir=#1a1a1a pz=.7',
+ humpback:'sk=2 sc=6 bp=.8 rf=.35 cc=.5 ir=#201810 pz=.7',whale:'sk=2 sc=5 bp=.5 rf=.3 cc=.6 ir=#201810 pz=.7',sperm:'sk=2 sc=12 bp=1.2 rf=.5 ir=#201810 pz=.7',beluga:'sk=2 sc=4 bp=.3 rf=.25 cc=.7 ir=#2a2018 pz=.7',
+ narwhal:'sk=2 sc=4 bp=.3 rf=.25 cc=.7 ir=#2a2018 pz=.7',seal:'sk=2 sc=30 bp=.2 rf=.3 cc=.8 ir=#1a120a pz=.82',manatee:'sk=2 sc=8 bp=1 rf=.6 ir=#201810 pz=.7',penguin:'sk=2 sc=40 bp=.2 rf=.5 ir=#3a2010',
+ turtle:'sk=3 sc=4.5 bp=.5 rf=.62 cc=.05 mo=.35 sk5=0 ir=#3a2810 pz=.6',squid:'sk=5 sc=26 bp=.45 rf=.3 cc=.7 sp=.5 ir=#c8b080 pz=.6',giantsquid:'sk=5 sc=22 bp=.5 rf=.3 cc=.7 sp=.4 ir=#c0c8c8 pz=.6',
+ vampire:'sk=5 sc=18 bp=.4 rf=.4 ir=#4a8aff pz=.5',firefly:'sk=5 sc=28 bp=.4 rf=.3 sp=.4 ir=#c8b080',cuttle:'sk=5 sc=22 bp=.7 rf=.45 mo=.4 ir=#c8b070 pu=w pz=.6',nautilus:'sk=2 sc=3 bp=.4 rf=.18 cc=1 ir=#302010',
+ octo:'sk=5 sc=16 bp=1 rf=.45 cc=.5 mo=.3 ir=#d8b040 pu=h pz=.6',dumbo:'sk=5 sc=10 bp=.5 rf=.4 cc=.6 ir=#202020 pz=.7',
+ moon:'sk=7 bp=0',nettle:'sk=7 bp=0',lion:'sk=7 bp=0',boxjelly:'sk=7 bp=0',comb:'sk=7 bp=0',crystal:'sk=7 bp=0',atolla:'sk=7 bp=0',deepjelly:'sk=7 bp=0',manowar:'sk=7 bp=0',siphon:'sk=7 bp=0',
+ crab:'sk=4 sc=9 bp=1 rf=.4 cc=.3 sk5=4 ir=#101010 pz=.9',spider:'sk=4 sc=12 bp=1.2 rf=.5 sk5=4 ir=#101010 pz=.9',lobster:'sk=4 sc=10 bp=.9 rf=.4 cc=.3 sk5=4 ir=#101010 pz=.9',spiny:'sk=4 sc=12 bp=1.3 rf=.4 cc=.6 sk5=4 ir=#101010 pz=.9',
+ shrimp:'sk=4 sc=14 bp=.5 rf=.25 cc=.9 sk5=4 ir=#101010 pz=.9',isopod:'sk=4 sc=10 bp=1 rf=.45 sk5=4 ir=#303030 pz=.9',
+ star:'sk=6 sc=14 bp=1.3 rf=.75',brittle:'sk=4 sc=22 bp=.8 rf=.6',sunstar:'sk=6 sc=18 bp=1 rf=.7',urchin:'sk=6 sc=12 bp=.8 rf=.6 sk5=2',pencil:'sk=6 sc=12 bp=.8 rf=.6 sk5=4',
+ cucumber:'sk=5 sc=9 bp=1 rf=.5 sk5=5',seapig:'sk=5 sc=7 bp=.4 rf=.3 cc=.7 sk5=2',brain:'sk=6 sc=34 bp=.7 rf=.8',branch:'sk=6 sc=44 bp=.8 rf=.75',fan:'sk=6 sc=70 bp=.5 rf=.8 sk5=6',
+ tubes:'sk=6 sc=30 bp=.8 rf=.85 sk5=6',worms:'sk=2 sc=6 bp=.3 rf=.4 sk5=3',plume:'sk=7 bp=0 sk5=4',vase:'sk=6 sc=26 bp=1 rf=.9',anemone:'sk=2 sc=6 bp=.3 rf=.3 cc=.8 sk5=2'};
+const DSKIN=`
+clown sc=44 po=.64 ir=#e86a20 rf=.35 cc=.6
+bluetang ir=#202838 bp=.35 cs=.6
+yellowtang ir=#e8d060 cs=.4 mo=.08
+moorish ir=#e8e0a0 sc=70 bp=.3 cs=.4
+emperorangel ir=#4060c0 sc=40 cs=.3
+queenangel ir=#4080c0 sc=40 sp=.3 cs=.4
+butterfly ir=#202020 sc=40 cs=.4
+copperband ir=#202020 sc=40 cs=.4
+mandarin sk=2 sc=6 bp=.3 rf=.25 cc=.8 ir=#e0a040 pz=.6
+lionfish sc=40 ir=#a83a20 mo=.15 fa=.6 fr=30
+parrot sc=16 bp=1.3 ir=#e8c040 mo=.1 cs=.5
+bumphead sc=16 bp=1.3 ir=#c8a040 mo=.2
+wrasse sc=50 ir=#a8c8e8 ll=.3 cs=.4
+napoleon sc=18 bp=1.2 ir=#d8a040 mo=.15
+regalia sc=40 ir=#e8d040 cs=.3
+damsel sc=36 ir=#3a6ad8 cs=.3 rf=.3 cc=.7
+chromis sc=40 ir=#60d0b0 sv=.25 cs=.4
+anthias sc=44 ir=#f0b030 cs=.4
+sergeant sc=32 ir=#d8d060 sv=.15
+grunt sc=34 ir=#e8c040 sv=.15
+snapper sc=40 ir=#e8c040 sv=.1
+redsnapper sc=30 ir=#e84a2a sv=.25 ll=.6
+goatfish sc=36 ir=#e8d080 sv=.2
+grouper sc=30 mo=.35 ir=#c89050 sp=.2
+goliath sc=26 mo=.45 ir=#a08050 sp=.3 rf=.6
+barracuda sc=110 sv=.75 ir=#d8d8c0 sp=.15 ll=.5 cs=1.8
+trumpet sk=3 sc=40 bp=.4 mo=.2 ir=#c8a040
+cornet sk=2 sc=8 sv=.4 rf=.3 ir=#c8d0b0
+needlefish sc=110 sv=.75 rf=.22 ir=#c8d8e0
+puffer sp=.0 ir=#40b0a0
+porcupine sp=.2 ir=#3aa070
+boxfish ir=#303030 sc=8
+cowfish ir=#405060 sc=8
+triggerfish sk=3 sc=26 bp=.5 ir=#e8c040 cs=.6
+titan sk=3 sc=22 bp=.7 ir=#c8a040 mo=.2
+squirrel sc=18 bp=1.2 sv=.2 pz=.7
+cardinal sc=30 ir=#e8e040 sv=.3 fa=.65 cs=.3
+frogfish sk=5 sc=14 bp=1.2 rf=.7 ir=#e8c040 mo=.3
+scorpion sk=5 sc=12 bp=1.6 rf=.9 mo=.6 ir=#806040
+garden sp=.0
+moray mo=.35 ir=#e8e080 sc=4
+ribbon ir=#f8d020 sc=5
+snowflake ir=#f0d020 sc=5
+seahorse mo=.15 sp=.2
+pygmyseahorse sk=6 sc=24 bp=1.2 ir=#e86a80
+pipefish ir=#e8c040
+greenturtle mo=.2 ir=#3a2810
+hawksbill mo=.3 ir=#3a2810
+leatherback sk=2 sc=5 bp=.8 rf=.4 ir=#202020 sk5=2
+loggerhead mo=.2 ir=#3a2810
+reefshark ir=#3a4a40
+whitetip ir=#4a5a50
+nurse sk=1 sc=60 rf=.6 ir=#303020 pz=.5
+leopard sc=80 ir=#3a3a30
+wobbegong sk=5 sc=14 bp=1 mo=.5 rf=.7 ir=#605030
+hammerhead ir=#606040
+greatwhite ir=#101010 pz=.85 sc=150
+tiger ir=#4a5040 mo=.1
+whaleshark ir=#202020
+mako ir=#101010 pz=.85 cc=.6 rf=.3
+thresher ir=#101820
+stingray mo=.2 sp=.3
+bluespot ir=#d8a040
+eagleray ir=#303030
+manta ir=#202020
+flounder sp=.2 mo=.5 ir=#808060
+octopus mo=.4 sp=.4
+blueringed sk=5 sc=24 bp=.6 ir=#c8a040
+mimic sp=.2 mo=.2
+cuttlefish mo=.45 sp=.3
+reefsquid sp=.5 mo=.1
+dolphin ir=#2a1a10
+spinner ir=#2a1a10
+manatee mo=.3 sp=.3
+dugong mo=.2
+sealion ir=#1a100a
+monkseal ir=#1a120a
+penguin ir=#7a3010
+moonjelly
+upside
+seanettle
+boxjelly
+manowar
+brain mo=.2
+staghorn mo=.15
+fancoral mo=.1 net=1 sc=60
+pillar sc=40 mo=.1
+tubesponge sc=24 mo=.15
+barrel mo=.3
+anemone mo=.1
+xmas
+featherduster
+starfish mo=.2
+bluestar sc=10 bp=.6 mo=.1
+urchin
+pencilurchin
+cucumber mo=.2
+hermit mo=.15
+arrowcrab
+boxercrab
+mantis sc=12 sp=.2 ir=#30c8a0 pz=.8
+cleanershrimp
+spinylobster mo=.2 sp=.3
+zebrahorn
+tuna sv=.75 ir=#c8d0d8
+bluefin sv=.8 ir=#b8c4d0
+mackerel sc=90 sv=.6 ir=#c8d0d8
+sardine sc=60 sv=.95 rf=.15 ir=#d8e0e8 cs=.8
+marlin sv=.6 ir=#202830 pz=.75
+swordfish sk=2 sc=4 sv=.5 rf=.3 ir=#30d0c0 pz=.75
+sailfish sv=.6 ir=#202830 pz=.75
+mahi sc=80 sv=.35 sp=.3 ir=#c8b040 cs=1
+flyingfish sc=50 sv=.7 ir=#c8d0e0 fa=.55
+mola sp=.2 mo=.3
+oceanicwt ir=#3a4038
+blueshark ir=#202838 pz=.6
+humpback mo=.2 sp=.3
+bluewhale mo=.35
+orca
+beluga mo=.1
+narwhal
+risso mo=.2 sp=.2
+elephantseal sk=2 sc=12 bp=.8 rf=.5 ir=#1a120a pz=.8
+humboldt sp=.6 ir=#e8e0c0
+nautilus
+lionsmane
+crystaljelly
+combjelly
+salp
+moonfish sc=40 sv=.45 ir=#e8d040
+hatchetfish
+lanternfish
+bristlemouth sk=2 sc=5 sv=.3 rf=.4 ir=#303030
+barreleye sk=2 sc=6 rf=.4 sv=.3 ir=#40ff80 pz=.35
+cookiecutter sk=1 sc=90 rf=.5 ir=#40ff90 pz=.4
+sixgill ir=#40ffa0 pz=.45
+goblin
+frilled
+megamouth mo=.1
+lanternshark ir=#40ff90 sc=100
+anglerfish
+fanfin
+viperfish
+dragonfish
+stoplight
+fangtooth
+gulper
+oarfish sp=.15
+blackswallower sk=2 sc=5 rf=.35 ir=#303030
+pelicaneel
+giantsquid mo=.3 sp=.3
+colossal mo=.3 sp=.3 ir=#c8c0a0
+vampire
+firefly
+glasssquid sk=7 bp=0 ir=#c0c8d0
+dumbo
+seven sk=5 sc=8 bp=.4 rf=.3 cc=.8
+atolla
+helmet
+bigred
+siphono
+deepshrimp
+amphipod sk=4 sc=8 bp=.8 rf=.3 cc=.8
+giantisopod
+sperm mo=.2 sp=.2
+beaked mo=.25 sp=.4
+coelacanth sp=.2
+chimaera sk=2 sc=4 sv=.55 rf=.2 cc=.8 ir=#40ff80 pz=.7
+grenadier
+greenland sk=1 sc=60 bp=.8 rf=.75 mo=.3 ir=#c0d0d0 pz=.4
+blobfish
+tripod sk=2 sc=5 rf=.5 ir=#303030 pz=.25
+cusk sc=6 rf=.4
+snailfish sk=2 sc=5 rf=.25 cc=.9 ir=#303030 pz=.5
+seapig
+seatoad sk=5 sc=18 bp=1.2 rf=.7 ir=#e0c060
+tubeworm
+glasssponge sk=4 sc=30 bp=.8 rf=.4 cc=.6
+brittlestar
+spidercrab sp=.15
+yeti sk=5 sc=40 bp=.8 rf=.95 sk5=5
+squatlobster
+seastardeep
+seacucdeep sk=5 sc=6 bp=.3 rf=.2 cc=.9
+dandelion
+deepanemone
+hadal sk=2 sc=5 rf=.25 cc=.8
+xeno sk=5 sc=10 bp=1 rf=.95
+trenchjelly
+trenchcuc
+trenchworm
+foram
+trenchshrimp
+squarespot sc=44 ir=#e8c040
+fairywrasse sc=44 ir=#e85030
+hogfish sc=28 ir=#c84030 mo=.15
+batfish sc=46 ir=#c8c0a0 cs=.4
+jack sc=80 sv=.8 ir=#e0e0d0
+spadefish sc=40 sv=.35 ir=#202020
+hawkfish sc=30 ir=#f0d0c0
+goby sk=2 sc=6 sp=.3 ir=#e8c040
+blenny sk=2 sc=6 ir=#e8d080 pz=.5
+jawfish sc=40 ir=#e8e8c0
+razorfish sk=3 sc=40 bp=.3 sv=.4 ir=#d8c890
+leafscorpion sk=5 sc=12 bp=1.3 rf=.8 mo=.4
+cleanergoby sk=2 sc=6 ir=#3ab8ff
+seadragon mo=.2
+giantclam sk=5 sc=12 bp=.8 rf=.35 cc=.8 sp=.3
+nudibranch sk=5 sc=14 bp=.6 rf=.35 cc=.8
+sealhare sk=5 sc=10 bp=.8 rf=.4 cc=.7 mo=.3
+seasnake sk=0 sc=40 bp=.7 rf=.3 cc=.7 ir=#202030
+lemonshark ir=#c8a040
+caribbeanreef ir=#405040
+sawfish
+torpedo mo=.5
+guitarfish sk=1 sc=60 ir=#303030
+krill
+pyrosome sk=6 sc=20 bp=.5
+spookfish sk=2 sc=6 sv=.3 ir=#c0e0ff
+dragonetdeep
+pacificviper
+lancetfish sk=2 sc=4 sv=.8 rf=.15 ir=#d0d8e0
+daggertooth sk=2 sc=4 sv=.85 rf=.15 ir=#d8e0e8
+telescope sk=2 sc=5 sv=.6 rf=.2 ir=#e8f0ff pz=.55
+sabertooth ir=#e8c040
+ogre
+whalefish sk=2 sc=4 rf=.4 ir=#101010 pz=.3
+bobtail sp=.5
+strawberry sk=5 sc=40 bp=.6 sp=.2 ir=#e8e0c0
+piglet sk=5 sc=24 bp=.3 rf=.3 sp=.5 ir=#202020
+bigfin sk=5 sc=18 bp=.3 rf=.3 ir=#202020
+telescopeoct sk=7 bp=0 ir=#e8c040
+glassoctopus sk=7 bp=0 ir=#c0c8d0
+blackdevil
+wolftrap
+ghostfish sk=2 sc=4 rf=.25 cc=.9 ir=#303030
+abyssgrenadier
+batfishdeep sk=6 sc=20 bp=1 rf=.7 ir=#303030
+redlipped sk=6 sc=18 bp=1 rf=.7 ir=#e8c040
+vent sk=4 sc=8 bp=.8 rf=.5
+ventshrimp
+pompeii
+scalyfoot sk=3 sc=18 bp=1 rf=.25 sv=.8
+gianttube sk=4 sc=30 bp=.8 rf=.4
+seapen sk=6 sc=50 bp=.5
+abyssstar
+crinoid
+basket
+hagfish sk=2 sc=4 rf=.15 cc=1 ir=#202020 pz=.3
+trenchgrenadier
+trenchisopod
+trenchanemone
+trenchstar
+cuskdeep sc=6
+ghostoctopus sk=5 sc=8 bp=.2 rf=.3 cc=.8 ir=#202020
+megalodon ir=#101010 pz=.85 sc=150 mo=.1
+seaserpent ir=#f8d020 pu=s pz=.5
+kraken ir=#f8d020 pu=h mo=.3 sp=.3
+leviathan sk=2 sc=6 bp=1 rf=.3 ir=#80c0ff pu=s
+ghostshark sk=2 sc=4 sv=.6 rf=.18 cc=.9 ir=#80c0ff pz=.7
+`;
 const DSP=[];const DSPI={};
 (()=>{for(const ln of DSRC.trim().split('\n')){const a=ln.split('|');if(a.length<10)continue;const [id,name,sci,z,len,diet,tpl,cols,flags,fact]=a;const T=DTPL[tpl]||DTPL.reef;
  const sp={id,name,sci,zone:+z,len:+len,diet,tpl,fact,c:cols.split(','),fam:T.f,o:Object.assign({},T.o||{}),mode:T.m??({fish:0,shark:0,ray:2,eel:1,cetacean:3,penguin:3,sunfish:0}[T.f]??5),amp:T.a,freq:T.q,k:T.k??6,pat:0,ps:8,school:1,rare:false,scary:false,legend:false};
@@ -1937,7 +2224,9 @@ const DSP=[];const DSPI={};
  const st=['crab','lobster','isopod','star','urchin','cucumber','coral','anemone'];sp.beh=sp.fam==='coral'||sp.fam==='anemone'?'fixed':st.includes(sp.fam)?'crawl':['jelly','siphon','manowar'].includes(sp.fam)?'drift':['seahorse','nautilus','octopus','blob'].includes(sp.fam)?'hover':(sp.tpl==='sleeper'||sp.tpl==='flat'||sp.tpl==='garden')?'bottom':'swim';
  if(sp.tpl==='garden')sp.beh='fixed';
  sp.size=Math.max(sp.len,sp.beh==='fixed'?.3:sp.beh==='crawl'?.4:.55);/* tiny animals shown big enough to spot */
- DSPI[id]=sp;DSP.push(sp)}})();
+ const pk=s=>{const o={};for(const t of (s||'').split(' ').filter(Boolean)){const[k,v]=t.split('=');o[k]=/^[#a-z]/i.test(v)?v:+v}return o};sp.skin=pk(DSKDEF[tpl]);
+ DSPI[id]=sp;DSP.push(sp)}
+ for(const ln of DSKIN.trim().split('\n')){const[id,...rest]=ln.trim().split(' ');const sp=DSPI[id];if(!sp){console.warn('skin: no species',id);continue}for(const t of rest){const[k,v]=t.split('=');sp.skin[k]=/^[#a-z]/i.test(v)?v:+v}}})();
 
 /* ===================== Deep Blue: procedural sea creatures (built in code, animated in the shader) ===================== */
 const DCR=(()=>{
@@ -1952,7 +2241,7 @@ const DCR=(()=>{
  const M=(x=0,y=0,z=0,rx=0,ry=0,rz=0,sx=1,sy=1,sz=1)=>{const T3=T();return new T3.Matrix4().compose(new T3.Vector3(x,y,z),new T3.Quaternion().setFromEuler(new T3.Euler(rx,ry,rz,'YXZ')),new T3.Vector3(sx,sy,sz))};
  /* body loft along z: prof(t) returns [halfHeight, halfWidth, yOffset]; t=0 tail (z=z0) .. 1 head (z=z1) */
  function loft(prof,z0=-.5,z1=.5,ns=40,nr=22,ex=2.3){const T3=T(),pos=[],idx=[];for(let i=0;i<=ns;i++){const t=i/ns,[h,w,yo]=prof(t),z=z0+(z1-z0)*t;for(let j=0;j<=nr;j++){const a=j/nr*Math.PI*2,c=Math.cos(a),s=Math.sin(a);const sx=Math.sign(c)*Math.pow(Math.abs(c),2/ex),sy=Math.sign(s)*Math.pow(Math.abs(s),2/ex);pos.push(sx*w,yo+sy*h,z)}}
-  for(let i=0;i<ns;i++)for(let j=0;j<nr;j++){const a=i*(nr+1)+j,b=a+1,c=a+nr+1,d=c+1;idx.push(a,c,b,b,c,d)}const g=new T3.BufferGeometry();g.setAttribute('position',new T3.Float32BufferAttribute(pos,3));g.setIndex(idx);g.computeVertexNormals();return g}
+  for(let i=0;i<ns;i++)for(let j=0;j<nr;j++){const a=i*(nr+1)+j,b=a+1,c=a+nr+1,d=c+1;idx.push(a,b,c,b,d,c)}const g=new T3.BufferGeometry();g.setAttribute('position',new T3.Float32BufferAttribute(pos,3));g.setIndex(idx);g.computeVertexNormals();return g}
  /* flat fin from 2D points in (z,y) plane; thin extrude for nicer shading */
  function fin(pts,th=.004){const T3=T(),sh=new T3.Shape();sh.moveTo(pts[0][0],pts[0][1]);for(let i=1;i<pts.length;i++){const p=pts[i];if(p.length===4)sh.quadraticCurveTo(p[0],p[1],p[2],p[3]);else sh.lineTo(p[0],p[1])}sh.closePath();const g=new T3.ExtrudeGeometry(sh,{depth:th,bevelEnabled:false,curveSegments:8});g.translate(0,0,-th/2);g.rotateY(-Math.PI/2);/* now shape x->z, y->y, thickness along x */return g}
  const sph=(r,ws=18,hs=12)=>new (T().SphereGeometry)(r,ws,hs);
@@ -1963,7 +2252,8 @@ const DCR=(()=>{
   /* rescale radius along length */const fr=cv.computeFrenetFrames(seg,false);for(let i=0;i<=seg;i++){const t=i/seg,c=cv.getPointAt(t),r=r0+(r1-r0)*t;for(let j=0;j<=rs;j++){const k=i*(rs+1)+j;const v=new T3.Vector3(p.getX(k),p.getY(k),p.getZ(k)).sub(c).multiplyScalar(r).add(c);p.setXYZ(k,v.x,v.y,v.z)}}g.computeVertexNormals();return{g,cv}}
  const alongTube=(cv)=>{/* along = closest t on the curve, cheap: compare to sampled points */const T3=T(),S=[];for(let i=0;i<=30;i++)S.push(cv.getPointAt(i/30));return(x,y,z)=>{let b=0,bd=1e9;for(let i=0;i<S.length;i++){const d=(S[i].x-x)**2+(S[i].y-y)**2+(S[i].z-z)**2;if(d<bd){bd=d;b=i}}return b/30}};
  /* eyes: white/iris ball + pupil + shine, looking sideways-forward */
- function eyes(b,z,y,x,r,o={}){for(const s of[-1,1]){b.add(sph(r,16,12),2,{m:M(s*x,y,z)});b.add(sph(r*.58,14,10),3,{m:M(s*(x+r*.5),y,z+r*.25,0,0,0,.6,1,1)});if(!o.noShine)b.add(sph(r*.16,8,6),8,{m:M(s*(x+r*.86),y+r*.35,z+r*.3)})}}
+ let CUR={};
+ function eyes(b,z,y,x,r,o={}){const pu=CUR.pu||'r',pz=CUR.pz||.52;const sh=pu==='s'?[.3,1,.3]:pu==='h'?[.3,.32,1]:pu==='w'?[.3,.42,1.15]:[.3,1,1];for(const s of[-1,1]){b.add(sph(r,20,14),2,{m:M(s*x,y,z)});b.add(sph(r*pz,16,12),3,{m:M(s*(x+r*.8),y,z+r*.18,0,0,0,sh[0],sh[1],sh[2])});if(!o.noShine)b.add(sph(r*.12,8,6),8,{m:M(s*(x+r*.93),y+r*.32,z+r*.34)})}}
  /* ---------- families ---------- */
  const F={};
  /* generic fish: o.h (half height), o.w (half width), o.p (thickest point), o.tail, o.dorsal, o.snout */
@@ -1977,9 +2267,15 @@ const DCR=(()=>{
   else if(tl==='round')tp=[[tz+.02,h*.1],[tz-.05,th*.7],[tz-.16,th*.65,tz-.18,0],[tz-.16,-th*.65,tz-.05,-th*.7],[tz+.02,-h*.1]];
   else tp=[[tz+.02,h*.1],[tz-.05,th*.8],[tz-.14,th*.85],[tz-.14,-th*.85],[tz-.05,-th*.8],[tz+.02,-h*.1]];
   fb.add(fin(tp),1);
-  /* dorsal + anal */const dh=o.dorsalH||h*.9;if(o.dorsal!=='none'){const d0=o.dorsalZ||[-.28,.22];if(o.dorsal==='spiny')fb.add(fin([[d0[0],h*.7],[d0[0]+.05,h+dh],[ (d0[0]+d0[1])/2,h+dh*.8],[d0[1]-.04,h+dh*.9],[d0[1],h*.75]]),1);else if(o.dorsal==='tall')fb.add(fin([[d0[0],h*.7],[d0[0]+.08,h+dh*1.6],[d0[1],h*.8]]),1);else fb.add(fin([[d0[0],h*.7],[d0[0]+.06,h+dh],[d0[1],h*.85]]),1)}
-  if(o.anal!=='none')fb.add(fin([[-.3,-h*.7],[-.24,-h-dh*.6],[-.02,-h*.8]]),1);
-  /* pectorals */for(const s of[-1,1])fb.add(fin([[.18,0],[.06,(o.pecL||.12)],[.03,.02]]),1,{m:M(s*w*.9,-h*.25,0,0,0,s*(Math.PI/2-.5)),type:3,along:(x,y,z)=>Math.min(1,Math.abs(y)/.12),ph:s>0?0:3.1});
+  /* dorsal + anal: fins follow the body outline */const dh=o.dorsalH||h*.9;const topZ=z=>prof(Math.min(1,Math.max(0,(z+.42)/.92)))[0]*.86;
+  const finA=(z0,z1,edge,sgn,n=24)=>{const P=[];for(let i=0;i<=n;i++){const t=i/n,z=z0+(z1-z0)*t;P.push([z,sgn*topZ(z)])}for(let i=n;i>=0;i--){const t=i/n,z=z0+(z1-z0)*t;const e=edge(t);P.push([z-e[1]||z,sgn*(topZ(z)+e[0])])}return P};
+  if(o.dorsal!=='none'){const d0=o.dorsalZ||[-.28,.22];let ed;
+   if(o.dorsal==='spiny'){const ns=7;ed=t=>{if(t>.4){const u=(t-.4)/.6;return[dh*1.05*Math.pow(Math.sin(Math.PI*Math.min(1,u*.9+.08)),.6)*(1-u*.25),0]}const u=t/.4*ns;const f=u-Math.floor(u);return[dh*(.62+.38*Math.pow(1-Math.abs(f-.5)*2,3))*(.85+.15*t/.4),0]};}
+   else if(o.dorsal==='tall')ed=t=>[dh*1.15*Math.pow(Math.sin(Math.PI*Math.min(1,t*.85+.05)),.55)*(.6+.4*t),t*t*.12];
+   else ed=t=>[dh*Math.pow(Math.sin(Math.PI*t),.65)*(1.05-.35*t),t*.04];
+   fb.add(fin(finA(d0[1],d0[0],ed,1,40)),1)}
+  if(o.anal!=='none'){const ah=dh*(o.dorsal==='tall'?.85:.6);fb.add(fin(finA(-.02,-.3,t=>[ah*Math.pow(Math.sin(Math.PI*t),.6)*(.7+.3*t),t*.03],-1,20)),1)}
+  /* pectorals */const pl=o.pecL||.12;for(const s of[-1,1])fb.add(fin([[.19,0],[.16,pl*.55],[.1,pl*1.0],[.05,pl*.85],[.02,pl*.3],[.05,.0]]),1,{m:M(s*w*.9,-h*.25,0,0,0,s*(Math.PI/2-.5)),type:3,along:(x,y,z)=>Math.min(1,Math.abs(y)/.12),ph:s>0?0:3.1});
   if(o.barbels)for(const s of[-1,1]){const t=tube([[s*w*.3,-h*.4,.48],[s*w*.6,-h*.9,.5],[s*w*.7,-h*1.4,.46]],.006,.002,8,5);b.add(t.g,5,{type:1,along:alongTube(t.cv),ph:s})}
   if(o.lure){const t=tube([[0,h*.9,.38],[0,h*1.9,.45],[0,h*1.7,.62]],.008,.005,12,6);b.add(t.g,5,{type:1,along:alongTube(t.cv)});b.add(sph(.03,12,8),4,{m:M(0,h*1.7,.64),type:1,along:()=>1})}
   if(o.fangs)for(let i=0;i<6;i++){const s=i%2?1:-1;b.add(cone(.008,o.fangs,6),6,{m:M(s*.02*(1+Math.floor(i/2)),-h*.15,.47-Math.floor(i/2)*.02,Math.PI,0,0)})}
@@ -2022,7 +2318,7 @@ const DCR=(()=>{
   if(o.dorsal!=='none')fb.add(fin([[-.05,h*.85],[-.12,h+(o.dorsalH||.07)],[-.18,h*.8]]),1);
   const pl=o.flipL||.12;for(const s of[-1,1])fb.add(fin([[.22,0],[.1,pl],[.06,pl*.8],[.15,0]]),o.flipReg||1,{m:M(s*w*.8,-h*.4,0,0,0,s*(Math.PI/2-.2)),type:3,along:(x,y,z)=>Math.min(1,Math.abs(y)/pl),ph:0});
  };
- F.turtle=(o,b,fb)=>{b.add(sph(.32,24,14),0,{m:M(0,0,0,0,0,0,1,.36,1.18)});b.add(sph(.3,20,10),1,{m:M(0,-.04,0,0,0,0,.95,.22,1.1)});b.add(sph(.08,14,10),5,{m:M(0,.0,.46,0,0,0,1,.9,1.3)});eyes(b,.52,.03,.05,.014);
+ F.turtle=(o,b,fb)=>{b.add(sph(.32,24,14),0,{m:M(0,0,0,0,0,0,1,.36,1.18)});b.add(sph(.3,20,10),0,{m:M(0,-.05,0,0,0,0,.9,.2,1.05)});b.add(sph(.08,14,10),5,{m:M(0,.0,.46,0,0,0,1,.9,1.3)});eyes(b,.52,.03,.05,.014);
   for(const s of[-1,1]){fb.add(fin([[.12,0],[-.06,.42],[-.12,.4],[0,0]]),5,{m:M(s*.25,-.02,.15,0,0,s*(Math.PI/2-.1)),type:3,along:(x,y,z)=>Math.min(1,Math.abs(y)/.42),ph:0});fb.add(fin([[.04,0],[-.08,.16],[-.12,.12]]),5,{m:M(s*.18,-.03,-.32,0,0,s*(Math.PI/2-.2)),type:3,along:(x,y,z)=>Math.min(1,Math.abs(y)/.16),ph:1.5})}};
  F.squid=(o,b,fb)=>{/* mantle points backward (-z), arms forward (+z) */const h=o.h||.08;const prof=t=>{const a=Math.pow(Math.sin(Math.min(1,t*1.15)*Math.PI/2),.8);return[h*Math.max(.05,a),h*Math.max(.05,a),0]};b.add(loft(prof,-.5,.05,30,18,2),0);
   fb.add(fin([[-.48,0],[-.3,.12*(o.finW||1)],[-.2,0]]),0,{m:M(0,0,0,0,0,Math.PI/2)});
@@ -2085,32 +2381,74 @@ const DCR=(()=>{
    else if(w>4.5&&w<5.5){q.x+=sin(t*.9+al*3.+ph)*al*.12;q.z+=cos(t*.8+al*2.5+ph)*al*.1;q.y+=al*al*.05*sin(t);}
    else if(w>5.5&&w<6.5){q.x+=sin(uT*1.2+ph+p.y*2.)*al*.05;q.z+=cos(uT+ph)*al*.04;}
    return q;}`;
- const FSH=`uniform vec3 uC1,uC2,uC3,uC4,uG,uE;uniform float uFill;uniform float uPat,uPS,uGlow,uT2,uT;varying float vR;varying vec3 vP;varying vec3 vN0;
+ const FSH=`uniform vec3 uC1,uC2,uC3,uC4,uG,uE;uniform float uFill;uniform float uPat,uPS,uGlow,uT2,uT;
+  uniform float uPO,uNet,uLB,uSk,uSk5,uSc,uBp,uSv,uMo,uLl,uRf,uFa,uFr,uSp,uH,uS,uCs;varying float vR;varying vec3 vP;varying vec3 vN0;
+  float gH;vec2 gdH;float gRf;float gMt;
   float hs(vec2 p){return fract(sin(dot(p,vec2(127.1,311.7)))*43758.5453);}
   float vn(vec2 p){vec2 i=floor(p),f=fract(p);f=f*f*(3.-2.*f);return mix(mix(hs(i),hs(i+vec2(1,0)),f.x),mix(hs(i+vec2(0,1)),hs(i+vec2(1,1)),f.x),f.y);}
-  vec2 vor(vec2 x){vec2 p=floor(x),f=fract(x);float d1=8.,d2=8.;for(int j=-1;j<=1;j++)for(int i=-1;i<=1;i++){vec2 b=vec2(i,j);vec2 r=b-f+vec2(hs(p+b),hs(p+b+7.));float d=dot(r,r);if(d<d1){d2=d1;d1=d;}else if(d<d2)d2=d;}return vec2(sqrt(d1),sqrt(d2));}
-  vec3 bodyCol(){float up=clamp(vN0.y*.7+vP.y*4.+.15,0.,1.);vec3 c=mix(uC2,uC1,smoothstep(.2,.75,up));float m=0.;vec2 s=vec2(vP.z,vP.y)*uPS;
-   if(uPat<.5){}else if(uPat<1.5)m=step(.62,fract(vP.z*uPS));else if(uPat<2.5)m=step(.6,fract(vP.y*uPS));else if(uPat<3.5){vec2 v=vor(s+vP.x*3.);m=1.-smoothstep(.18,.26,v.x);}
-   else if(uPat<4.5){vec2 v=vor(s);m=1.-smoothstep(.02,.07,v.y-v.x);}else if(uPat<5.5){float b=abs(fract(vP.z*uPS+.25)-.5);m=step(b,.09);}
-   else if(uPat<6.5)m=smoothstep(.45,.7,vn(s*1.5)*.6+vn(s*4.)*.4);else if(uPat<7.5){float eye=1.-smoothstep(.04,.06,length(vec2(vP.z-.28,vP.y-.03)));m=max(step(.02,-vP.y)*step(-.25,vP.z),eye);c=mix(c,uC3,m);m=0.;}
-   else if(uPat<8.5)m=step(.55,fract(vP.z*uPS+sin(vP.y*30.)*.08));else if(uPat<9.5){vec2 v=vor(s);m=1.-smoothstep(.12,.18,v.x);m=max(m,step(.85,fract(vP.z*uPS*.5))*.0);}
-   else if(uPat<10.5)c=mix(uC3,c,smoothstep(-.3,.3,vP.z));else if(uPat<11.5){m=step(.92,hs(floor(s*3.)));}else if(uPat<12.5){m=step(.5,fract(vP.z*uPS*1.3+vP.y*2.));}
-   c=mix(c,uC3,m);c*=.92+.12*vn(s*6.);return c;}`;
- function makeMat(sp,translucent){const T3=T();const U={uT:{value:0},uAmp:{value:sp.amp??.06},uFreq:{value:sp.freq??6},uMode:{value:sp.mode??0},uPh:{value:Math.random()*6},uK:{value:sp.k??6},uC1:{value:new T3.Color(sp.c[0])},uC2:{value:new T3.Color(sp.c[1]||sp.c[0])},uC3:{value:new T3.Color(sp.c[2]||'#000000')},uC4:{value:new T3.Color(sp.c[3]||sp.c[0])},uG:{value:new T3.Color(sp.glow||'#66ccff')},uE:{value:new T3.Color(sp.eye||'#e6e0cc')},uFill:FILL,uPat:{value:sp.pat||0},uPS:{value:sp.ps||8},uGlow:{value:sp.glowI??0},uT2:{value:0}};
-  const m=new T3.MeshPhysicalMaterial({roughness:translucent?.15:(sp.rough??.42),metalness:0,clearcoat:translucent?0:.55,clearcoatRoughness:.25,iridescence:sp.irid||0,iridescenceIOR:1.6,side:T3.DoubleSide,transparent:!!translucent,opacity:1,depthWrite:!translucent});
+  float fb2(vec2 p){return vn(p)*.5+vn(p*2.07+3.1)*.3+vn(p*4.3+7.7)*.2;}
+  vec2 vor(vec2 x){vec2 p=floor(x),f=fract(x);float d1=8.,d2=8.;for(int j=-1;j<=1;j++)for(int i=-1;i<=1;i++){vec2 b=vec2(i,j);vec2 r=b-f+vec2(hs(p+b),hs(p+b+7.))*.85;float d=dot(r,r);if(d<d1){d2=d1;d1=d;}else if(d<d2)d2=d;}return vec2(sqrt(d1),sqrt(d2));}
+  float dots(vec2 p,float dens,float r){vec2 i=floor(p),f=fract(p);float m=0.;for(int y=-1;y<=1;y++)for(int x=-1;x<=1;x++){vec2 b=vec2(x,y);vec2 o=vec2(hs(i+b),hs(i+b+5.3))*.7+.15;float k=step(1.-dens,hs(i+b+9.1));float rr=r*(.7+.6*hs(i+b+2.2));float d=length(b+o-f);m=max(m,k*(1.-smoothstep(rr*.75,rr,d)));}return m;}
+  float aas(float e,float x){float w=max(fwidth(x)*.8,.002);return smoothstep(e-w,e+w,x);}
+  vec2 skinP(){vec3 n=abs(vN0);return n.y>max(n.x,n.z)?vP.xz:(n.x>n.z?vP.zy:vP.xy);}
+  /* height field for each skin type, plus a darkening amount at grooves */
+  float skinH(float sk,out float gr,out float tint){gr=0.;tint=1.;float h=0.;
+   if(sk<.5){vec2 q=vec2(-vP.z*uSc,vP.y*uSc*1.3+vP.x*uSc*.35);float best=1e9;float bh=0.;vec2 bid=vec2(0.);
+    for(int jj=-1;jj<=1;jj++)for(int ii=-1;ii<=1;ii++){vec2 cl=floor(q)+vec2(float(ii),float(jj));vec2 cc=vec2(cl.x+mod(cl.y,2.)*.5,cl.y+.5);float d=length((q-cc)*vec2(1.,.92));if(d<.8&&cc.x<best){best=cc.x;bh=1.-d/.8;bid=cl;}}
+    h=smoothstep(0.,.35,bh)*(.75+.25*bh);gr=1.-smoothstep(.0,.13,bh);tint=.95+.1*hs(bid);
+    float aa=1.-smoothstep(.1,.32,fwidth(q.x));h*=aa;gr*=aa;tint=mix(1.,tint,aa);}
+   else if(sk<1.5){vec2 q=vec2(vP.z,vP.y)*uSc;h=vn(q*vec2(1.,1.6))*.6+vn(q*vec2(2.3,3.7))*.4;float aa=1.-smoothstep(.15,.45,fwidth(q.x));h*=aa;tint=.96+.06*h;}
+   else if(sk<2.5){vec2 q=vec2(vP.z,vP.y);h=fb2(q*uSc)*.6+sin(vP.z*uSc*5.+fb2(q*3.)*6.)*.08;tint=.97+.05*fb2(q*uSc*.5);}
+   else if(sk<3.5){vec2 q=skinP()*uSc;vec2 v=vor(q);float e=v.y-v.x;h=smoothstep(0.,.16,e)*(.8+.2*(1.-v.x));gr=1.-smoothstep(.0,.1,e);tint=.86+.24*hs(floor(q+.5));float aa=1.-smoothstep(.12,.4,fwidth(q.x));h*=aa;gr*=aa;}
+   else if(sk<4.5){vec2 q=skinP()*uSc;h=pow(vn(q),1.5)*.6+vn(q*3.1)*.25+(1.-smoothstep(.0,.18,vor(q*1.7).x))*.35;tint=.9+.15*vn(q*.7);gr=step(.86,vn(q*5.))*.5;}
+   else if(sk<5.5){vec2 q=skinP()*uSc;vec2 v=vor(q);h=(1.-smoothstep(.0,.42,v.x))*.7+fb2(q*.6)*.3;tint=.9+.15*hs(floor(q));gr=0.;}
+   else if(sk<6.5){vec2 q=skinP()*uSc;vec2 v=vor(q);h=1.-smoothstep(.05,.38,v.x);gr=1.-smoothstep(.1,.3,v.x);tint=.92+.12*hs(floor(q));float aa=1.-smoothstep(.12,.4,fwidth(q.x));h*=aa;gr*=aa;}
+   return h;}
+  vec3 bodyCol(){float up=clamp(vN0.y*.55+vP.y/max(uH,.02)*.5+.5,0.,1.);vec3 c=mix(uC2,uC1,smoothstep(.5-.1*uCs,.5+.1*uCs,up));
+   vec2 s=vec2(vP.z,vP.y)*uPS;vec2 w=vec2(vn(s*.7+3.),vn(s*.7+11.))-.5;vec2 sw=s+w*.45;float m=0.;
+   if(uPat<.5){}else if(uPat<1.5)m=aas(.6,fract(vP.z*uPS+w.x*.22));else if(uPat<2.5)m=aas(.58,fract(vP.y*uPS+w.y*.15+vP.z*.3));
+   else if(uPat<3.5){vec2 v=vor(sw+vP.x*3.);m=1.-smoothstep(.17,.27,v.x);}
+   else if(uPat<4.5){vec2 v=vor(sw);m=1.-smoothstep(.03,.09,v.y-v.x);}
+   else if(uPat<5.5){float b=abs(fract(vP.z*uPS+uPO+w.x*.12)-.5);m=1.-smoothstep(.075,.095,b);float ed=1.-smoothstep(.095,.12,b);c=mix(c,vec3(.03),clamp(ed-m,0.,1.));}
+   else if(uPat<6.5)m=smoothstep(.48,.72,fb2(sw*1.4));
+   else if(uPat<7.5){float eye=1.-smoothstep(.04,.065,length(vec2(vP.z-.28,(vP.y-.03)*1.2)));float bel=smoothstep(.0,-.015,vP.y+uH*.3-.02*sin(vP.z*8.))*step(-.26,vP.z);float sad=(1.-smoothstep(.0,.05,length(vec2((vP.z+.05)*1.,(vP.y-.07)*2.5))-.04))*.7;c=mix(c,uC3,max(max(bel,eye),0.));c=mix(c,vec3(.55,.58,.62),sad);}
+   else if(uPat<8.5)m=aas(.55,fract(vP.z*uPS+sin(vP.y*30.+w.x*3.)*.08));
+   else if(uPat<9.5)m=dots(sw,.8,.33);
+   else if(uPat<10.5)c=mix(uC3,c,smoothstep(-.25,.25,vP.z+w.x*.1));
+   else if(uPat<11.5)m=dots(s*2.4,.45,.2);
+   else if(uPat<12.5)m=aas(.5,fract(vP.z*uPS*1.3+vP.y*2.+w.y*.2));
+   if(uSv>.3&&uPat<1.5)m*=smoothstep(.3,.6,up);c=mix(c,uC3,m);c*=1.-uMo*.45*smoothstep(.38,.75,fb2(s*2.2+5.));
+   float spk=step(.94,hs(floor(vec2(vP.z,vP.y)*160.+vP.x*40.)))*(1.-smoothstep(.2,.6,fwidth(vP.z*160.)));c=mix(c,c*.35,uSp*spk);
+   float ly=vP.y-uH*.28+.015*sin(vP.z*7.);c=mix(c,c*1.18+.03,uLl*(1.-smoothstep(.0,.005+fwidth(ly),abs(ly)))*step(-.38,vP.z)*step(vP.z,.33));
+   return c;}`;
+ function makeMat(sp,translucent){const T3=T();const sk=sp.skin||{};const U={uT:{value:0},uAmp:{value:sp.amp??.06},uFreq:{value:sp.freq??6},uMode:{value:sp.mode??0},uPh:{value:Math.random()*6},uK:{value:sp.k??6},uC1:{value:new T3.Color(sp.c[0])},uC2:{value:new T3.Color(sp.c[1]||sp.c[0])},uC3:{value:new T3.Color(sp.c[2]||'#000000')},uC4:{value:new T3.Color(sp.c[3]||sp.c[0])},uG:{value:new T3.Color(sp.glow||'#66ccff')},uE:{value:new T3.Color(sp.eye||sk.ir||'#c8a050')},uFill:FILL,uPat:{value:sp.pat||0},uPS:{value:sp.ps||8},uGlow:{value:sp.glowI??0},uT2:{value:0},
+   uPO:{value:sk.po??.25},uNet:{value:sk.net??0},uLB:{value:['crab','lobster','shrimp','isopod','cucumber'].includes(sp.fam)?1:sp.fam==='turtle'?2:0},uSk:{value:sk.sk??0},uSk5:{value:sk.sk5??7},uSc:{value:sk.sc??30},uBp:{value:sk.bp??1},uSv:{value:sk.sv??0},uMo:{value:sk.mo??0},uLl:{value:sk.ll??0},uRf:{value:sk.rf??sp.rough??.45},uFa:{value:sk.fa??.8},uFr:{value:sk.fr??40},uSp:{value:sk.sp??0},uH:{value:(sp.o&&sp.o.h)||({shark:.085,cetacean:.1,eel:.03,penguin:.17}[sp.fam])||.12},uS:{value:sp.size||1},uCs:{value:sk.cs??1}};
+  const m=new T3.MeshPhysicalMaterial({roughness:translucent?.15:(sk.rf??sp.rough??.45),metalness:0,clearcoat:translucent?0:(sk.cc??.15)*.6,clearcoatRoughness:.35,iridescence:sp.irid||0,iridescenceIOR:1.6,sheen:sk.sheen||0,sheenColor:new T3.Color(sk.sheenC||'#ffffff'),side:T3.DoubleSide,transparent:!!translucent,opacity:1,depthWrite:!translucent});
   m.onBeforeCompile=s=>{Object.assign(s.uniforms,U);s.vertexShader=VS+'\n'+s.vertexShader.replace('#include <begin_vertex>','vec3 transformed=swim(position);vR=aR;vP=position;vN0=normal;');
    s.fragmentShader=FSH+'\n'+s.fragmentShader.replace('#include <color_fragment>',`#include <color_fragment>
-    {vec3 c;float r=vR;float a=1.;if(r<.5)c=bodyCol();else if(r<1.5){c=uC4;a=.82;}else if(r<2.5)c=mix(vec3(.95),uC3,step(.5,uPat*0.)*0.)*1.;else if(r<3.5)c=vec3(.02);else if(r<4.5)c=uG;else if(r<5.5)c=uC3;else if(r<6.5)c=vec3(.95,.93,.88);else if(r<7.5)c=uC1*.35;else c=vec3(1.);
-     if(r>1.5&&r<2.5)c=uE;
-     diffuseColor.rgb=c;${translucent?`float fr=pow(1.-abs(dot(normalize(vNormal),normalize(vViewPosition))),1.6);diffuseColor.a=clamp(${(sp.alpha??.35).toFixed(2)}+fr*.6,0.,1.)*(r>1.5&&r<2.5?.9:1.);`:''}}`)
+    {float g0,t0,g5,t5;float h0=skinH(uSk,g0,t0);float h5=skinH(uSk5,g5,t5);float isB=1.-step(.5,vR),isL=step(4.5,vR)*(1.-step(5.5,vR));
+     /* fin rays */float tailF=step(vP.z,-.4);float ang=atan(vP.y,-(vP.z+.4));float rq=mix(vP.z*uFr,ang*uFr*.12,tailF);float ray=1.-smoothstep(.0,.22+fwidth(rq)*1.5,abs(fract(rq)-.5)*2.);ray*=1.-smoothstep(.3,.8,fwidth(rq));float isF=step(.5,vR)*(1.-step(1.5,vR));
+     gH=h0*isB+h5*isL+ray*.25*isF;gdH=vec2(dFdx(gH),dFdy(gH))*uBp*uS*(.3/max(uSc,4.));if(uSk>6.5&&isB>.5)gdH*=0.;gRf=uRf;gMt=0.;
+     vec3 c;float r=vR;float a=1.;
+     if(r<.5){c=bodyCol()*t0;c*=1.-g0*(uSk>2.5&&uSk<3.5?.5:.2)*min(uBp,1.2);float side=1.-abs(vN0.y);gMt=uSv*(.55+.45*side)*(.7+.3*h0);gRf=mix(uRf,uRf*.55,h0*(1.-g0));}
+     else if(r<1.5){c=uC4*(.95+.1*ray);c=mix(c,c*.7,smoothstep(.0,.6,abs(vP.y))*.0);a=mix(uFa,min(1.,uFa+.3),ray);gRf=.35;}
+     else if(r<2.5){float tt=abs(vN0.x);float an=atan(vN0.y,vN0.z);vec3 ir=uE*(.7+.45*vn(vec2(an*7.,tt*14.)));ir=mix(ir*.5,ir*1.1,smoothstep(.62,.92,tt));c=mix(uC1*.3,ir,smoothstep(.5,.6,tt));gRf=.08;}
+     else if(r<3.5){c=vec3(.006);gRf=.04;}
+     else if(r<4.5)c=uG;else if(r<5.5){c=(uLB>1.5?uC4:uLB>.5?uC1*.92:uC3)*t5;c*=1.-g5*.3;gRf=mix(uRf,.3,h5*.3);}else if(r<6.5)c=vec3(.95,.93,.88);else if(r<7.5)c=uC1*.35;else c=vec3(1.);
+     if(uNet>.5&&r<.5){vec2 nv=vor(vec2(vP.x,vP.y)*uSc*.35);if(nv.y-nv.x>.17)discard;}
+     diffuseColor.rgb=c;${translucent?`float fr=pow(1.-abs(dot(normalize(vNormal),normalize(vViewPosition))),1.6);diffuseColor.a=clamp(${(sp.alpha??.35).toFixed(2)}+fr*.6,0.,1.)*(r>1.5&&r<2.5?.9:1.);`:'diffuseColor.a=a;'}}`)
+    .replace('#include <roughnessmap_fragment>','#include <roughnessmap_fragment>\n roughnessFactor=gRf;')
+    .replace('#include <metalnessmap_fragment>','#include <metalnessmap_fragment>\n metalnessFactor=gMt;')
+    .replace('#include <normal_fragment_maps>',`#include <normal_fragment_maps>
+     {vec3 sp0=-vViewPosition;vec3 sx=dFdx(sp0),sy=dFdy(sp0);vec3 r1=cross(sy,normal),r2=cross(normal,sx);float det=dot(sx,r1)*faceDirection;vec3 gg=sign(det)*(gdH.x*r1+gdH.y*r2);normal=normalize(abs(det)*normal-gg);}`)
     .replace('#include <emissivemap_fragment>',`#include <emissivemap_fragment>
      if(vR>3.5&&vR<4.5)totalEmissiveRadiance+=uG*(1.3+uGlow*.7)*(.75+.25*sin(uT*3.+vP.z*20.));else if(vR>7.5)totalEmissiveRadiance+=vec3(.2);
      {float fr=pow(1.-abs(dot(normalize(vNormal),normalize(vViewPosition))),2.);totalEmissiveRadiance+=diffuseColor.rgb*uFill*(.35+fr*1.4)+vec3(.25,.45,.6)*uFill*fr*.5;}
      ${translucent?'totalEmissiveRadiance+=uG*uGlow*.6*pow(1.-abs(dot(normalize(vNormal),normalize(vViewPosition))),2.);':''}`);
-  };m.customProgramCacheKey=()=>'dcr'+(translucent?1:0);m.userData.U=U;return m}
+  };m.customProgramCacheKey=()=>'dcr2'+(translucent?1:0);m.userData.U=U;return m}
  /* geometry cache per species */
  const GC=new Map();const FILL={value:0};
- function geoFor(sp){if(GC.has(sp.id))return GC.get(sp.id);const b=new B(),fb=new B();const fam=F[sp.fam]||F.fish;const st=Math.random;let seed=sp.id.length*977+7;Math.random=()=>(seed=(seed*16807)%2147483647)/2147483647;try{fam(sp.o||{},b,fb)}finally{Math.random=st}
+ function geoFor(sp){if(GC.has(sp.id))return GC.get(sp.id);const b=new B(),fb=new B();const fam=F[sp.fam]||F.fish;const st=Math.random;let seed=sp.id.length*977+7;Math.random=()=>(seed=(seed*16807)%2147483647)/2147483647;CUR=sp.skin||{};try{fam(sp.o||{},b,fb)}finally{Math.random=st;CUR={}}
   const r={b:b.empty?null:b.geo(),f:fb.empty?null:fb.geo()};GC.set(sp.id,r);return r}
  /* build a creature instance */
  function build(sp){const T3=T(),G=geoFor(sp),grp=new T3.Group(),inner=new T3.Group();grp.add(inner);const mats=[];
@@ -2118,7 +2456,7 @@ const DCR=(()=>{
   if(G.b){const m=makeMat(sp,false);const mesh=new T3.Mesh(G.b,m);mesh.castShadow=sp.size>.4;mesh.frustumCulled=false;inner.add(mesh);mats.push(m)}
   if(G.f){const m=makeMat(sp,transBody||sp.finsClear);if(!transBody&&!sp.finsClear){m.transparent=true;m.depthWrite=true;m.opacity=1}const mesh=new T3.Mesh(G.f,m);mesh.frustumCulled=false;mesh.renderOrder=transBody?3:1;inner.add(mesh);mats.push(m)}
   grp.scale.setScalar(sp.size);if(sp.fam==='squid')inner.rotation.y=Math.PI;/* squid swim mantle-first */
-  return{grp,inner,mats,sp,update(t,spd){for(const m of mats){const U=m.userData.U;U.uT.value=t*(sp.fam==='jelly'?.5:1)*(.6+spd*.6)}}}}
+  return{grp,inner,mats,sp,setScale(v){grp.scale.setScalar(v);for(const m of mats)m.userData.U.uS.value=v},update(t,spd){for(const m of mats){const U=m.userData.U;U.uT.value=t*(sp.fam==='jelly'?.5:1)*(.6+spd*.6)}}}}
  return{build,F,geoFor,mat:makeMat,fill:FILL}})();
 
 /* ===================== Deep Blue: the ocean world ===================== */
@@ -2240,9 +2578,10 @@ const deepSave=api=>{const d=api.d;d.deep=d.deep||{found:{},reached:[0]};if(!d.d
 /* ---------- portraits for the binder (small second renderer) ---------- */
 function deepPortrait(sp,sil){const key=sp.id;if(!sil&&DEEP.pcache[key])return DEEP.pcache[key];if(sil&&DEEP.scache[key])return DEEP.scache[key];const T=THREE;
  if(!DEEP.port){const R=new T.WebGLRenderer({antialias:true,alpha:true,preserveDrawingBuffer:true});R.setSize(320,240,false);R.setPixelRatio(1);R.outputColorSpace=T.SRGBColorSpace;R.toneMapping=T.ACESFilmicToneMapping;R.toneMappingExposure=1.15;
-  const S=new T.Scene();S.add(new T.HemisphereLight(0xdff4ff,0x30485a,2.2));const d=new T.DirectionalLight(0xffffff,2.6);d.position.set(3,5,4);S.add(d);const d2=new T.DirectionalLight(0x9ad8ff,1.2);d2.position.set(-4,1,-3);S.add(d2);
+  const S=new T.Scene();S.add(new T.HemisphereLight(0xdff4ff,0x30485a,1.6));const d=new T.DirectionalLight(0xffffff,2.6);d.position.set(3,5,4);S.add(d);const d2=new T.DirectionalLight(0x9ad8ff,1.2);d2.position.set(-4,1,-3);S.add(d2);
+  {const es=new T.Scene();const em=new T.ShaderMaterial({side:T.BackSide,vertexShader:'varying vec3 vP;void main(){vP=position;gl_Position=projectionMatrix*modelViewMatrix*vec4(position,1.);}',fragmentShader:'varying vec3 vP;void main(){float y=normalize(vP).y;vec3 c=mix(vec3(.02,.08,.14),vec3(.35,.75,.95),smoothstep(-.3,.6,y))+vec3(1.6,1.9,2.)*pow(max(0.,y),12.);gl_FragColor=vec4(c,1.);}'});const eg=new T.SphereGeometry(10,32,16);es.add(new T.Mesh(eg,em));const pm=new T.PMREMGenerator(R);S.environment=pm.fromScene(es,.02).texture;S.environmentIntensity=.7;pm.dispose();eg.dispose();em.dispose()}
   const C=new T.PerspectiveCamera(30,4/3,.01,100);DEEP.port={R,S,C}}
- const{R,S,C}=DEEP.port;let url='';try{const cr=DCR.build(sp);const g=cr.grp;g.scale.setScalar(1);const fl=['crab','lobster','star','urchin','cucumber','coral','anemone','isopod','octopus','blob','ray'];
+ const{R,S,C}=DEEP.port;let url='';try{const cr=DCR.build(sp);const g=cr.grp;cr.setScale(1);const fl=['crab','lobster','star','urchin','cucumber','coral','anemone','isopod','octopus','blob','ray'];
   if(fl.includes(sp.fam)){g.rotation.set(.55,-.6,0)}else if(['jelly','siphon','manowar'].includes(sp.fam)){g.rotation.set(.15,0,0)}else if(sp.fam==='seahorse'){g.rotation.set(0,-1.2,0)}else g.rotation.set(0,-1.15,0);
   cr.update(.6,.4);S.add(g);g.updateMatrixWorld(true);const b=new T.Box3().setFromObject(g),c=b.getCenter(new T.Vector3()),sz=b.getSize(new T.Vector3());const r=Math.max(sz.x*.75,sz.y,sz.z*.75)*.62+.02;
   C.position.set(c.x,c.y+r*.15,c.z+r/Math.tan(15*Math.PI/180)*1.0);C.lookAt(c);R.setClearColor(0,0);R.render(S,C);url=R.domElement.toDataURL('image/png');S.remove(g);cr.mats.forEach(m=>m.dispose())}catch(e){console.error(e)}
@@ -2348,7 +2687,7 @@ function deepDive(root,api,startZone,onExit){const T=THREE,A=DEEP.assets,dv=deep
  const zoneList=[0,1,2,3,4].map(z=>DSP.filter(s=>s.zone===z&&!s.scary));
  const pickSp=(z,beh)=>{const L=zoneList[z].filter(s=>beh(s.beh));if(!L.length)return null;let tot=0;const w=L.map(s=>{let v=s.rare?.22:1;if(!dv.found[s.id])v*=2.2;if(s.school>1)v*=1.3;tot+=v;return v});let r=Math.random()*tot;for(let i=0;i<L.length;i++){r-=w[i];if(r<=0)return L[i]}return L[0]};
  const add=(sp,pos,o={})=>{const cr=DCR.build(sp);const c={sp,cr,pos:pos.clone(),vel:new T.Vector3(),yaw:Math.random()*6.28,pitch:0,spd:0,tgt:pos.clone(),home:pos.clone(),t:Math.random()*10,leader:o.leader||null,off:o.off||null,giant:o.giant||null,fl:0};
-  const s=sp.size*(o.giant?1:.8+Math.random()*.35);cr.grp.scale.setScalar(s);c.s=s;cr.grp.position.copy(pos);S.add(cr.grp);act.push(c);return c};
+  const s=sp.size*(o.giant?1:.8+Math.random()*.35);cr.setScale(s);c.s=s;cr.grp.position.copy(pos);S.add(cr.grp);act.push(c);return c};
  const remove=i=>{const c=act[i];S.remove(c.cr.grp);c.cr.mats.forEach(m=>m.dispose());act.splice(i,1)};
  const floorY=(x,z)=>W.H(x,z);
  const spawn=(near)=>{const zp=DW.zoneOf(P.pos.y);const floorCh=Math.random()<.4;const a=P.yaw+Math.PI+(Math.random()-.5)*Math.PI*(zp>=2?1:1.6);const VR=[[7,34],[7,30],[4,18],[4,18],[4,18]][zp];const r=near?5+Math.random()*(VR[1]-5):VR[0]+Math.random()*(VR[1]-VR[0]);const x=P.pos.x+Math.sin(a)*r,z=P.pos.z+Math.cos(a)*r;if(Math.hypot(x,z)>W.BOUND-6)return;const fy=floorY(x,z);
@@ -2382,7 +2721,7 @@ function deepDive(root,api,startZone,onExit){const T=THREE,A=DEEP.assets,dv=deep
   /* light and water colour by depth */const y=P.pos.y,dp=-y,zi=DW.zoneOf(y);const zf=Math.min(4,Math.max(0,(()=>{for(let i=0;i<5;i++){const Z=DZONES[i];if(y>=Z.bot)return i+(Z.top-y)/(Z.top-Z.bot)}return 4.99})()));
   const i0=Math.min(4,Math.floor(zf)),i1=Math.min(4,i0+1),ft=zf-i0;fog0.copy(fc[i0]).lerp(fc[i1],ft);S.fog.color.copy(fog0);S.background.copy(fog0);
   const lf=Math.exp(-dp/42);W.hemi.intensity=.34+1.9*lf;W.hemi.color.setRGB(.4+.25*lf,.62+.23*lf,.9+.1*lf);W.sun.intensity=2.6*lf;W.amb.intensity=.05+.1*(1-lf);
-  S.fog.density=.019+Math.min(1,dp/200)*.004;S.environmentIntensity=.12+.9*lf;const lon=P.light??(dp>45);flash.intensity+=((lon?13:0)-flash.intensity)*Math.min(1,dt*4);lamp.intensity+=((lon?.8+Math.min(2,dp/120):0)-lamp.intensity)*Math.min(1,dt*3);bLt.style.background=lon?'rgba(220,180,60,.65)':'rgba(8,30,52,.55)';
+  S.fog.density=.019+Math.min(1,dp/200)*.004;S.environmentIntensity=.1+.6*lf;const lon=P.light??(dp>45);flash.intensity+=((lon?13:0)-flash.intensity)*Math.min(1,dt*4);lamp.intensity+=((lon?.8+Math.min(2,dp/120):0)-lamp.intensity)*Math.min(1,dt*3);bLt.style.background=lon?'rgba(220,180,60,.65)':'rgba(8,30,52,.55)';
   bloom.strength=.35+Math.min(.55,dp/300);bloom.threshold=Math.max(.35,.85-dp/400);UW.uniforms.uD.value=Math.min(1,dp/250);UW.uniforms.uF.value=Math.max(0,UW.uniforms.uF.value-dt*1.5);
   W.snow.uniforms.uC.value.copy(cam.position);DCR.fill.value=Math.min(.5,Math.max(0,(dp-40)/180));bsM.uniforms.uT.value=t;bsM.uniforms.uC.value.copy(cam.position);bsM.uniforms.uO.value=Math.min(1,Math.max(0,(dp-70)/80));W.snow.uniforms.uL.value=.35+.4*(1-lf);
   W.rays.m.uniforms.uO.value=Math.max(0,1-dp/70);W.rays.gr.visible=dp<75;if(W.rays.gr.visible)for(const r of W.rays.rays){const u=r.userData;r.position.set(P.pos.x+u.ox,-35,P.pos.z+u.oz);if(Math.hypot(u.ox,u.oz)<6)u.ox+=8;r.rotation.set(0,Math.atan2(cam.position.x-r.position.x,cam.position.z-r.position.z),u.tilt)}
