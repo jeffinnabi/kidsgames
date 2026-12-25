@@ -688,7 +688,7 @@ function showPlayers(){clear();tint('#ffc730');const s=el(`<div class="players">
  db.players.forEach(p=>{const b=el(`<button class="seat"><span class="av">${p.av}</span><span class="n"></span></button>`);b.querySelector('.n').textContent=p.name;b.onclick=()=>{db.cur=p.id;save();sfx.good();showStreet()};r.append(b)});
  if(db.players.length<6){const a=el(`<button class="seat add"><span class="av">+</span><span>New player</span></button>`);a.onclick=()=>editPlayer();r.append(a)}
  if(db.players.length){const e=el(`<button class="btn plain">Change a player</button>`);let on=false;e.onclick=()=>{on=!on;e.textContent=on?'Now tap a player':'Change a player';r.querySelectorAll('.seat:not(.add)').forEach((b,i)=>b.onclick=on?()=>editPlayer(db.players[i]):()=>{db.cur=db.players[i].id;save();showStreet()})};s.append(e)}
- s.append(fsBtn(1));s.append(el('<small style="opacity:.6">Version 57</small>'));app.append(s)}
+ s.append(fsBtn(1));s.append(el('<small style="opacity:.6">Version 58</small>'));app.append(s)}
 const AVS=['🦊','🐼','🦄','🐯','🐸','🐙','🦖','🐱','🐶','🦋','🐲','🤖','🐵','🦁','🐧','🐰','👾','🦈'];
 function editPlayer(p){clear();let av=p?p.av:pick(AVS.filter(a=>!db.players.some(q=>q.av===a)));
  const s=el(`<form class="players"><h1>${p?'Change player':'Pick your animal'}</h1><div class="avs"></div><input class="name" maxlength="12" placeholder="Type a nickname" aria-label="Nickname" autocomplete="off" autocorrect="off"><div class="row"><button type="button" class="btn plain bk">Back</button><button type="submit" class="btn go">${p?'Save':"Let's play"}</button></div></form>`);
@@ -2771,7 +2771,7 @@ function deepDive(root,api,startZone,onExit){const T=THREE,A=DEEP.assets,dv=deep
   if(best){const id=best.sp.id,known=!!dv.found[id];if(scanId!==id){scanId=id;scanT=0}scanT+=dt;const need=known?.25:.85;const k=Math.min(1,scanT/need);retP.setAttribute('stroke-dasharray',(k*138.2).toFixed(1)+' 200');
    if(!known){tickT-=dt;if(tickT<=0&&k<1){tickT=.14;au&&au.tick()}lab.textContent=k<1?'Scanning...':''}if(k>=1){if(!known){found(best.sp)}lab.innerHTML=best.sp.name+(best.sp.legend?'<div style="font:700 12px system-ui;color:#ffd23f">Legend</div>':'')}}
   else{scanId=null;scanT=0;retP.setAttribute('stroke-dasharray','0 200');lab.textContent=''}};
- const loopF=now=>{if(!run)return;requestAnimationFrame(loopF);const dt=Math.min(.05,Math.max(0,(now-last)/1000));last=now;if(paused){Q.last=0;return}try{qTick();step(dt);comp.render()}catch(e){if((loopF.e=(loopF.e||0)+1)<6)console.error('deep frame',e)}};requestAnimationFrame(loopF);
+ const loopF=now=>{if(!run)return;requestAnimationFrame(loopF);const dt=Math.min(.05,Math.max(0,(now-last)/1000));last=now;if(paused){Q.last=0;return}try{if(wrap.clientWidth!==loopF.w||wrap.clientHeight!==loopF.h){loopF.w=wrap.clientWidth;loopF.h=wrap.clientHeight;rs()}qTick();step(dt);comp.render()}catch(e){if((loopF.e=(loopF.e||0)+1)<6)console.error('deep frame',e)}};requestAnimationFrame(loopF);
  window.__dp={P,act,W,step,render:()=>comp.render(),found,cam,spawnGiant,get G(){return G},openBinder};
  const cleanup=()=>{if(!run)return;run=false;removeEventListener('resize',rs);removeEventListener('keydown',kh);removeEventListener('keyup',kh);if(au)try{au.C.close()}catch(e){}
   S.traverse(o=>{if(o.geometry&&!o.geometry.__dcr)o.geometry.dispose&&o.geometry.dispose();if(o.material){(Array.isArray(o.material)?o.material:[o.material]).forEach(m=>m.dispose&&m.dispose())}});comp.dispose&&comp.dispose();R.dispose();R.forceContextLoss&&R.forceContextLoss();wrap.remove()};
@@ -11281,7 +11281,7 @@ function GLT(canvas){if(typeof THREE==='undefined')return null;let R;try{R=new T
    const L2=mk(land,landM,0),W2=mk(wat,wM,1);const GR=null;if(W2){water.push(wt)}return{land:L2,water:W2,grass:GR}},
   scene:S,look:LK,
   stat(m){if(!m)return;for(const o of[m.land,m.water,m.grass])if(o&&!statics.has(o)){statics.add(o);S.add(o)}},
-  begin(w,h){const QS=QL[Q.lv];const cw=canvas.clientWidth,ch=canvas.clientHeight;if(cw&&ch){const d=Math.min(devicePixelRatio||1,QS.d);w=Math.max(2,Math.round(cw*d));h=Math.max(2,Math.round(ch*d))}const sz=R.getSize(new T3.Vector2());if(sz.x!==w||sz.y!==h){R.setSize(w,h,false);if(comp){comp.setSize(w,h);bloom.resolution.set(w/2,h/2)}}for(const k in POOL)POOL[k].n=0;blendOn=0},
+  begin(w,h){const QS=QL[Q.lv];const cw=canvas.clientWidth,ch=canvas.clientHeight;if(cw&&ch){const d=Math.min(devicePixelRatio||1,QS.d);w=Math.max(2,Math.round(cw*d));h=Math.max(2,Math.round(ch*d))}const sz=R.getSize(new T3.Vector2());if(sz.x!==w||sz.y!==h||canvas.width!==w||canvas.height!==h){R.setPixelRatio(1);R.setSize(w,h,false);if(comp){comp.setSize(w,h);bloom.resolution.set(w/2,h/2)}}for(const k in POOL)POOL[k].n=0;blendOn=0},
   parts(L,ol){for(const p of L){const gl2=p[3]||0;put(p[0],p[1],p[2],gl2>=.5?'glow':'lit');if(ol&&!p[4]&&gl2<.95)put(p[0],p[1],p[2],'line')}if(ol)ow.value=ol*.55},
   draw(k,M,c,glow=0,alpha){if(blendOn){if(c[0]+c[1]+c[2]<.4)return;put(k,M,c,'add',alpha==null?1:alpha);return}put(k,M,c,(glow||0)>=.5?'glow':'lit')},
   blend(v){blendOn=v},zclear(){},
