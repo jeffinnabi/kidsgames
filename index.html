@@ -673,6 +673,11 @@ i.coin{display:inline-block;width:.95em;height:.95em;border-radius:50%;backgroun
 .zacts:empty{display:none}.zkn{display:flex;align-items:center;gap:6px;background:rgba(255,255,255,.9);border:3px solid #2a2140;border-radius:14px;padding:4px 8px;font:800 15px var(--body,system-ui);color:#2a2140}
 .zexit{position:absolute;right:10px;top:10px;border:3px solid #2a2140;border-radius:14px;background:#ffd23f;font:800 16px var(--body,system-ui);padding:9px 14px;box-shadow:0 3px 0 #2a2140;color:#2a2140}
 .ztop.zk .zname{display:none}
+.zopt{margin-top:12px}.zopt>span{display:block;font:800 15px var(--body,system-ui);color:#2a2140;margin-bottom:5px}
+.zchips{display:flex;flex-wrap:wrap;gap:6px}
+.zchip{display:flex;align-items:center;gap:6px;border:3px solid #2a2140;border-radius:12px;background:#fff;padding:5px 9px 5px 6px;font:800 13px var(--body,system-ui);color:#2a2140}
+.zchip i{width:18px;height:18px;border-radius:6px;border:2px solid #2a2140;display:block}
+.zchip.on{background:#ffd23f;box-shadow:inset 0 -3px 0 rgba(0,0,0,.15)}
 </style></head>
 <body><div id="app"></div><canvas id="fx"></canvas>
 <script>
@@ -733,7 +738,7 @@ function showPlayers(){clear();tint('#ffc730');const s=el(`<div class="players">
  db.players.forEach(p=>{const b=el(`<button class="seat"><span class="av">${p.av}</span><span class="n"></span></button>`);b.querySelector('.n').textContent=p.name;b.onclick=()=>{db.cur=p.id;save();sfx.good();showStreet()};r.append(b)});
  if(db.players.length<6){const a=el(`<button class="seat add"><span class="av">+</span><span>New player</span></button>`);a.onclick=()=>editPlayer();r.append(a)}
  if(db.players.length){const e=el(`<button class="btn plain">Change a player</button>`);let on=false;e.onclick=()=>{on=!on;e.textContent=on?'Now tap a player':'Change a player';r.querySelectorAll('.seat:not(.add)').forEach((b,i)=>b.onclick=on?()=>editPlayer(db.players[i]):()=>{db.cur=db.players[i].id;save();showStreet()})};s.append(e)}
- s.append(fsBtn(1));s.append(el('<small style="opacity:.6">Version 62</small>'));app.append(s)}
+ s.append(fsBtn(1));s.append(el('<small style="opacity:.6">Version 63</small>'));app.append(s)}
 const AVS=['🦊','🐼','🦄','🐯','🐸','🐙','🦖','🐱','🐶','🦋','🐲','🤖','🐵','🦁','🐧','🐰','👾','🦈'];
 function editPlayer(p){clear();let av=p?p.av:pick(AVS.filter(a=>!db.players.some(q=>q.av===a)));
  const s=el(`<form class="players"><h1>${p?'Change player':'Pick your animal'}</h1><div class="avs"></div><input class="name" maxlength="12" placeholder="Type a nickname" aria-label="Nickname" autocomplete="off" autocorrect="off"><div class="row"><button type="button" class="btn plain bk">Back</button><button type="submit" class="btn go">${p?'Save':"Let's play"}</button></div></form>`);
@@ -13696,15 +13701,21 @@ const ZSP={
  monkey:{n:'Monkeys',b:'jungle',g:10,bob:.05,v:.9,s:1},penguin:{n:'Penguins',b:'snow',g:8,bob:.02,v:.45,s:1,wad:.18,pond:1},flamingo:{n:'Flamingos',b:'pond',g:6,bob:.02,v:.5,s:1,pond:1},
  clownfish:{n:'Clownfish',b:'tank',v:.6,s:2.2,aq:1},tang:{n:'Blue Tangs',b:'tank',v:.6,s:2,aq:1},shark:{n:'Sharks',b:'tank',v:.5,s:1,aq:1,big:1},turtle:{n:'Sea Turtles',b:'tank',v:.3,s:1.1,aq:1},
  jelly:{n:'Jellyfish',b:'tank',v:.12,s:1.3,aq:1},octopus:{n:'Octopuses',b:'tank',v:.15,s:1.1,aq:1,floor:1},dolphin:{n:'Dolphins',b:'tank',v:.8,s:1,aq:1,big:1},ray:{n:'Stingrays',b:'tank',v:.35,s:1.2,aq:1,floor:1}};
+const ZTER={grass:{n:'Grass',t:14,d:['tree','bush','flowers','fern'],c:'#5ab040'},savanna:{n:'Savanna',t:2,d:['acacia','rock','bush'],c:'#e0bc6a'},jungle:{n:'Jungle',t:3,d:['palm','tree','fern','bush','log'],c:'#2f7a2f'},
+ desert:{n:'Desert',t:12,d:['cactus','boulder','deadtree','cactus'],c:'#f2dc9a'},rocky:{n:'Rocky',t:13,d:['boulder','rock','pine','deadtree'],c:'#9a968c'},snow:{n:'Snow',t:4,d:['pine','snowrock'],c:'#eef6fc'},
+ mud:{n:'Swamp',t:8,d:['rock','log','fern','deadtree'],c:'#7a5a3a'},outback:{n:'Outback',t:10,d:['acacia','rock','log','cactus'],c:'#d07a44'},bamboo:{n:'Bamboo',t:9,d:['bamboo','bamboo','rock','fern'],c:'#7ab84a'}};
+const ZWALL={fence:{n:'Wood Fence',c:'#b07a44'},glass:{n:'Glass',c:'#bfe8ff'},cage:{n:'Cage',c:'#5a6270'},stone:{n:'Stone Wall',c:'#a8a090'},bamboo:{n:'Bamboo',c:'#b8c860'},hedge:{n:'Hedge',c:'#3f8f38'},ice:{n:'Ice Wall',c:'#cfe8f8'}};
+const ZWDEF={lion:'stone',tiger:'glass',monkey:'cage',panda:'bamboo',polarbear:'ice',penguin:'ice',kangaroo:'fence',flamingo:'hedge'};
+function zTer(e){return e.ter||(ZSP[e.sp].b==='pond'?'grass':ZSP[e.sp].b)}function zWall(e){return e.wall||ZWDEF[e.sp]||'fence'}function zWat(e){return e.wat!=null?e.wat:ZSP[e.sp].pond?1:0}
 const ZLAND=Object.keys(ZSP).filter(k=>!ZSP[k].aq),ZAQ=Object.keys(ZSP).filter(k=>ZSP[k].aq);
 const ZBUILD={snack:{n:'Snack Stand',w:2,h:2},gift:{n:'Gift Shop',w:3,h:3},bench:{n:'Bench',w:1,h:1},tree:{n:'Tree',w:1,h:1},flowers:{n:'Flowers',w:1,h:1},lamp:{n:'Lamp',w:1,h:1}};
-const ZN=56;
+const ZN=176,ZC=88,ZOX=60,ZOY=120;// map is 176x176; the original 56x56 layout sits at the bottom middle
 function zooIcon(name,sz=64){const i=ZA.il?ZA.il.indexOf(name):-1;if(i<0)return'';const c=i%8,r=Math.floor(i/8);
  return `<span class="zico" style="width:${sz}px;height:${sz}px;background:url(zoo3d/icons.png) ${-c*sz}px ${-r*sz}px/${sz*8}px auto no-repeat"></span>`}
 
-function zooNew(){const z={v:1,name:'My Zoo',paths:[],ex:[],b:[],nid:1};const P=new Set();
- const pa=(x,y)=>{if(x>=0&&y>=0&&x<ZN&&y<ZN)P.add(y*ZN+x)};
- for(let y=12;y<ZN;y++){pa(27,y);pa(28,y)}
+function zooNew(){const z={v:2,name:'My Zoo',paths:[],ex:[],b:[],nid:1};const P=new Set();
+ const pa=(x,y)=>{x+=ZOX;y+=ZOY;if(x>=0&&y>=0&&x<ZN&&y<ZN)P.add(y*ZN+x)};
+ const ON=56;for(let y=12;y<ON;y++){pa(27,y);pa(28,y)}
  for(let x=10;x<=45;x++){pa(x,12);pa(x,32)}
  for(let y=12;y<=46;y++){pa(10,y);pa(45,y)}for(let x=10;x<=45;x++)pa(x,46);
  z.paths=[...P];
@@ -13712,7 +13723,9 @@ function zooNew(){const z={v:1,name:'My Zoo',paths:[],ex:[],b:[],nid:1};const P=
  z.ex.push({id:z.nid++,x:30,y:35,w:10,h:9,sp:'penguin',n:5,food:.35,dirt:.5});
  z.ex.push({id:z.nid++,x:30,y:25,w:7,h:5,sp:'clownfish',n:6,food:.9,dirt:0,tank:1});z.ex.push({id:z.nid++,x:17,y:22,w:9,h:8,sp:'giraffe',n:2,food:.6,dirt:.2});
  z.b.push({t:'snack',x:23,y:47},{t:'gift',x:30,y:47},{t:'bench',x:26,y:40},{t:'bench',x:29,y:40},{t:'tree',x:25,y:50},{t:'tree',x:30,y:50},{t:'flowers',x:26,y:49},{t:'flowers',x:29,y:49},{t:'lamp',x:26,y:44},{t:'lamp',x:29,y:44});
+ z.ex.forEach(e=>{e.x+=ZOX;e.y+=ZOY});z.b.forEach(b=>{b.x+=ZOX;b.y+=ZOY});
  return z}
+function zooMigrate(z){if((z.v||1)>=2)return z;const O=56;z.paths=z.paths.map(i=>((i/O|0)+ZOY)*ZN+i%O+ZOX);z.ex.forEach(e=>{e.x+=ZOX;e.y+=ZOY});z.b.forEach(b=>{b.x+=ZOX;b.y+=ZOY});z.v=2;return z}
 
 GAMES.push({id:'zoot',name:'Pawsome Zoo',bar:'#3a9a3f',
  shop:()=>`<svg viewBox="0 0 400 300" preserveAspectRatio="xMidYMax meet"><path d="M30 300V150H370V300Z" fill="#8fd16a" ${ln}/><path d="M60 300V110H100V300ZM300 300V110H340V300Z" fill="#d8b078" ${ln}/><path d="M50 100H350V150H50Z" fill="#3a9a3f" ${ln}/><text x="200" y="136" text-anchor="middle" font-family="Titan One" font-size="30" fill="#fff">Pawsome Zoo</text><circle cx="200" cy="72" r="28" fill="#ffd23f" ${ln}/><ellipse cx="200" cy="80" rx="11" ry="9" fill="#8a5a32"/><circle cx="187" cy="65" r="5" fill="#8a5a32"/><circle cx="196" cy="60" r="5" fill="#8a5a32"/><circle cx="205" cy="60" r="5" fill="#8a5a32"/><circle cx="214" cy="65" r="5" fill="#8a5a32"/><path d="M110 300V200H290V300" fill="none" stroke="#b07a44" stroke-width="10"/><path d="M110 232H290M110 266H290" stroke="#b07a44" stroke-width="8"/><ellipse cx="160" cy="250" rx="34" ry="24" fill="#e0a85a" ${ln}/><circle cx="160" cy="226" r="24" fill="#a8642a" ${ln}/><circle cx="160" cy="228" r="15" fill="#e0a85a" ${ln}/><ellipse cx="248" cy="246" rx="22" ry="34" fill="#232a3a" ${ln}/><ellipse cx="248" cy="252" rx="13" ry="24" fill="#fff"/><path d="M243 232L248 240L253 232Z" fill="#ff9a2a"/></svg>`,
@@ -13722,19 +13735,19 @@ GAMES.push({id:'zoot',name:'Pawsome Zoo',bar:'#3a9a3f',
   return()=>{dead=true;if(stop)stop()}}});
 
 function zooRun(root,api){
- const T=THREE;api.d.zoo=api.d.zoo||zooNew();const Z=api.d.zoo;Z.b=Z.b.filter(b=>{const d=ZBUILD[b.t];return !(b.x+d.w>22&&b.x<34&&b.y+d.h>ZN-5)});
+ const T=THREE;api.d.zoo=zooMigrate(api.d.zoo||zooNew());const Z=api.d.zoo;Z.b=Z.b.filter(b=>{const d=ZBUILD[b.t];return !(b.x+d.w>ZC-6&&b.x<ZC+6&&b.y+d.h>ZN-5)});
  root.innerHTML='';root.style.background='#7ec8f0';
  const wrap=document.createElement('div');wrap.className='zwrap';root.append(wrap);
  const cv=document.createElement('canvas');cv.className='zcv';wrap.append(cv);
  let R;try{R=new T.WebGLRenderer({canvas:cv,antialias:!DEVQ.weak,powerPreference:'high-performance'})}catch(e){wrap.innerHTML='<div class="zload">This device cannot show 3D.</div>';return()=>{}}
  R.outputColorSpace=T.SRGBColorSpace;R.setClearColor(0xcdeefc);
  const S=new T.Scene();S.fog=new T.Fog(0xcdeefc,62,135);
- const sky=new T.Mesh(new T.SphereGeometry(170,32,16),new T.ShaderMaterial({side:T.BackSide,depthWrite:false,fog:false,uniforms:{},
+ const sky=new T.Mesh(new T.SphereGeometry(320,32,16),new T.ShaderMaterial({side:T.BackSide,depthWrite:false,fog:false,uniforms:{},
   vertexShader:'varying vec3 vD;void main(){vD=normalize(position);vec4 p=modelViewMatrix*vec4(position,1.);gl_Position=projectionMatrix*p;}',
   fragmentShader:'varying vec3 vD;void main(){float h=max(vD.y,0.);vec3 c=mix(vec3(.80,.93,.99),vec3(.32,.62,.95),pow(h,.6));vec3 sd=normalize(vec3(-.5,.55,-.6));float s=max(dot(vD,sd),0.);c+=vec3(1.,.9,.7)*(pow(s,40.)*.6+pow(s,6.)*.12);gl_FragColor=vec4(c,1.);}'}));
  sky.renderOrder=-10;sky.frustumCulled=false;
  const hillM=new T.MeshLambertMaterial({color:0x6aa85a});const hills=new T.Group();
- for(let i=0;i<14;i++){const a=i/14*Math.PI*2+.2,rr=78+(i%3)*10;const h=new T.Mesh(new T.SphereGeometry(1,20,10),hillM);h.scale.set(14+(i%4)*4,5+(i*7%5)*2,12+(i%3)*4);h.position.set(28+Math.cos(a)*rr,-1.5,28+Math.sin(a)*rr);hills.add(h)}
+ for(let i=0;i<14;i++){const a=i/14*Math.PI*2+.2,rr=78+(i%3)*10;const h=new T.Mesh(new T.SphereGeometry(1,20,10),hillM);h.scale.set(14+(i%4)*4,5+(i*7%5)*2,12+(i%3)*4);h.position.set(ZC+Math.cos(a)*(rr+70),-1.5,ZC+Math.sin(a)*(rr+70));h.scale.multiplyScalar(1.8);hills.add(h)}
  const cam=new T.PerspectiveCamera(38,1,.3,200);
  S.add(new T.HemisphereLight(0xeaf6ff,0x6a8a4a,1.6));const sun=new T.DirectionalLight(0xfff0d8,1.9);sun.position.set(-.5,1,.6);S.add(sun);
  const U={uT:{value:0}};
@@ -13787,10 +13800,10 @@ mat3 zrZ(float a){float c=cos(a),s=sin(a);return mat3(c,s,0.,-s,c,0.,0.,0.,1.);}
  /* ---------- ground: tile map in a texture ---------- */
  const TT={grass:0,path:1,savanna:2,jungle:3,snow:4,water:5,tank:6,plaza:7,mud:8,bamboo:9,outback:10,pond:11};
  const tdata=new Uint8Array(ZN*ZN*4);const ttex=new T.DataTexture(tdata,ZN,ZN);ttex.magFilter=T.NearestFilter;ttex.minFilter=T.NearestFilter;ttex.needsUpdate=true;
- const CL=[];for(let i=0;i<10;i++)CL.push(new T.Vector3(-999,-999,1));
+ const CL=[];for(let i=0;i<22;i++)CL.push(new T.Vector3(-999,-999,1));
  const gmat=new T.ShaderMaterial({uniforms:{uTile:{value:ttex},uT:U.uT,uCl:{value:CL},fogColor:{value:new T.Color(0xcdeefc)},fogNear:{value:62},fogFar:{value:135}},
   vertexShader:`varying vec2 vW;varying float vD;void main(){vec4 w=modelMatrix*vec4(position,1.);vW=w.xz;vec4 mv=viewMatrix*w;vD=-mv.z;gl_Position=projectionMatrix*mv;}`,
-  fragmentShader:`uniform sampler2D uTile;uniform float uT;uniform vec3 uCl[10];uniform vec3 fogColor;uniform float fogNear,fogFar;varying vec2 vW;varying float vD;
+  fragmentShader:`uniform sampler2D uTile;uniform float uT;uniform vec3 uCl[22];uniform vec3 fogColor;uniform float fogNear,fogFar;varying vec2 vW;varying float vD;
 float h(vec2 p){return fract(sin(dot(p,vec2(127.1,311.7)))*43758.5);}
 float n2(vec2 p){vec2 i=floor(p),f=fract(p);f=f*f*(3.-2.*f);return mix(mix(h(i),h(i+vec2(1,0)),f.x),mix(h(i+vec2(0,1)),h(i+1.),f.x),f.y);}
 float ty(vec2 c){if(c.x<0.||c.y<0.||c.x>=${ZN}.||c.y>=${ZN}.)return 0.;return floor(texture2D(uTile,(c+.5)/${ZN}.).r*255.+.5);}
@@ -13806,14 +13819,17 @@ vec3 base(float t,vec2 p){float n=n2(p*1.7)*.6+n2(p*6.)*.4;
  if(t<8.5)return mix(vec3(.5,.36,.24),vec3(.6,.45,.3),n);
  if(t<9.5)return mix(vec3(.38,.62,.26),vec3(.5,.7,.32),n);
  if(t<10.5)return mix(vec3(.82,.5,.3),vec3(.9,.6,.36),n);
- float w=sin(p.x*3.+uT*1.5)*sin(p.y*2.7-uT*1.2);return mix(vec3(.3,.65,.85),vec3(.5,.82,.95),.5+.5*w);}
+ if(t<11.5){float w=sin(p.x*3.+uT*1.5)*sin(p.y*2.7-uT*1.2);return mix(vec3(.3,.65,.85),vec3(.5,.82,.95),.5+.5*w);}
+ if(t<12.5){float rp=sin(p.x*2.2+sin(p.y*.9)*2.)*.5+.5;return mix(vec3(.93,.84,.6),vec3(.99,.92,.7),rp*.6+n*.4);}
+ if(t<13.5){float cr=smoothstep(.02,.0,abs(n2(p*2.3)-.5));return mix(mix(vec3(.55,.54,.5),vec3(.68,.66,.6),n),vec3(.4,.39,.36),cr*.7);}
+ return mix(vec3(.3,.62,.22),vec3(.42,.74,.28),n)+vec3(.08,.06,0.)*step(.93,h(floor(p*4.)));}
 void main(){vec2 c=floor(vW);float t=ty(c);vec3 col=base(t,vW);vec2 f=fract(vW);
  if(t>.5&&t<1.5){float e=1.;if(ty(c+vec2(1,0))!=1.)e=min(e,1.-f.x);if(ty(c-vec2(1,0))!=1.)e=min(e,f.x);if(ty(c+vec2(0,1))!=1.)e=min(e,1.-f.y);if(ty(c-vec2(0,1))!=1.)e=min(e,f.y);col*=mix(.78,1.,smoothstep(.0,.12,e));}
  if(t<.5){float e=1.;if(ty(c+vec2(1,0))==1.)e=min(e,1.-f.x);if(ty(c-vec2(1,0))==1.)e=min(e,f.x);if(ty(c+vec2(0,1))==1.)e=min(e,1.-f.y);if(ty(c-vec2(0,1))==1.)e=min(e,f.y);col*=mix(.82,1.,smoothstep(.0,.25,e));}
  col*=.95+.05*n2(vW*.3);
- float cs=1.;for(int i=0;i<10;i++){vec3 c=uCl[i];float d=length((vW-c.xy)*vec2(.8,1.))/c.z;cs-=.2*(1.-smoothstep(.35,1.,d));}col*=max(cs,.72);
+ float cs=1.;for(int i=0;i<22;i++){vec3 c=uCl[i];float d=length((vW-c.xy)*vec2(.8,1.))/c.z;cs-=.2*(1.-smoothstep(.35,1.,d));}col*=max(cs,.72);
  gl_FragColor=vec4(mix(col,fogColor,smoothstep(fogNear,fogFar,vD)),1.);}`});
- const ground=new T.Mesh(new T.PlaneGeometry(ZN+200,ZN+200),gmat);ground.rotation.x=-Math.PI/2;ground.position.set(ZN/2,0,ZN/2);S.add(ground);S.add(sky);S.add(hills);
+ const ground=new T.Mesh(new T.PlaneGeometry(ZN+400,ZN+400),gmat);ground.rotation.x=-Math.PI/2;ground.position.set(ZN/2,0,ZN/2);S.add(ground);S.add(sky);S.add(hills);
  gmat.uniforms.uTile.value=ttex;
  const edgeM=new T.Mesh(new T.PlaneGeometry(ZN,ZN),new T.MeshBasicMaterial({color:0x000000,transparent:true,opacity:0}));
  /* blob shadows */
@@ -13825,29 +13841,31 @@ void main(){vec2 c=floor(vW);float t=ty(c);vec3 col=base(t,vW);vec2 f=fract(vW);
  const G=new Int16Array(ZN*ZN);// 0 grass, 1 path, -1 exhibit/tank, -2 building
  const OWN=new Int32Array(ZN*ZN);
  function rebuildGrid(){G.fill(0);OWN.fill(0);Z.paths.forEach(i=>G[i]=1);
-  for(let x=22;x<=33;x++)for(let y=ZN-5;y<ZN;y++){G[y*ZN+x]=1}
+  for(let x=ZC-6;x<=ZC+5;x++)for(let y=ZN-5;y<ZN;y++){G[y*ZN+x]=1}
   Z.ex.forEach(e=>{for(let y=e.y;y<e.y+e.h;y++)for(let x=e.x;x<e.x+e.w;x++){G[y*ZN+x]=-1;OWN[y*ZN+x]=e.id}});
   Z.b.forEach((b,k)=>{const d=ZBUILD[b.t];for(let y=b.y;y<b.y+d.h;y++)for(let x=b.x;x<b.x+d.w;x++){G[y*ZN+x]=-2;OWN[y*ZN+x]=-(k+1)}});
-  for(let i=0;i<ZN*ZN;i++)tdata[i*4]=G[i]===1?(i%ZN>=22&&i%ZN<=33&&i/ZN>=ZN-5?TT.plaza:TT.path):0;
-  Z.ex.forEach(e=>{const sp=ZSP[e.sp];const t=e.tank?TT.tank:TT[sp.b]||0;
+  for(let i=0;i<ZN*ZN;i++)tdata[i*4]=G[i]===1?(i%ZN>=ZC-6&&i%ZN<=ZC+5&&i/ZN>=ZN-5?TT.plaza:TT.path):0;
+  Z.ex.forEach(e=>{const sp=ZSP[e.sp];const t=e.tank?TT.tank:ZTER[zTer(e)].t;
    for(let y=e.y;y<e.y+e.h;y++)for(let x=e.x;x<e.x+e.w;x++)tdata[(y*ZN+x)*4]=t;
-   if(!e.tank&&sp.pond){const pw=Math.max(2,Math.floor(e.w*.45)),ph=Math.max(2,Math.floor(e.h*.4));e.pond={x:e.x+e.w-pw-1,y:e.y+1,w:pw,h:ph};for(let y=e.pond.y;y<e.pond.y+ph;y++)for(let x=e.pond.x;x<e.pond.x+pw;x++)tdata[(y*ZN+x)*4]=TT.water}else e.pond=null});
+   if(!e.tank&&zWat(e)){const pw=Math.max(2,Math.floor(e.w*.45)),ph=Math.max(2,Math.floor(e.h*.4));e.pond={x:e.x+e.w-pw-1,y:e.y+1,w:pw,h:ph};for(let y=e.pond.y;y<e.pond.y+ph;y++)for(let x=e.pond.x;x<e.pond.x+pw;x++)tdata[(y*ZN+x)*4]=TT.water}else e.pond=null});
   ttex.needsUpdate=true}
 
  /* ---------- static scenery (rebuilt when the layout changes) ---------- */
- const DECO={};const DMAX={fpost:900,frail:900,poop:160,tree:260,pine:200,acacia:200,hedge:260,tuft:DEVQ.weak?450:1100,bubbles:260};
- ['acacia','tree','palm','pine','bush','rock','snowrock','bamboo','flowers','log','fpost','frail','bowl','food','poop','bench','lamp','snack','gift','seaweed','coral','hedge','tuft','bubbles'].forEach(n=>DECO[n]=pool(n,DMAX[n]||120));
+ const DECO={};const DMAX={fpost:1600,frail:1600,poop:300,tree:300,pine:240,acacia:240,hedge:640,tuft:DEVQ.weak?450:1100,bubbles:400,bush:200,rock:200,bench:200,lamp:200,flowers:200};
+ ['cage','cpost','gpost','gbase','wall','bamboof','icewall'].forEach(n=>DMAX[n]=1600);Object.assign(DMAX,{cactus:200,boulder:200,deadtree:200,fern:200,hedge:2200,palm:200,log:200});
+ ['acacia','tree','palm','pine','bush','rock','snowrock','bamboo','flowers','log','fpost','frail','bowl','food','poop','bench','lamp','snack','gift','seaweed','coral','hedge','tuft','bubbles','cage','cpost','gpost','gbase','wall','bamboof','icewall','cactus','boulder','deadtree','fern'].forEach(n=>DECO[n]=pool(n,DMAX[n]||120));
+ const glG=new T.BoxGeometry(1,1,.04);glG.translate(0,.66,0);const GLS=new T.InstancedMesh(glG,new T.MeshLambertMaterial({color:0xcff0ff,transparent:true,opacity:.28,depthWrite:false}),1600);GLS.frustumCulled=false;GLS.count=0;GLS.renderOrder=4;S.add(GLS);
  const FLW=pool('flower1',DEVQ.weak?60:160,{slots:1});const PETAL=[[1,.45,.6],[1,.85,.2],[.7,.5,1],[1,1,1],[1,.6,.3],[.5,.75,1]];
- const OUTER=[];{const r=rnd(77);for(let i=0;i<420&&OUTER.length<230;i++){const a=r()*Math.PI*2,rr=ZN*.72+r()*26;const x=28+Math.cos(a)*rr,z=28+Math.sin(a)*rr;
-   if(x>-1.5&&x<ZN+1.5&&z>-1.5&&z<ZN+1.5)continue;if(Math.abs(x-28)<7&&z>ZN-2)continue;OUTER.push({t:r()<.45?'pine':r()<.7?'tree':'acacia',x,z,yaw:r()*6,s:.9+r()*.7})}}
- const fountains=[24.3,31.7].map(x=>{const f=new T.Mesh(geo('fountain'),mat());f.position.set(x,0,ZN-3);f.scale.setScalar(.85);S.add(f);return f});
+ const OUTER=[];{const r=rnd(77),NT=DEVQ.weak?150:300;for(let i=0;i<NT*3&&OUTER.length<NT;i++){const side=(r()*4)|0,u=r()*(ZN+30)-15,o=2+r()*r()*16;
+   const x=side===0?u:side===1?u:side===2?-o:ZN+o,z=side===0?-o:side===1?ZN+o:u;if(Math.abs(x-ZC)<8&&z>ZN-2)continue;OUTER.push({t:r()<.45?'pine':r()<.7?'tree':'acacia',x,z,yaw:r()*6,s:.9+r()*.7})}}
+ const FX=[ZC-3.7,ZC+3.7];const fountains=FX.map(x=>{const f=new T.Mesh(geo('fountain'),mat());f.position.set(x,0,ZN-3);f.scale.setScalar(.85);S.add(f);return f});
  const tankMeshes=[];
  const waterMat=new T.MeshLambertMaterial({color:0x4fc0ff,transparent:true,opacity:.2,depthWrite:false});
  const frameMat=new T.MeshLambertMaterial({color:0x37506a});
- const gate=new T.Mesh(geo('gate'),mat());gate.position.set(28,0,ZN-1.5);S.add(gate);
+ const gate=new T.Mesh(geo('gate'),mat());gate.position.set(ZC,0,ZN-1.5);S.add(gate);
  function rnd(seed){let s=seed*9301+49297;return()=>{s=(s*9301+49297)%233280;return s/233280}}
  const BIOD={savanna:['acacia','rock','bush'],jungle:['palm','tree','bush','log'],bamboo:['bamboo','bamboo','rock'],snow:['pine','snowrock'],mud:['rock','log','bush'],outback:['acacia','rock','log'],pond:['bush','flowers','rock']};
- function rebuildScene(){const cnt={};Object.keys(DECO).forEach(k=>cnt[k]=0);const add=(n,x,z,yaw,s,y=0)=>{const P=DECO[n];put(P,cnt[n]++,x,y,z,yaw,s,[Math.random()*10,0,0,1])};
+ function rebuildScene(){const cnt={};let ngl=0;Object.keys(DECO).forEach(k=>cnt[k]=0);const add=(n,x,z,yaw,s,y=0)=>{const P=DECO[n];put(P,cnt[n]++,x,y,z,yaw,s,[Math.random()*10,0,0,1])};
   tankMeshes.forEach(m=>S.remove(m));tankMeshes.length=0;
   Z.ex.forEach(e=>{const r=rnd(e.id*7+3);
    if(e.tank){const w=e.w,h=e.h,H=1.6;const wm=new T.Mesh(new T.BoxGeometry(w-.1,H,h-.1),waterMat);wm.position.set(e.x+w/2,H/2,e.y+h/2);wm.renderOrder=3;S.add(wm);tankMeshes.push(wm);
@@ -13857,40 +13875,48 @@ void main(){vec2 c=floor(vW);float t=ty(c);vec3 col=base(t,vW);vec2 f=fract(vW);
      fr(w,.25,.14,e.x+w/2,.12,e.y);fr(w,.25,.14,e.x+w/2,.12,e.y+h);fr(.14,.25,h,e.x,.12,e.y+h/2);fr(.14,.25,h,e.x+w,.12,e.y+h/2);
      const k=Math.max(2,Math.round(w*h/5));for(let i=0;i<k;i++)add(r()<.6?'seaweed':'coral',e.x+.5+r()*(w-1),e.y+.5+r()*(h-1),r()*6,.7+r()*.4);
      return}
-   for(let x=e.x;x<e.x+e.w;x++){add('frail',x+.5,e.y,0,1);add('frail',x+.5,e.y+e.h,0,1)}
-   for(let y=e.y;y<e.y+e.h;y++){add('frail',e.x,y+.5,Math.PI/2,1);add('frail',e.x+e.w,y+.5,Math.PI/2,1)}
-   for(let x=e.x;x<=e.x+e.w;x++){add('fpost',x,e.y,0,1);add('fpost',x,e.y+e.h,0,1)}
-   for(let y=e.y+1;y<e.y+e.h;y++){add('fpost',e.x,y,0,1);add('fpost',e.x+e.w,y,0,1)}
-   const list=BIOD[ZSP[e.sp].b]||['bush'];const k=Math.max(1,Math.round(e.w*e.h/9));
+   const wl=zWall(e),SEG={fence:['frail',1],glass:['gbase',1],cage:['cage',1],stone:['wall',1],bamboo:['bamboof',1],hedge:['hedge',.82],ice:['icewall',1]}[wl],PST={fence:'fpost',glass:'gpost',cage:'cpost'}[wl];
+   const seg=(x,z,yaw)=>{add(SEG[0],x,z,yaw,SEG[1]);if(wl==='glass'&&ngl<1600){V3.set(x,0,z);Q.setFromAxisAngle(YA,yaw);SC.set(1,1,1);M4.compose(V3,Q,SC);GLS.setMatrixAt(ngl++,M4)}};
+   for(let x=e.x;x<e.x+e.w;x++){seg(x+.5,e.y,0);seg(x+.5,e.y+e.h,0)}
+   for(let y=e.y;y<e.y+e.h;y++){seg(e.x,y+.5,Math.PI/2);seg(e.x+e.w,y+.5,Math.PI/2)}
+   if(PST){const st=wl==='glass'?2:1;for(let x=e.x;x<=e.x+e.w;x+=st){add(PST,x,e.y,0,1);add(PST,x,e.y+e.h,0,1)}for(let y=e.y+st;y<e.y+e.h;y+=st){add(PST,e.x,y,0,1);add(PST,e.x+e.w,y,0,1)}if(st>1){add(PST,e.x+e.w,e.y,0,1);add(PST,e.x+e.w,e.y+e.h,0,1)}}
+   const list=ZTER[zTer(e)].d;const k=Math.max(1,Math.round(e.w*e.h/9));
    for(let i=0;i<k;i++){let x,z,t=0;do{x=e.x+.8+r()*(e.w-1.6);z=e.y+.8+r()*(e.h-1.6);t++}while(t<20&&e.pond&&x>e.pond.x-.3&&x<e.pond.x+e.pond.w+.3&&z>e.pond.y-.3&&z<e.pond.y+e.pond.h+.3);add(list[i%list.length],x,z,r()*6,.8+r()*.4)}
    e.bowl=[e.x+1,e.y+e.h-1];add('bowl',e.bowl[0],e.bowl[1],0,1)});
   Z.b.forEach(b=>{const d=ZBUILD[b.t];const x=b.x+d.w/2,z=b.y+d.h/2;const yaw=faceRoad(b.x,b.y,d.w,d.h);b.yaw=yaw;
    if(b.t==='tree')add('tree',x,z,b.x*1.3,1);else if(b.t==='flowers')add('flowers',x,z,b.x,1.2);else add(b.t,x,z,yaw,1)});
+  GLS.count=ngl;GLS.instanceMatrix.needsUpdate=true;
   OUTER.forEach(o=>add(o.t,o.x,o.z,o.yaw,o.s));
-  for(let x=-.5;x<=ZN+.5;x+=1.15){add('hedge',x,-.6,0,1);if(x<21.5||x>34.5)add('hedge',x,ZN+.6,0,1)}for(let z=.6;z<ZN;z+=1.15){add('hedge',-.6,z,Math.PI/2,1);add('hedge',ZN+.6,z,Math.PI/2,1)}
-  {const r=rnd(5);let nf=0;const tf=DECO.tuft.max;for(let y=-4;y<ZN+4;y++)for(let x=-4;x<ZN+4;x++){const inside=x>=0&&y>=0&&x<ZN&&y<ZN;if(inside&&G[y*ZN+x]!==0)continue;if(!inside&&(x>-1&&x<ZN&&y>-1&&y<ZN))continue;
-    if(r()<(inside?.42:.3)&&cnt.tuft<tf)add('tuft',x+r(),y+r(),r()*6,.8+r()*.7);
-    if(inside&&r()<.05&&nf<FLW.max){put(FLW,nf,x+r(),0,y+r(),r()*6,.9+r()*.5,[r()*10,0,0,1]);FLW.cs[0].setXYZ(nf,...PETAL[(r()*6)|0]);nf++}}done(FLW,nf)}
-  Object.keys(DECO).forEach(k=>{if(k!=='food'&&k!=='poop'&&k!=='bubbles')done(DECO[k],cnt[k])});
+  for(let x=-.5;x<=ZN+.5;x+=1.15){add('hedge',x,-.6,0,1);if(x<ZC-6.5||x>ZC+6.5)add('hedge',x,ZN+.6,0,1)}for(let z=.6;z<ZN;z+=1.15){add('hedge',-.6,z,Math.PI/2,1);add('hedge',ZN+.6,z,Math.PI/2,1)}
+  Object.keys(DECO).forEach(k=>{if(k!=='food'&&k!=='poop'&&k!=='bubbles'&&k!=='tuft')done(DECO[k],cnt[k])});scatter.x=-999;
   fillPops();}
+ /* grass tufts + wildflowers only around where you are looking (keeps it light on big maps) */
+ const scatter={x:-999,z:-999};
+ function scatterGrass(cx,cz){scatter.x=cx;scatter.z=cz;const R0=DEVQ.weak?18:24;let nt=0,nf=0;const tf=DECO.tuft.max;
+  const x0=Math.floor(cx-R0),x1=Math.ceil(cx+R0),y0=Math.floor(cz-R0),y1=Math.ceil(cz+R0);
+  for(let y=y0;y<y1;y++)for(let x=x0;x<x1;x++){const r=rnd((x+400)*1009+(y+400)*7);const inside=x>=0&&y>=0&&x<ZN&&y<ZN;if(inside&&G[y*ZN+x]!==0)continue;if(!inside&&x>-1&&x<ZN&&y>-1&&y<ZN)continue;
+   if(r()<.42&&nt<tf)put(DECO.tuft,nt++,x+r(),0,y+r(),r()*6,.8+r()*.7,[r()*10,0,0,1]);
+   if(inside&&r()<.05&&nf<FLW.max){put(FLW,nf,x+r(),0,y+r(),r()*6,.9+r()*.5,[r()*10,0,0,1]);FLW.cs[0].setXYZ(nf,...PETAL[(r()*6)|0]);nf++}}
+  done(DECO.tuft,nt);done(FLW,nf)}
  function faceRoad(x,y,w,h){const sides=[[0,1,0],[Math.PI,-1,0],[Math.PI/2,0,1],[-Math.PI/2,0,-1]];let best=0,bs=-1;
   const chk=(cx,cy)=>cx>=0&&cy>=0&&cx<ZN&&cy<ZN&&G[cy*ZN+cx]===1?1:0;
   sides.forEach((s,k)=>{let n=0;if(k===0)for(let i=x;i<x+w;i++)n+=chk(i,y+h);if(k===1)for(let i=x;i<x+w;i++)n+=chk(i,y-1);if(k===2)for(let j=y;j<y+h;j++)n+=chk(x+w,j);if(k===3)for(let j=y;j<y+h;j++)n+=chk(x-1,j);if(n>bs){bs=n;best=k}});return sides[best][0]}
 
  /* ---------- sky life: clouds, birds, butterflies ---------- */
- const CP=['cloud1','cloud2','cloud3'].map(n=>{const P=pool(n,5);P.im.material.transparent=true;P.im.material.depthWrite=false;P.im.renderOrder=6;return P});
- const clouds=[];{const r=rnd(11);for(let i=0;i<10;i++)clouds.push({k:i%3,x:-30+r()*(ZN+60),z:-20+r()*(ZN+40),y:16+r()*5,s:1.1+r()*.9,yaw:r()*.6-.3})}
+ const CP=['cloud1','cloud2','cloud3'].map(n=>{const P=pool(n,8);P.im.material.transparent=true;P.im.material.depthWrite=false;P.im.renderOrder=6;return P});
+ const clouds=[];{const r=rnd(11);for(let i=0;i<22;i++)clouds.push({k:i%3,x:-40+r()*(ZN+80),z:-30+r()*(ZN+60),y:16+r()*6,s:1.1+r()*1.1,yaw:r()*.6-.3})}
  function stepClouds(dt){const n=[0,0,0];const camY=cam.position.y;const op=mode==='keeper'?.95:Math.max(0,Math.min(.8,(camY-21)/10));
   CP.forEach(P=>{P.im.material.opacity=op;P.im.visible=op>.02});
-  clouds.forEach((c,i)=>{c.x+=dt*.55;if(c.x>ZN+40)c.x=-40;const P=CP[c.k];put(P,n[c.k]++,c.x,c.y,c.z,c.yaw,c.s,[0,0,0,1]);CL[i].set(c.x+3,c.z+1.5,4.2*c.s)});
+  clouds.forEach((c,i)=>{c.x+=dt*.55;if(c.x>ZN+45)c.x=-45;const P=CP[c.k];put(P,n[c.k]++,c.x,c.y,c.z,c.yaw,c.s,[0,0,0,1]);CL[i].set(c.x+3,c.z+1.5,4.2*c.s)});
   CP.forEach((P,k)=>done(P,n[k]))}
- const BP=pool('bird',8,{g:7});const birds=[];for(let i=0;i<6;i++)birds.push({cx:10+Math.random()*36,cz:10+Math.random()*36,r:5+Math.random()*9,a:Math.random()*6,y:9+Math.random()*4,sp:(Math.random()<.5?-1:1)*(.25+Math.random()*.2),ph:Math.random()*9});
- function stepBirds(dt){birds.forEach((b,i)=>{b.a+=b.sp*dt;if(Math.random()<dt*.02){b.cx=8+Math.random()*40;b.cz=8+Math.random()*40}const x=b.cx+Math.cos(b.a)*b.r,z=b.cz+Math.sin(b.a)*b.r;
+ const BP=pool('bird',8,{g:7});const birds=[];for(let i=0;i<8;i++)birds.push({cx:ZC-30+Math.random()*60,cz:ZN-60+Math.random()*50,r:5+Math.random()*9,a:Math.random()*6,y:9+Math.random()*4,sp:(Math.random()<.5?-1:1)*(.25+Math.random()*.2),ph:Math.random()*9});
+ function stepBirds(dt){birds.forEach((b,i)=>{b.a+=b.sp*dt;if(Math.random()<dt*.02){const fx=mode==='keeper'?kp.x:cs.x,fz=mode==='keeper'?kp.z:cs.z;b.cx=fx-25+Math.random()*50;b.cz=fz-25+Math.random()*50}const x=b.cx+Math.cos(b.a)*b.r,z=b.cz+Math.sin(b.a)*b.r;
   b.x=b.x==null?x:b.x+(x-b.x)*Math.min(1,dt*.8);b.z=b.z==null?z:b.z+(z-b.z)*Math.min(1,dt*.8);const yaw=Math.atan2(-Math.sin(b.a)*b.sp,Math.cos(b.a)*b.sp);
   const glide=.5+.5*Math.sin(U.uT.value*.7+b.ph)>.6?.2:1;put(BP,i,b.x,b.y+Math.sin(U.uT.value+b.ph)*.4,b.z,yaw,1.3,[b.ph,glide,0,1.4]);if(mode!=='keeper')shadow(b.x+2,b.z+1,.35)});done(BP,birds.length)}
+ const BPm=8;
  const FP=pool('butterfly',14,{slots:1});const WING=[[1,.6,.15],[.4,.7,1],[1,.95,.3],[1,.5,.8],[.6,1,.5],[.75,.5,1]];
- const flies=[];for(let i=0;i<(DEVQ.weak?6:12);i++){const c=WING[i%6];flies.push({x:5+Math.random()*46,z:5+Math.random()*46,y:.8,yaw:0,tx:0,tz:0,tm:0,ph:Math.random()*9,c,c2:c.map(v=>v*.75)})}
- function stepFlies(dt){flies.forEach((f,i)=>{f.tm-=dt;if(f.tm<=0){f.tx=Math.max(1,Math.min(ZN-1,f.x+(Math.random()-.5)*8));f.tz=Math.max(1,Math.min(ZN-1,f.z+(Math.random()-.5)*8));f.tm=3+Math.random()*4}
+ const flies=[];for(let i=0;i<(DEVQ.weak?6:12);i++){const c=WING[i%6];flies.push({x:ZC-20+Math.random()*40,z:ZN-40+Math.random()*30,y:.8,yaw:0,tx:0,tz:0,tm:0,ph:Math.random()*9,c,c2:c.map(v=>v*.75)})}
+ function stepFlies(dt){flies.forEach((f,i)=>{f.tm-=dt;if(f.tm<=0){const fx=mode==='keeper'?kp.x:cs.x,fz=mode==='keeper'?kp.z:cs.z;if(Math.hypot(f.x-fx,f.z-fz)>28){f.x=fx+(Math.random()-.5)*30;f.z=fz+(Math.random()-.5)*30}f.tx=Math.max(1,Math.min(ZN-1,f.x+(Math.random()-.5)*8));f.tz=Math.max(1,Math.min(ZN-1,f.z+(Math.random()-.5)*8));f.tm=3+Math.random()*4}
   const want=Math.atan2(f.tx-f.x,f.tz-f.z);let d=want-f.yaw;d=Math.atan2(Math.sin(d),Math.cos(d));f.yaw+=d*Math.min(1,dt*2)+Math.sin(U.uT.value*3+f.ph)*dt*2;
   f.x+=Math.sin(f.yaw)*dt*.9;f.z+=Math.cos(f.yaw)*dt*.9;const y=.7+Math.sin(U.uT.value*1.7+f.ph)*.35+Math.abs(Math.sin(U.uT.value*9+f.ph))*.1;
   put(FP,i,f.x,y,f.z,f.yaw,1.6,[f.ph,1,0,3.2]);FP.cs[0].setXYZ(i,...f.c);FP.cs[1].setXYZ(i,...f.c2)});done(FP,flies.length)}
@@ -13903,7 +13929,7 @@ void main(){vec2 c=floor(vW);float t=ty(c);vec3 col=base(t,vW);vec2 f=fract(vW);
  function fillPops(){const old=animals;animals=[];
   Z.ex.forEach(e=>{const n=Math.min(e.n,cap(e));for(let i=0;i<n;i++){const o=old.find(a=>a.e===e.id&&a.k===i&&a.sp===e.sp);
    animals.push(o||{e:e.id,k:i,sp:e.sp,x:e.x+1+Math.random()*(e.w-2),y:ZSP[e.sp].aq?.4+Math.random()*.9:0,z:e.y+1+Math.random()*(e.h-2),yaw:Math.random()*6,tx:0,tz:0,ty:.8,st:0,tm:Math.random()*3,walk:0,eat:0,ph:Math.random()*20,sp2:.8+Math.random()*.4})}})}
- function cap(e){const a=e.w*e.h,s=ZSP[e.sp];return Math.max(1,Math.min(8,Math.floor(a/(s.big?(s.aq?6:13):s.aq?3:6))))}
+ function cap(e){const a=e.w*e.h,s=ZSP[e.sp];return Math.max(1,Math.min(12,Math.floor(a/(s.big?(s.aq?6:13):s.aq?3:6))))}
  const exById=id=>Z.ex.find(e=>e.id===id);
  function stepAnimals(dt){const cnt={};
   animals.forEach(a=>{const e=exById(a.e);if(!e)return;const s=ZSP[a.sp];const happy=mood(e);a.tm-=dt;
@@ -13937,8 +13963,8 @@ void main(){vec2 c=floor(vW);float t=ty(c);vec3 col=base(t,vW);vec2 f=fract(vW);
   while(h<q.length){const c=q[h++];if(goals.has(c)){const p=[];let k=c;while(k>=0){p.push(k);k=prev[k]}return p.reverse()}
    for(const n of neighbors(c))if(prev[n]===-2&&G[n]===1){prev[n]=c;q.push(n)}}return null}
  function viewTiles(x,y,w,h){const s=new Set();for(let R=1;R<=4&&!s.size;R++)for(let i=x-R;i<x+w+R;i++)for(let j=y-R;j<y+h+R;j++){if(i>=x-R+1&&i<x+w+R-1&&j>=y-R+1&&j<y+h+R-1)continue;if(i<0||j<0||i>=ZN||j>=ZN)continue;const k=j*ZN+i;if(G[k]===1)s.add(k)}return s}
- const ENT=(ZN-1)*ZN+28;
- function newVisitor(){const r=Math.random,kid=r()<.35;return{x:28+(r()-.5),z:ZN-.5,yaw:Math.PI,path:null,pi:0,st:'pick',tm:0,seen:0,max:3+Math.floor(r()*4),tile:ENT,ox:(r()-.5)*.5,oz:(r()-.5)*.5,ph:r()*20,
+ const ENT=(ZN-1)*ZN+ZC;
+ function newVisitor(){const r=Math.random,kid=r()<.35;return{x:ZC+(r()-.5),z:ZN-.5,yaw:Math.PI,path:null,pi:0,st:'pick',tm:0,seen:0,max:3+Math.floor(r()*4),tile:ENT,ox:(r()-.5)*.5,oz:(r()-.5)*.5,ph:r()*20,
   s:kid?.66:.85+r()*.15,sp:kid?1.25:1,bal:kid&&r()<.45?BCOL[(r()*6)|0]:null,c:[SHIRT[(r()*9)|0],PANTS[(r()*5)|0],SKIN[(r()*5)|0],HAIR[(r()*6)|0]],walk:0,look:null,treat:0}}
  function stepVisitors(dt){const want=Math.min(DEVQ.weak?32:62,Z.ex.length?4+Z.ex.length*5+Z.b.filter(b=>b.t==='snack'||b.t==='gift').length*2:2);
   spawnT-=dt;if(visitors.length<want&&spawnT<=0){visitors.push(newVisitor());spawnT=1.2}
@@ -13989,7 +14015,7 @@ void main(){vec2 c=floor(vW);float t=ty(c);vec3 col=base(t,vW);vec2 f=fract(vW);
  function rating(){if(!Z.ex.length)return 0;const m=Z.ex.reduce((s,e)=>s+mood(e),0)/Z.ex.length;const variety=Math.min(1,new Set(Z.ex.map(e=>e.sp)).size/6);return Math.max(1,Math.min(5,Math.round(1+m*3+variety)))}
 
  /* ---------- keeper ---------- */
- const KP=pool('keeper',1,{bob:.02,g:9});const kp={x:28,z:ZN-4,yaw:Math.PI,walk:0,ph:0};
+ const KP=pool('keeper',1,{bob:.02,g:9});const kp={x:ZC,z:ZN-4,yaw:Math.PI,walk:0,ph:0};
  function blocked(x,z){if(x<.4||z<.4||x>ZN-.4||z>ZN-.4)return true;const r=.32;
   for(const [dx,dz] of [[r,0],[-r,0],[0,r],[0,-r]]){const i=Math.floor(z+dz)*ZN+Math.floor(x+dx);if(G[i]<0)return true}return false}
  const joy={x:0,y:0,on:false};const keys={};
@@ -14003,12 +14029,14 @@ void main(){vec2 c=floor(vW);float t=ty(c);vec3 col=base(t,vW);vec2 f=fract(vW);
  let nearEx=null,camYaw=0;
 
  /* ---------- camera ---------- */
- const cs={x:28,z:38,d:30,pitch:.95};
+ const cs={x:ZC,z:ZN-18,d:30,pitch:.95};
  function placeCam(dt){if(mode==='keeper'){const back=5.2,up=3.6;const tx=kp.x-Math.sin(camYaw)*back,tz=kp.z-Math.cos(camYaw)*back;
    let dy=kp.yaw-camYaw;dy=Math.atan2(Math.sin(dy),Math.cos(dy));if(kp.walk>.5&&Math.abs(dy)<2.4)camYaw+=dy*Math.min(1,dt*1.6);
    cam.position.lerp(V3.set(tx,up,tz),Math.min(1,dt*6));cam.lookAt(kp.x,1.1,kp.z);cam.fov=55}
-  else{cs.x=Math.max(0,Math.min(ZN,cs.x));cs.z=Math.max(0,Math.min(ZN+6,cs.z));cs.d=Math.max(9,Math.min(52,cs.d));
+  else{cs.x=Math.max(0,Math.min(ZN,cs.x));cs.z=Math.max(0,Math.min(ZN+6,cs.z));cs.d=Math.max(9,Math.min(120,cs.d));
    cam.position.set(cs.x,Math.sin(cs.pitch)*cs.d,cs.z+Math.cos(cs.pitch)*cs.d);cam.lookAt(cs.x,0,cs.z);cam.fov=38}
+  const fn=mode==='keeper'?62:cs.d*1.3+30,ff=mode==='keeper'?140:cs.d*2.6+70;S.fog.near=fn;S.fog.far=ff;gmat.uniforms.fogNear.value=fn;gmat.uniforms.fogFar.value=ff;cam.far=ff+60;
+  const fx=mode==='keeper'?kp.x:cs.x,fz=mode==='keeper'?kp.z:cs.z;if(Math.hypot(fx-scatter.x,fz-scatter.z)>8)scatterGrass(fx,fz);
   cam.updateProjectionMatrix()}
 
  /* ---------- UI ---------- */
@@ -14029,7 +14057,7 @@ void main(){vec2 c=floor(vW);float t=ty(c);vec3 col=base(t,vW);vec2 f=fract(vW);
   snack:'Tap the grass to place a snack stand.',gift:'Tap the grass to place a gift shop.',bench:'Tap to place a bench.',tree:'Tap to plant a tree.',flowers:'Tap to plant flowers.',keeper:''};
  function setMode(m){mode=m;ui.querySelectorAll('.ztool').forEach(b=>b.classList.toggle('on',b.dataset.t===m));$('.zhint').textContent=HINT[m]||'';closePanel();prev.visible=false;
   const k=m==='keeper';$('.ztools').hidden=k;$('.zjoy').hidden=!k;$('.zacts').hidden=!k;$('.zexit').hidden=!k;$('.ztop').classList.toggle('zk',k);
-  if(k){camYaw=Math.PI;const e=nearestEntrance();kp.x=28;kp.z=ZN-4;kp.yaw=Math.PI;cam.position.set(kp.x,3.6,kp.z+5);nearEx=undefined}}
+  if(k){camYaw=Math.PI;const e=nearestEntrance();kp.x=ZC;kp.z=ZN-4;kp.yaw=Math.PI;cam.position.set(kp.x,3.6,kp.z+5);nearEx=undefined}}
  function nearestEntrance(){return null}
  ui.querySelectorAll('.ztool').forEach(b=>b.onclick=()=>{sfx.tap();setMode(b.dataset.t)});$('.zexit').onclick=()=>{sfx.tap();setMode('look')};
  $('.zname').onclick=()=>{const v=prompt('Name your zoo',Z.name);if(v&&v.trim()){Z.name=v.trim().slice(0,24);hud();api.save()}};
@@ -14044,9 +14072,13 @@ void main(){vec2 c=floor(vW);float t=ty(c);vec3 col=base(t,vW);vec2 f=fract(vW);
   const p=panel(`<div class="zexh">${zooIcon(e.sp,64)}<div><h3>${sp.n}</h3><div class="zcount"><button class="zoomin">-</button><b>${n}</b><button class="zooplus">+</button></div></div></div>
    ${bar('Food',e.food,'#ff9a3a')}${bar('Clean',1-e.dirt,'#4fc0ff')}${bar('Happy',mood(e),'#ff5f8f')}
    <div class="zrow"><button class="zbig zfeed">Feed</button><button class="zbig zclean">Clean</button></div>
+   ${e.tank?'':`<div class="zopt"><span>Ground</span><div class="zchips">${Object.keys(ZTER).map(k=>`<button class="zchip${zTer(e)===k?' on':''}" data-ter="${k}"><i style="background:${ZTER[k].c}"></i>${ZTER[k].n}</button>`).join('')}</div></div>
+   <div class="zopt"><span>Walls</span><div class="zchips">${Object.keys(ZWALL).map(k=>`<button class="zchip${zWall(e)===k?' on':''}" data-wall="${k}"><i style="background:${ZWALL[k].c}"></i>${ZWALL[k].n}</button>`).join('')}</div></div>
+   <div class="zopt"><span>Pond</span><div class="zchips"><button class="zchip${zWat(e)?' on':''}" data-wat="1"><i style="background:#4fb0f0"></i>Pond</button><button class="zchip${zWat(e)?'':' on'}" data-wat="0"><i style="background:#9a8a6a"></i>No pond</button></div></div>`}
    <div class="zrow"><button class="zsmall zswap">Change animal</button><button class="zsmall zdel">Remove exhibit</button></div>`);
   p.querySelector('.zoomin').onclick=()=>{sfx.tap();e.n=Math.max(1,n-1);fillPops();exPanel(e);api.save()};
   p.querySelector('.zooplus').onclick=()=>{if(n>=cap(e)){toast('This exhibit is full. Make it bigger for more animals!',2200);return}sfx.pop();e.n=n+1;fillPops();exPanel(e);api.save()};
+  p.querySelectorAll('.zchip').forEach(b=>b.onclick=()=>{sfx.pop();if(b.dataset.ter)e.ter=b.dataset.ter;if(b.dataset.wall)e.wall=b.dataset.wall;if(b.dataset.wat)e.wat=+b.dataset.wat;const st=p.scrollTop;relayout();exPanel(e,1);$('.zpanel').scrollTop=st});
   p.querySelector('.zfeed').onclick=()=>{feed(e);exPanel(e)};p.querySelector('.zclean').onclick=()=>{clean(e);exPanel(e)};
   p.querySelector('.zswap').onclick=()=>{sfx.tap();picker(e.tank?ZAQ:ZLAND,k=>{e.sp=k;e.n=Math.min(e.n,cap(e));relayout();exPanel(e)},'Pick new animals')};
   p.querySelector('.zdel').onclick=()=>{sfx.tap();const q=panel(`<h3>Remove the ${sp.n} exhibit?</h3><div class="zrow"><button class="zbig zyes">Remove</button><button class="zbig zno">Keep it</button></div>`);
@@ -14074,7 +14106,7 @@ void main(){vec2 c=floor(vW);float t=ty(c);vec3 col=base(t,vW);vec2 f=fract(vW);
    const cx=(p[0].x+p[1].x)/2,cy=(p[0].y+p[1].y)/2;const k=cs.d/cv.clientHeight*.9;cs.x-=(cx-pinch.cx)*k;cs.z-=(cy-pinch.cy)*k;pinch.cx=cx;pinch.cy=cy;return}
   if(!drag)return;if(Math.hypot(e.clientX-drag.sx,e.clientY-drag.sy)>8)drag.moved=true;const g=groundAt(e.clientX,e.clientY);
   if(mode==='look'||!drag.g0){const k=cs.d/cv.clientHeight*.9;cs.x-=(e.clientX-drag.lx)*k;cs.z-=(e.clientY-drag.ly)*k*1.2}
-  else if((mode==='exhibit'||mode==='tank')&&g){const r=dragRect(drag.g0,g);const ok=rectOK(r.x,r.y,r.w,r.h)&&r.w>=(mode==='tank'?2:3)&&r.h>=(mode==='tank'?2:3)&&r.w<=14&&r.h<=14;showPrev(r,ok);drag.r=r;drag.ok=ok}
+  else if((mode==='exhibit'||mode==='tank')&&g){const r=dragRect(drag.g0,g);const ok=rectOK(r.x,r.y,r.w,r.h)&&r.w>=(mode==='tank'?2:3)&&r.h>=(mode==='tank'?2:3)&&r.w<=24&&r.h<=24;showPrev(r,ok);drag.r=r;drag.ok=ok}
   else if(mode==='path'&&g){paint(g,drag)}
   drag.lx=e.clientX;drag.ly=e.clientY});
  function paint(g,d){const i=Math.floor(g.z)*ZN+Math.floor(g.x);if(g.x<0||g.z<0||g.x>=ZN||g.z>=ZN)return;if(G[i]===0&&!d.painted.has(i)){d.painted.add(i);Z.paths.push(i);G[i]=1;tdata[i*4]=TT.path;ttex.needsUpdate=true;sfx.tap()}}
@@ -14109,7 +14141,7 @@ void main(){vec2 c=floor(vW);float t=ty(c);vec3 col=base(t,vW);vec2 f=fract(vW);
  const snd=zooAudio();
  function soundTick(dt){let near=null;const px=mode==='keeper'?kp.x:cs.x,pz=mode==='keeper'?kp.z:cs.z,R0=mode==='keeper'?10:14;let bd=R0;
   Z.ex.forEach(e=>{const cx=Math.max(e.x,Math.min(e.x+e.w,px)),cz=Math.max(e.y,Math.min(e.y+e.h,pz));const d=Math.hypot(cx-px,cz-pz);if(d<bd){bd=d;near=e}});
-  const zoom=mode==='keeper'?1:Math.max(.25,1-(cs.d-9)/50);const fd=Math.min(Math.hypot(px-24.3,pz-ZN+3),Math.hypot(px-31.7,pz-ZN+3))+(mode==='keeper'?0:cs.d*.25);
+  const zoom=mode==='keeper'?1:Math.max(.25,1-(cs.d-9)/50);const fd=Math.min(Math.hypot(px-FX[0],pz-ZN+3),Math.hypot(px-FX[1],pz-ZN+3))+(mode==='keeper'?0:cs.d*.25);
   snd.update(dt,{visitors:visitors.length*zoom,fountainDist:fd,near:near?{sp:near.sp,v:(1-bd/R0)*zoom}:null})}
  /* ---------- run ---------- */
  rebuildGrid();rebuildScene();setMode('look');hud();
