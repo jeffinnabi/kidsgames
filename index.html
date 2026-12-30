@@ -633,6 +633,46 @@ i.coin{display:inline-block;width:.95em;height:.95em;border-radius:50%;backgroun
 
 .kd .kd-br{position:absolute;right:max(14px,env(safe-area-inset-right));bottom:max(16px,env(safe-area-inset-bottom));display:grid;grid-template-columns:auto auto;gap:10px;pointer-events:auto}.kd .kd-br .kd-j{grid-column:2;grid-row:1/3;width:96px;height:96px}.kd .kd-br .tw-b{width:78px;height:78px}.kd .kd-br .tw-b svg{width:38px;height:38px}.kd-stats p{margin:.25em 0;font-size:18px}.kd-story .tw-say{font-size:19px;line-height:1.45;min-height:5em}
 .kd-skins{display:flex;flex-wrap:wrap;gap:12px;justify-content:center;margin:10px 0}.kd-skins .mode[disabled]{opacity:.45}.kd-skins .mode.on{outline:4px solid #ffd23f}
+
+/* Pawsome Zoo */
+.zload{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;font:800 22px var(--body,system-ui);color:#fff;background:#3a9a3f;text-align:center;padding:20px}
+.zwrap{position:absolute;inset:0;overflow:hidden;touch-action:none;user-select:none;-webkit-user-select:none}
+.zcv{position:absolute;inset:0;width:100%;height:100%;display:block;touch-action:none}
+.zui{position:absolute;inset:0;pointer-events:none;font-family:var(--body,system-ui)}
+.zui button{pointer-events:auto;font-family:inherit;cursor:pointer}
+.ztop{position:absolute;left:10px;top:10px;display:flex;align-items:center;gap:10px;background:rgba(255,255,255,.88);border:3px solid #2a2140;border-radius:18px;padding:5px 12px 5px 6px;box-shadow:0 3px 0 #2a2140}
+.zname{border:0;background:#3a9a3f;color:#fff;font:800 17px var(--disp,system-ui);padding:6px 12px;border-radius:12px}
+.zstars{display:flex;gap:1px}.zstars svg{width:22px;height:22px}
+.zoovis{font:800 15px var(--body,system-ui);color:#2a2140}
+.ztools{position:absolute;left:0;right:0;bottom:0;display:flex;gap:6px;padding:8px 8px calc(8px + env(safe-area-inset-bottom));overflow-x:auto;background:linear-gradient(transparent,rgba(30,60,30,.35));pointer-events:auto;scrollbar-width:none}
+.ztool{flex:0 0 auto;width:74px;height:74px;border:3px solid #2a2140;border-radius:16px;background:#fff;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;box-shadow:0 4px 0 #2a2140;padding:2px}
+.ztool svg{width:32px;height:32px}.ztool b{font:800 12px var(--body,system-ui);color:#2a2140}
+.ztool.on{background:#ffd23f;transform:translateY(2px);box-shadow:0 2px 0 #2a2140}
+.zkeep{background:#a8e8a0}
+.zico{display:inline-block;flex:0 0 auto}
+.zhint{position:absolute;left:50%;top:14px;transform:translateX(-50%);background:rgba(42,33,64,.82);color:#fff;font:700 15px var(--body,system-ui);padding:7px 14px;border-radius:14px;white-space:nowrap;max-width:60%;overflow:hidden;text-overflow:ellipsis}
+.zhint:empty{display:none}
+.zpanel{position:absolute;right:10px;top:64px;bottom:100px;width:min(380px,calc(100% - 20px));background:#fffaf0;border:4px solid #2a2140;border-radius:22px;padding:14px;overflow-y:auto;pointer-events:auto;box-shadow:0 6px 0 #2a2140}
+.zpanel h3{margin:0 30px 10px 0;font:800 22px var(--disp,system-ui);color:#2a2140}
+.zx{position:absolute;right:10px;top:10px;width:36px;height:36px;border-radius:50%;border:3px solid #2a2140;background:#ff6f6f;color:#fff;font:900 18px system-ui}
+.zgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(96px,1fr));gap:8px}
+.zpick{border:3px solid #2a2140;border-radius:16px;background:#fff;display:flex;flex-direction:column;align-items:center;padding:6px 4px;box-shadow:0 3px 0 #2a2140}
+.zpick b{font:800 13px var(--body,system-ui);color:#2a2140}
+.zexh{display:flex;align-items:center;gap:10px;margin-bottom:8px}.zexh h3{margin:0}
+.zcount{display:flex;align-items:center;gap:10px;margin-top:4px}.zcount b{font:800 22px var(--body,system-ui);min-width:24px;text-align:center}
+.zcount button{width:40px;height:40px;border-radius:12px;border:3px solid #2a2140;background:#9fdcff;font:900 22px system-ui;color:#2a2140}
+.zbar{display:flex;align-items:center;gap:8px;margin:7px 0;font:800 15px var(--body,system-ui);color:#2a2140}.zbar span{width:52px}
+.zbar i{flex:1;height:16px;border:3px solid #2a2140;border-radius:10px;background:#fff;overflow:hidden}.zbar em{display:block;height:100%;transition:width .4s}
+.zrow{display:flex;gap:8px;margin-top:10px}
+.zbig{flex:1;min-height:56px;border:3px solid #2a2140;border-radius:16px;font:800 20px var(--disp,system-ui);color:#fff;box-shadow:0 4px 0 #2a2140}
+.zfeed{background:#ff9a3a}.zclean{background:#3fb0ff}.zyes{background:#ff5f5f}.zno{background:#3fbf6a}
+.zsmall{flex:1;min-height:42px;border:3px solid #2a2140;border-radius:14px;background:#fff;font:800 14px var(--body,system-ui);color:#2a2140}
+.zjoy{position:absolute;left:24px;bottom:calc(24px + env(safe-area-inset-bottom));width:130px;height:130px;border-radius:50%;background:rgba(255,255,255,.35);border:4px solid rgba(42,33,64,.6);pointer-events:auto;touch-action:none}
+.zstick{position:absolute;left:50%;top:50%;width:58px;height:58px;margin:-29px;border-radius:50%;background:#fff;border:4px solid #2a2140}
+.zacts{position:absolute;right:20px;bottom:calc(24px + env(safe-area-inset-bottom));display:flex;flex-direction:column;gap:10px;width:170px;pointer-events:auto}
+.zacts:empty{display:none}.zkn{display:flex;align-items:center;gap:6px;background:rgba(255,255,255,.9);border:3px solid #2a2140;border-radius:14px;padding:4px 8px;font:800 15px var(--body,system-ui);color:#2a2140}
+.zexit{position:absolute;right:10px;top:10px;border:3px solid #2a2140;border-radius:14px;background:#ffd23f;font:800 16px var(--body,system-ui);padding:9px 14px;box-shadow:0 3px 0 #2a2140;color:#2a2140}
+.ztop.zk .zname{display:none}
 </style></head>
 <body><div id="app"></div><canvas id="fx"></canvas>
 <script>
@@ -693,7 +733,7 @@ function showPlayers(){clear();tint('#ffc730');const s=el(`<div class="players">
  db.players.forEach(p=>{const b=el(`<button class="seat"><span class="av">${p.av}</span><span class="n"></span></button>`);b.querySelector('.n').textContent=p.name;b.onclick=()=>{db.cur=p.id;save();sfx.good();showStreet()};r.append(b)});
  if(db.players.length<6){const a=el(`<button class="seat add"><span class="av">+</span><span>New player</span></button>`);a.onclick=()=>editPlayer();r.append(a)}
  if(db.players.length){const e=el(`<button class="btn plain">Change a player</button>`);let on=false;e.onclick=()=>{on=!on;e.textContent=on?'Now tap a player':'Change a player';r.querySelectorAll('.seat:not(.add)').forEach((b,i)=>b.onclick=on?()=>editPlayer(db.players[i]):()=>{db.cur=db.players[i].id;save();showStreet()})};s.append(e)}
- s.append(fsBtn(1));s.append(el('<small style="opacity:.6">Version 60</small>'));app.append(s)}
+ s.append(fsBtn(1));s.append(el('<small style="opacity:.6">Version 61</small>'));app.append(s)}
 const AVS=['🦊','🐼','🦄','🐯','🐸','🐙','🦖','🐱','🐶','🦋','🐲','🤖','🐵','🦁','🐧','🐰','👾','🦈'];
 function editPlayer(p){clear();let av=p?p.av:pick(AVS.filter(a=>!db.players.some(q=>q.av===a)));
  const s=el(`<form class="players"><h1>${p?'Change player':'Pick your animal'}</h1><div class="avs"></div><input class="name" maxlength="12" placeholder="Type a nickname" aria-label="Nickname" autocomplete="off" autocorrect="off"><div class="row"><button type="button" class="btn plain bk">Back</button><button type="submit" class="btn go">${p?'Save':"Let's play"}</button></div></form>`);
@@ -13580,6 +13620,398 @@ GAMES.push({id:'stars',name:'Star Blasters',bar:'#1a0f3a',shop:()=>`<svg viewBox
   {n:'Hangar',t:'Ships, upgrades and paint',art:'<span class="sb-mi">🛠️</span>',go:(r,b)=>{let c=null;const toH=()=>{if(c)c();c=sbHangar(r,api,()=>{if(c)c();c=sbMap(r,api,b,toH)})};toH();return()=>{if(c)c()}}},
   {n:'Boss Rush',t:'Fight every boss in a row, then two and three at once',art:'<span class="sb-mi">👾</span>',go:(r,b)=>sbRush(r,api,b)}],'linear-gradient(160deg,#120a33,#3a1a6a 55%,#c9408a)');return mm}});
 }
+
+/* ---------- Pawsome Zoo: build a zoo, care for the animals, walk around as the keeper ---------- */
+const ZA={ready:null};
+function zooLoad(){if(ZA.ready)return ZA.ready;
+ ZA.ready=Promise.all([fetch('zoo3d/zoo.json').then(r=>r.json()),fetch('zoo3d/zoo.bin').then(r=>r.arrayBuffer()),fetch('zoo3d/icons.json').then(r=>r.json())]).then(([m,b,il])=>{ZA.meta=m;ZA.bin=b;ZA.il=il}).catch(e=>{ZA.ready=null;throw e});return ZA.ready}
+const ZSP={
+ lion:{n:'Lions',b:'savanna',g:9,bob:.03,v:.7,s:1},tiger:{n:'Tigers',b:'jungle',g:9,bob:.03,v:.75,s:1},elephant:{n:'Elephants',b:'savanna',g:5,bob:.04,v:.45,s:1,big:1},
+ giraffe:{n:'Giraffes',b:'savanna',g:5.5,bob:.04,v:.55,s:1,big:1},zebra:{n:'Zebras',b:'savanna',g:9,bob:.03,v:.8,s:1},panda:{n:'Pandas',b:'bamboo',g:6,bob:.03,v:.4,s:1},
+ polarbear:{n:'Polar Bears',b:'snow',g:6,bob:.03,v:.5,s:1,pond:1},hippo:{n:'Hippos',b:'mud',g:5.5,bob:.03,v:.4,s:1,pond:1},kangaroo:{n:'Kangaroos',b:'outback',g:6,bob:.22,v:1.1,s:1},
+ monkey:{n:'Monkeys',b:'jungle',g:10,bob:.05,v:.9,s:1},penguin:{n:'Penguins',b:'snow',g:8,bob:.02,v:.45,s:1,wad:.18,pond:1},flamingo:{n:'Flamingos',b:'pond',g:6,bob:.02,v:.5,s:1,pond:1},
+ clownfish:{n:'Clownfish',b:'tank',v:.6,s:2.2,aq:1},tang:{n:'Blue Tangs',b:'tank',v:.6,s:2,aq:1},shark:{n:'Sharks',b:'tank',v:.5,s:1,aq:1,big:1},turtle:{n:'Sea Turtles',b:'tank',v:.3,s:1.1,aq:1},
+ jelly:{n:'Jellyfish',b:'tank',v:.12,s:1.3,aq:1},octopus:{n:'Octopuses',b:'tank',v:.15,s:1.1,aq:1,floor:1},dolphin:{n:'Dolphins',b:'tank',v:.8,s:1,aq:1,big:1},ray:{n:'Stingrays',b:'tank',v:.35,s:1.2,aq:1,floor:1}};
+const ZLAND=Object.keys(ZSP).filter(k=>!ZSP[k].aq),ZAQ=Object.keys(ZSP).filter(k=>ZSP[k].aq);
+const ZBUILD={snack:{n:'Snack Stand',w:2,h:2},gift:{n:'Gift Shop',w:3,h:3},bench:{n:'Bench',w:1,h:1},tree:{n:'Tree',w:1,h:1},flowers:{n:'Flowers',w:1,h:1},lamp:{n:'Lamp',w:1,h:1}};
+const ZN=56;
+function zooIcon(name,sz=64){const i=ZA.il?ZA.il.indexOf(name):-1;if(i<0)return'';const c=i%8,r=Math.floor(i/8);
+ return `<span class="zico" style="width:${sz}px;height:${sz}px;background:url(zoo3d/icons.png) ${-c*sz}px ${-r*sz}px/${sz*8}px auto no-repeat"></span>`}
+
+function zooNew(){const z={v:1,name:'My Zoo',paths:[],ex:[],b:[],nid:1};const P=new Set();
+ const pa=(x,y)=>{if(x>=0&&y>=0&&x<ZN&&y<ZN)P.add(y*ZN+x)};
+ for(let y=12;y<ZN;y++){pa(27,y);pa(28,y)}
+ for(let x=10;x<=45;x++){pa(x,12);pa(x,32)}
+ for(let y=12;y<=46;y++){pa(10,y);pa(45,y)}for(let x=10;x<=45;x++)pa(x,46);
+ z.paths=[...P];
+ z.ex.push({id:z.nid++,x:16,y:35,w:10,h:9,sp:'lion',n:2,food:.8,dirt:.1});
+ z.ex.push({id:z.nid++,x:30,y:35,w:10,h:9,sp:'penguin',n:5,food:.35,dirt:.5});
+ z.ex.push({id:z.nid++,x:30,y:25,w:7,h:5,sp:'clownfish',n:6,food:.9,dirt:0,tank:1});z.ex.push({id:z.nid++,x:17,y:22,w:9,h:8,sp:'giraffe',n:2,food:.6,dirt:.2});
+ z.b.push({t:'snack',x:23,y:47},{t:'gift',x:30,y:47},{t:'bench',x:26,y:40},{t:'bench',x:29,y:40},{t:'tree',x:25,y:50},{t:'tree',x:30,y:50},{t:'flowers',x:26,y:52},{t:'flowers',x:29,y:52},{t:'lamp',x:26,y:44},{t:'lamp',x:29,y:44});
+ return z}
+
+GAMES.push({id:'zoot',name:'Pawsome Zoo',bar:'#3a9a3f',
+ shop:()=>`<svg viewBox="0 0 400 300" preserveAspectRatio="xMidYMax meet"><path d="M30 300V150H370V300Z" fill="#8fd16a" ${ln}/><path d="M60 300V110H100V300ZM300 300V110H340V300Z" fill="#d8b078" ${ln}/><path d="M50 100H350V150H50Z" fill="#3a9a3f" ${ln}/><text x="200" y="136" text-anchor="middle" font-family="Titan One" font-size="30" fill="#fff">Pawsome Zoo</text><circle cx="200" cy="72" r="28" fill="#ffd23f" ${ln}/><ellipse cx="200" cy="80" rx="11" ry="9" fill="#8a5a32"/><circle cx="187" cy="65" r="5" fill="#8a5a32"/><circle cx="196" cy="60" r="5" fill="#8a5a32"/><circle cx="205" cy="60" r="5" fill="#8a5a32"/><circle cx="214" cy="65" r="5" fill="#8a5a32"/><path d="M110 300V200H290V300" fill="none" stroke="#b07a44" stroke-width="10"/><path d="M110 232H290M110 266H290" stroke="#b07a44" stroke-width="8"/><ellipse cx="160" cy="250" rx="34" ry="24" fill="#e0a85a" ${ln}/><circle cx="160" cy="226" r="24" fill="#a8642a" ${ln}/><circle cx="160" cy="228" r="15" fill="#e0a85a" ${ln}/><ellipse cx="248" cy="246" rx="22" ry="34" fill="#232a3a" ${ln}/><ellipse cx="248" cy="252" rx="13" ry="24" fill="#fff"/><path d="M243 232L248 240L253 232Z" fill="#ff9a2a"/></svg>`,
+ start(root,api){let stop=null,dead=false;
+  root.innerHTML='<div class="zload">Building the zoo...</div>';
+  zooLoad().then(()=>{if(dead)return;stop=zooRun(root,api)}).catch(()=>{if(!dead)root.innerHTML='<div class="zload">Could not load the zoo. Check the internet and try again.</div>'});
+  return()=>{dead=true;if(stop)stop()}}});
+
+function zooRun(root,api){
+ const T=THREE;api.d.zoo=api.d.zoo||zooNew();const Z=api.d.zoo;
+ root.innerHTML='';root.style.background='#7ec8f0';
+ const wrap=document.createElement('div');wrap.className='zwrap';root.append(wrap);
+ const cv=document.createElement('canvas');cv.className='zcv';wrap.append(cv);
+ let R;try{R=new T.WebGLRenderer({canvas:cv,antialias:!DEVQ.weak,powerPreference:'high-performance'})}catch(e){wrap.innerHTML='<div class="zload">This device cannot show 3D.</div>';return()=>{}}
+ R.outputColorSpace=T.SRGBColorSpace;R.setClearColor(0x9ad8f5);
+ const S=new T.Scene();S.fog=new T.Fog(0x9ad8f5,60,120);
+ const cam=new T.PerspectiveCamera(38,1,.3,200);
+ S.add(new T.HemisphereLight(0xeaf6ff,0x6a8a4a,1.6));const sun=new T.DirectionalLight(0xfff0d8,1.9);sun.position.set(-.5,1,.6);S.add(sun);
+ const U={uT:{value:0}};
+ /* ---------- geometry from the Blender export ---------- */
+ const GC={};
+ function geo(name){if(GC[name])return GC[name];const m=ZA.meta[name],B=ZA.bin,g=new T.BufferGeometry();
+  const p=new Int16Array(B,m.p,m.nv*3),pv=new Int16Array(B,m.v,m.nv*3),c=new Uint8Array(B,m.c,m.nv*4),a=new Uint8Array(B,m.a,m.nv*4);
+  const pos=new Float32Array(m.nv*3),piv=new Float32Array(m.nv*3),col=new Uint8Array(m.nv*3),sl=new Float32Array(m.nv),an=new Float32Array(m.nv*4);
+  for(let i=0;i<m.nv*3;i++){pos[i]=p[i]*m.s;piv[i]=pv[i]*m.s}
+  for(let i=0;i<m.nv;i++){col[i*3]=c[i*4];col[i*3+1]=c[i*4+1];col[i*3+2]=c[i*4+2];sl[i]=c[i*4+3];an[i*4]=a[i*4];an[i*4+1]=a[i*4+1];an[i*4+2]=a[i*4+2];an[i*4+3]=a[i*4+3]}
+  g.setAttribute('position',new T.BufferAttribute(pos,3));g.setAttribute('normal',new T.BufferAttribute(new Int8Array(B,m.n,m.nv*3).slice(),3,true));
+  g.setAttribute('color',new T.BufferAttribute(col,3,true));g.setAttribute('aSlot',new T.BufferAttribute(sl,1));g.setAttribute('aPiv',new T.BufferAttribute(piv,3));g.setAttribute('aAn',new T.BufferAttribute(an,4));
+  g.setIndex(new T.BufferAttribute(new Uint16Array(B,m.i,m.ni).slice(),1));g.computeBoundingSphere();return GC[name]=g}
+ function mat(o={}){const m=new T.MeshLambertMaterial({vertexColors:true});const u={uBob:{value:o.bob||0},uWad:{value:o.wad||0},uGait:{value:o.g||8}};
+  m.onBeforeCompile=s=>{Object.assign(s.uniforms,U,u);
+   s.vertexShader=`attribute vec3 aPiv;attribute vec4 aAn;attribute float aSlot;attribute vec4 iA;attribute vec3 iC1;attribute vec3 iC2;attribute vec3 iC3;attribute vec3 iC4;
+uniform float uT,uBob,uWad,uGait;
+mat3 zrX(float a){float c=cos(a),s=sin(a);return mat3(1.,0.,0.,0.,c,s,0.,-s,c);}
+mat3 zrY(float a){float c=cos(a),s=sin(a);return mat3(c,0.,-s,0.,1.,0.,s,0.,c);}
+mat3 zrZ(float a){float c=cos(a),s=sin(a);return mat3(c,s,0.,-s,c,0.,0.,0.,1.);}
+`+s.vertexShader.replace('#include <beginnormal_vertex>',`
+ float zty=aAn.x,zam=aAn.y/100.,zph=aAn.z/50.,zsd=aAn.w-1.;
+ float zt=uT*max(iA.w,.0001)+iA.x,zwk=iA.y,zeat=iA.z,zcy=zt*uGait;
+ mat3 zR=mat3(1.);vec3 zO=vec3(0.);
+ if(zty>.5&&zty<1.5||zty>8.5&&zty<9.5)zR=zrX(zam*sin(zcy+zph*3.14159)*zwk);
+ else if(zty>1.5&&zty<2.5)zR=zrY(zam*sin(zt*4.+zph));
+ else if(zty>2.5&&zty<3.5)zR=zrX(zam*.3*sin(zt*1.6)+zeat*.55+zwk*zam*.12*sin(zcy*2.));
+ else if(zty>3.5&&zty<4.5)zR=zrZ(zsd*zam*sin(zt*6.+zph*3.14159));
+ else if(zty>4.5&&zty<5.5){float k=clamp(zph*0.+aPiv.z-position.z,0.,2.5);zO.x=zam*k*sin(zt*6.-position.z*4.)*.7;}
+ else if(zty>5.5&&zty<6.5){float k=clamp(aPiv.z-position.z,0.,2.5);zO.y=zam*k*sin(zt*4.-position.z*2.5)*.6;}
+ else if(zty>6.5&&zty<7.5){float q=1.+zam*sin(zt*3.);zR=mat3(q,0.,0.,0.,2.-q,0.,0.,0.,q);}
+ else if(zty>7.5&&zty<8.5){float h=max(position.y-aPiv.y,0.);zO.x=zam*h*sin(zt*1.8+zph*3.)*.5;zO.z=zam*h*cos(zt*1.5+zph*3.)*.35;}
+ else if(zty>9.5&&zty<10.5)zR=zrZ(zsd*zam*(.5+.5*sin(zt*1.2+zph)));
+ mat3 zW=zrZ(uWad*sin(zcy)*zwk);
+ vec3 objectNormal=zW*(zR*normal);
+ #ifdef USE_TANGENT
+ vec3 objectTangent=vec3(tangent.xyz);
+ #endif`).replace('#include <begin_vertex>',`vec3 transformed=zR*(position-aPiv)+aPiv+zO;
+ float zbob=uBob*abs(sin(zcy))*zwk;transformed.y+=(zty>.5&&zty<1.5||zty>8.5&&zty<9.5)?zbob*.4:zbob;transformed=zW*transformed;`).replace('#include <color_vertex>',`#include <color_vertex>
+ if(aSlot>3.5)vColor.rgb*=iC4;else if(aSlot>2.5)vColor.rgb*=iC3;else if(aSlot>1.5)vColor.rgb*=iC2;else if(aSlot>.5)vColor.rgb*=iC1;`)};
+  m.customProgramCacheKey=()=>'zoo1';return m}
+ /* instanced pool: one draw call per model */
+ function pool(name,max,o={}){const g=geo(name).clone();const iA=new T.InstancedBufferAttribute(new Float32Array(max*4),4);g.setAttribute('iA',iA);
+  let cs=null;if(o.slots){cs=[1,2,3,4].map(k=>{const a=new T.InstancedBufferAttribute(new Float32Array(max*3).fill(1),3);g.setAttribute('iC'+k,a);return a})}
+  const im=new T.InstancedMesh(g,mat(o),max);im.count=0;im.frustumCulled=false;S.add(im);return{im,iA,cs,max,n:0}}
+ const M4=new T.Matrix4(),Q=new T.Quaternion(),V3=new T.Vector3(),SC=new T.Vector3(),YA=new T.Vector3(0,1,0);
+ function put(P,i,x,y,z,yaw,s,a){if(i>=P.max)return;Q.setFromAxisAngle(YA,yaw);V3.set(x,y,z);SC.set(s,s,s);M4.compose(V3,Q,SC);P.im.setMatrixAt(i,M4);if(a){P.iA.setXYZW(i,a[0],a[1],a[2],a[3])}}
+ function done(P,n){P.im.count=Math.min(n,P.max);P.im.instanceMatrix.needsUpdate=true;P.iA.needsUpdate=true;if(P.cs)P.cs.forEach(c=>c.needsUpdate=true)}
+
+ /* ---------- ground: tile map in a texture ---------- */
+ const TT={grass:0,path:1,savanna:2,jungle:3,snow:4,water:5,tank:6,plaza:7,mud:8,bamboo:9,outback:10,pond:11};
+ const tdata=new Uint8Array(ZN*ZN*4);const ttex=new T.DataTexture(tdata,ZN,ZN);ttex.magFilter=T.NearestFilter;ttex.minFilter=T.NearestFilter;ttex.needsUpdate=true;
+ const gmat=new T.ShaderMaterial({uniforms:{uTile:{value:ttex},uT:U.uT,fogColor:{value:new T.Color(0x9ad8f5)},fogNear:{value:60},fogFar:{value:120}},
+  vertexShader:`varying vec2 vW;varying float vD;void main(){vec4 w=modelMatrix*vec4(position,1.);vW=w.xz;vec4 mv=viewMatrix*w;vD=-mv.z;gl_Position=projectionMatrix*mv;}`,
+  fragmentShader:`uniform sampler2D uTile;uniform float uT;uniform vec3 fogColor;uniform float fogNear,fogFar;varying vec2 vW;varying float vD;
+float h(vec2 p){return fract(sin(dot(p,vec2(127.1,311.7)))*43758.5);}
+float n2(vec2 p){vec2 i=floor(p),f=fract(p);f=f*f*(3.-2.*f);return mix(mix(h(i),h(i+vec2(1,0)),f.x),mix(h(i+vec2(0,1)),h(i+1.),f.x),f.y);}
+float ty(vec2 c){if(c.x<0.||c.y<0.||c.x>=${ZN}.||c.y>=${ZN}.)return 0.;return floor(texture2D(uTile,(c+.5)/${ZN}.).r*255.+.5);}
+vec3 base(float t,vec2 p){float n=n2(p*1.7)*.6+n2(p*6.)*.4;
+ if(t<.5)return mix(vec3(.36,.68,.25),vec3(.47,.78,.3),n);
+ if(t<1.5)return mix(vec3(.88,.78,.58),vec3(.95,.87,.68),n);
+ if(t<2.5)return mix(vec3(.86,.72,.4),vec3(.93,.8,.5),n);
+ if(t<3.5)return mix(vec3(.2,.5,.2),vec3(.3,.6,.24),n);
+ if(t<4.5)return mix(vec3(.88,.93,.98),vec3(.98,1.,1.),n);
+ if(t<5.5){float w=sin(p.x*3.+uT*1.5)*sin(p.y*2.7-uT*1.2);return mix(vec3(.25,.6,.92),vec3(.45,.78,1.),.5+.5*w);}
+ if(t<6.5)return mix(vec3(.9,.84,.65),vec3(.97,.92,.75),n);
+ if(t<7.5)return mix(vec3(.82,.76,.7),vec3(.9,.85,.78),step(.5,fract(p.x*.5+floor(p.y*.5)*.5)));
+ if(t<8.5)return mix(vec3(.5,.36,.24),vec3(.6,.45,.3),n);
+ if(t<9.5)return mix(vec3(.38,.62,.26),vec3(.5,.7,.32),n);
+ if(t<10.5)return mix(vec3(.82,.5,.3),vec3(.9,.6,.36),n);
+ float w=sin(p.x*3.+uT*1.5)*sin(p.y*2.7-uT*1.2);return mix(vec3(.3,.65,.85),vec3(.5,.82,.95),.5+.5*w);}
+void main(){vec2 c=floor(vW);float t=ty(c);vec3 col=base(t,vW);vec2 f=fract(vW);
+ if(t>.5&&t<1.5){float e=1.;if(ty(c+vec2(1,0))!=1.)e=min(e,1.-f.x);if(ty(c-vec2(1,0))!=1.)e=min(e,f.x);if(ty(c+vec2(0,1))!=1.)e=min(e,1.-f.y);if(ty(c-vec2(0,1))!=1.)e=min(e,f.y);col*=mix(.78,1.,smoothstep(.0,.12,e));}
+ if(t<.5){float e=1.;if(ty(c+vec2(1,0))==1.)e=min(e,1.-f.x);if(ty(c-vec2(1,0))==1.)e=min(e,f.x);if(ty(c+vec2(0,1))==1.)e=min(e,1.-f.y);if(ty(c-vec2(0,1))==1.)e=min(e,f.y);col*=mix(.82,1.,smoothstep(.0,.25,e));}
+ col*=.95+.05*n2(vW*.3);
+ gl_FragColor=vec4(mix(col,fogColor,smoothstep(fogNear,fogFar,vD)),1.);}`});
+ const ground=new T.Mesh(new T.PlaneGeometry(ZN+80,ZN+80),gmat);ground.rotation.x=-Math.PI/2;ground.position.set(ZN/2,0,ZN/2);S.add(ground);
+ gmat.uniforms.uTile.value=ttex;
+ const edgeM=new T.Mesh(new T.PlaneGeometry(ZN,ZN),new T.MeshBasicMaterial({color:0x000000,transparent:true,opacity:0}));
+ /* blob shadows */
+ const shC=document.createElement('canvas');shC.width=shC.height=64;{const x=shC.getContext('2d'),gr=x.createRadialGradient(32,32,2,32,32,31);gr.addColorStop(0,'rgba(0,0,0,.45)');gr.addColorStop(1,'rgba(0,0,0,0)');x.fillStyle=gr;x.fillRect(0,0,64,64)}
+ const shG=new T.PlaneGeometry(1,1);shG.rotateX(-Math.PI/2);const shadows=new T.InstancedMesh(shG,new T.MeshBasicMaterial({map:new T.CanvasTexture(shC),transparent:true,depthWrite:false}),400);shadows.frustumCulled=false;shadows.count=0;shadows.renderOrder=1;S.add(shadows);
+ let nsh=0;function shadow(x,z,r){if(nsh>=400)return;V3.set(x,.02,z);Q.identity();SC.set(r*2,1,r*1.6);M4.compose(V3,Q,SC);shadows.setMatrixAt(nsh++,M4)}
+
+ /* ---------- grid state ---------- */
+ const G=new Int16Array(ZN*ZN);// 0 grass, 1 path, -1 exhibit/tank, -2 building
+ const OWN=new Int32Array(ZN*ZN);
+ function rebuildGrid(){G.fill(0);OWN.fill(0);Z.paths.forEach(i=>G[i]=1);
+  for(let x=24;x<=31;x++)for(let y=ZN-3;y<ZN;y++){G[y*ZN+x]=1}
+  Z.ex.forEach(e=>{for(let y=e.y;y<e.y+e.h;y++)for(let x=e.x;x<e.x+e.w;x++){G[y*ZN+x]=-1;OWN[y*ZN+x]=e.id}});
+  Z.b.forEach((b,k)=>{const d=ZBUILD[b.t];for(let y=b.y;y<b.y+d.h;y++)for(let x=b.x;x<b.x+d.w;x++){G[y*ZN+x]=-2;OWN[y*ZN+x]=-(k+1)}});
+  for(let i=0;i<ZN*ZN;i++)tdata[i*4]=G[i]===1?(i%ZN>=24&&i%ZN<=31&&i/ZN>=ZN-3?TT.plaza:TT.path):0;
+  Z.ex.forEach(e=>{const sp=ZSP[e.sp];const t=e.tank?TT.tank:TT[sp.b]||0;
+   for(let y=e.y;y<e.y+e.h;y++)for(let x=e.x;x<e.x+e.w;x++)tdata[(y*ZN+x)*4]=t;
+   if(!e.tank&&sp.pond){const pw=Math.max(2,Math.floor(e.w*.45)),ph=Math.max(2,Math.floor(e.h*.4));e.pond={x:e.x+e.w-pw-1,y:e.y+1,w:pw,h:ph};for(let y=e.pond.y;y<e.pond.y+ph;y++)for(let x=e.pond.x;x<e.pond.x+pw;x++)tdata[(y*ZN+x)*4]=TT.water}else e.pond=null});
+  ttex.needsUpdate=true}
+
+ /* ---------- static scenery (rebuilt when the layout changes) ---------- */
+ const DECO={};['acacia','tree','palm','pine','bush','rock','snowrock','bamboo','flowers','log','fpost','frail','bowl','food','poop','bench','lamp','snack','gift','seaweed','coral'].forEach(n=>DECO[n]=pool(n,n==='fpost'||n==='frail'?900:n==='poop'?160:120));
+ const tankMeshes=[];
+ const waterMat=new T.MeshLambertMaterial({color:0x4fc0ff,transparent:true,opacity:.2,depthWrite:false});
+ const frameMat=new T.MeshLambertMaterial({color:0x37506a});
+ const gate=new T.Mesh(geo('gate'),mat());gate.position.set(28,0,ZN-1.5);S.add(gate);
+ function rnd(seed){let s=seed*9301+49297;return()=>{s=(s*9301+49297)%233280;return s/233280}}
+ const BIOD={savanna:['acacia','rock','bush'],jungle:['palm','tree','bush','log'],bamboo:['bamboo','bamboo','rock'],snow:['pine','snowrock'],mud:['rock','log','bush'],outback:['acacia','rock','log'],pond:['bush','flowers','rock']};
+ function rebuildScene(){const cnt={};Object.keys(DECO).forEach(k=>cnt[k]=0);const add=(n,x,z,yaw,s,y=0)=>{const P=DECO[n];put(P,cnt[n]++,x,y,z,yaw,s,[Math.random()*10,0,0,1])};
+  tankMeshes.forEach(m=>S.remove(m));tankMeshes.length=0;
+  Z.ex.forEach(e=>{const r=rnd(e.id*7+3);
+   if(e.tank){const w=e.w,h=e.h,H=1.6;const wm=new T.Mesh(new T.BoxGeometry(w-.1,H,h-.1),waterMat);wm.position.set(e.x+w/2,H/2,e.y+h/2);wm.renderOrder=3;S.add(wm);tankMeshes.push(wm);
+     const fr=(sx,sy,sz,x,y,z)=>{const m=new T.Mesh(new T.BoxGeometry(sx,sy,sz),frameMat);m.position.set(x,y,z);S.add(m);tankMeshes.push(m)};
+     for(const [dx,dz] of [[0,0],[w,0],[0,h],[w,h]])fr(.12,H+.1,.12,e.x+dx,H/2,e.y+dz);
+     fr(w,.1,.12,e.x+w/2,H,e.y);fr(w,.1,.12,e.x+w/2,H,e.y+h);fr(.12,.1,h,e.x,H,e.y+h/2);fr(.12,.1,h,e.x+w,H,e.y+h/2);
+     fr(w,.25,.14,e.x+w/2,.12,e.y);fr(w,.25,.14,e.x+w/2,.12,e.y+h);fr(.14,.25,h,e.x,.12,e.y+h/2);fr(.14,.25,h,e.x+w,.12,e.y+h/2);
+     const k=Math.max(2,Math.round(w*h/5));for(let i=0;i<k;i++)add(r()<.6?'seaweed':'coral',e.x+.5+r()*(w-1),e.y+.5+r()*(h-1),r()*6,.7+r()*.4);
+     return}
+   for(let x=e.x;x<e.x+e.w;x++){add('frail',x+.5,e.y,0,1);add('frail',x+.5,e.y+e.h,0,1)}
+   for(let y=e.y;y<e.y+e.h;y++){add('frail',e.x,y+.5,Math.PI/2,1);add('frail',e.x+e.w,y+.5,Math.PI/2,1)}
+   for(let x=e.x;x<=e.x+e.w;x++){add('fpost',x,e.y,0,1);add('fpost',x,e.y+e.h,0,1)}
+   for(let y=e.y+1;y<e.y+e.h;y++){add('fpost',e.x,y,0,1);add('fpost',e.x+e.w,y,0,1)}
+   const list=BIOD[ZSP[e.sp].b]||['bush'];const k=Math.max(1,Math.round(e.w*e.h/9));
+   for(let i=0;i<k;i++){let x,z,t=0;do{x=e.x+.8+r()*(e.w-1.6);z=e.y+.8+r()*(e.h-1.6);t++}while(t<20&&e.pond&&x>e.pond.x-.3&&x<e.pond.x+e.pond.w+.3&&z>e.pond.y-.3&&z<e.pond.y+e.pond.h+.3);add(list[i%list.length],x,z,r()*6,.8+r()*.4)}
+   e.bowl=[e.x+1,e.y+e.h-1];add('bowl',e.bowl[0],e.bowl[1],0,1)});
+  Z.b.forEach(b=>{const d=ZBUILD[b.t];const x=b.x+d.w/2,z=b.y+d.h/2;const yaw=faceRoad(b.x,b.y,d.w,d.h);b.yaw=yaw;
+   if(b.t==='tree')add('tree',x,z,b.x*1.3,1);else if(b.t==='flowers')add('flowers',x,z,b.x,1.2);else add(b.t,x,z,yaw,1)});
+  Object.keys(DECO).forEach(k=>{if(k!=='food'&&k!=='poop')done(DECO[k],cnt[k])});
+  fillPops();}
+ function faceRoad(x,y,w,h){const sides=[[0,1,0],[Math.PI,-1,0],[Math.PI/2,0,1],[-Math.PI/2,0,-1]];let best=0,bs=-1;
+  const chk=(cx,cy)=>cx>=0&&cy>=0&&cx<ZN&&cy<ZN&&G[cy*ZN+cx]===1?1:0;
+  sides.forEach((s,k)=>{let n=0;if(k===0)for(let i=x;i<x+w;i++)n+=chk(i,y+h);if(k===1)for(let i=x;i<x+w;i++)n+=chk(i,y-1);if(k===2)for(let j=y;j<y+h;j++)n+=chk(x+w,j);if(k===3)for(let j=y;j<y+h;j++)n+=chk(x-1,j);if(n>bs){bs=n;best=k}});return sides[best][0]}
+
+ /* ---------- animals ---------- */
+ const APOOL={};Object.keys(ZSP).forEach(k=>{const s=ZSP[k];APOOL[k]=pool(k,48,{bob:s.bob||0,wad:s.wad||0,g:s.g||8})});
+ let animals=[];
+ function fillPops(){const old=animals;animals=[];
+  Z.ex.forEach(e=>{const n=Math.min(e.n,cap(e));for(let i=0;i<n;i++){const o=old.find(a=>a.e===e.id&&a.k===i&&a.sp===e.sp);
+   animals.push(o||{e:e.id,k:i,sp:e.sp,x:e.x+1+Math.random()*(e.w-2),y:ZSP[e.sp].aq?.4+Math.random()*.9:0,z:e.y+1+Math.random()*(e.h-2),yaw:Math.random()*6,tx:0,tz:0,ty:.8,st:0,tm:Math.random()*3,walk:0,eat:0,ph:Math.random()*20,sp2:.8+Math.random()*.4})}})}
+ function cap(e){const a=e.w*e.h,s=ZSP[e.sp];return Math.max(1,Math.min(8,Math.floor(a/(s.big?(s.aq?6:13):s.aq?3:6))))}
+ const exById=id=>Z.ex.find(e=>e.id===id);
+ function stepAnimals(dt){const cnt={};
+  animals.forEach(a=>{const e=exById(a.e);if(!e)return;const s=ZSP[a.sp];const happy=mood(e);a.tm-=dt;
+   if(s.aq){if(a.tm<=0||Math.hypot(a.tx-a.x,a.tz-a.z)<.3){a.tx=e.x+.7+Math.random()*(e.w-1.4);a.tz=e.y+.7+Math.random()*(e.h-1.4);a.ty=s.floor?.2+Math.random()*.15:.35+Math.random()*.95;a.tm=4+Math.random()*5}
+    const dx=a.tx-a.x,dz=a.tz-a.z,want=Math.atan2(dx,dz);let d=want-a.yaw;d=Math.atan2(Math.sin(d),Math.cos(d));a.yaw+=d*Math.min(1,dt*1.5);
+    const v=s.v*(.6+.4*happy)*a.sp2;a.x+=Math.sin(a.yaw)*v*dt;a.z+=Math.cos(a.yaw)*v*dt;a.y+=(a.ty-a.y)*dt*.6;a.walk=1;
+    a.x=Math.max(e.x+.4,Math.min(e.x+e.w-.4,a.x));a.z=Math.max(e.y+.4,Math.min(e.y+e.h-.4,a.z));}
+   else{if(a.st===0&&a.tm<=0){const r=Math.random();
+     if(e.food>.08&&r<.25){a.st=2;a.tx=e.bowl[0]+.5+Math.random()*.3;a.tz=e.bowl[1]-.6-Math.random()*.3}
+     else if(r<.75){a.st=1;a.tx=e.x+.8+Math.random()*(e.w-1.6);a.tz=e.y+.8+Math.random()*(e.h-1.6)}else{a.st=0;a.tm=1+Math.random()*3}}
+    if(a.st===1||a.st===2){const dx=a.tx-a.x,dz=a.tz-a.z,d=Math.hypot(dx,dz);
+     if(d<.15){if(a.st===2){a.st=3;a.tm=3+Math.random()*2}else{a.st=0;a.tm=1+Math.random()*4}}
+     else{const want=Math.atan2(dx,dz);let dd=want-a.yaw;dd=Math.atan2(Math.sin(dd),Math.cos(dd));a.yaw+=dd*Math.min(1,dt*5);
+      const v=s.v*(.55+.45*happy)*a.sp2*(Math.abs(dd)>1.2?.3:1);a.x+=Math.sin(a.yaw)*v*dt;a.z+=Math.cos(a.yaw)*v*dt}}
+    if(a.st===3&&a.tm<=0){a.st=0;a.tm=1}
+    a.walk+=(((a.st===1||a.st===2)?1:0)-a.walk)*Math.min(1,dt*6);a.eat+=((a.st===3?1:0)-a.eat)*Math.min(1,dt*4);
+    a.y=0;if(e.pond&&a.x>e.pond.x&&a.x<e.pond.x+e.pond.w&&a.z>e.pond.y&&a.z<e.pond.y+e.pond.h)a.y=-.12}
+   if(!s.aq)for(const b of animals){if(b===a||b.e!==a.e)continue;const dx=a.x-b.x,dz=a.z-b.z,d=Math.hypot(dx,dz),r=(s.big?1.5:.75);if(d<r&&d>.001){const k=(r-d)*dt*1.5;a.x+=dx/d*k;a.z+=dz/d*k}}
+   if(!s.aq){a.x=Math.max(e.x+.5,Math.min(e.x+e.w-.5,a.x));a.z=Math.max(e.y+.5,Math.min(e.y+e.h-.5,a.z))}
+   const P=APOOL[a.sp];const i=cnt[a.sp]=(cnt[a.sp]||0);cnt[a.sp]++;
+   put(P,i,a.x,a.y,a.z,a.yaw,s.s,[a.ph,a.walk,a.eat,s.aq?1:(.6+.4*happy)]);if(!s.aq)shadow(a.x,a.z,.45*(s.big?1.6:1))});
+  Object.keys(APOOL).forEach(k=>done(APOOL[k],cnt[k]||0))}
+ function mood(e){return Math.max(0,Math.min(1,Math.min(1,e.food*1.6)*.55+(1-e.dirt)*.45))}
+
+ /* ---------- visitors ---------- */
+ const VP=pool('visitor',70,{bob:.02,g:9,slots:1});
+ const SHIRT=[[.95,.3,.3],[.3,.6,.95],[.98,.8,.2],[.4,.8,.4],[.7,.4,.9],[1,.55,.2],[.2,.75,.75],[.95,.5,.7],[.95,.95,.95]],PANTS=[[.2,.25,.45],[.3,.3,.35],[.55,.4,.25],[.15,.15,.2],[.3,.45,.7]],SKIN=[[1,.82,.68],[.9,.66,.48],[.7,.48,.32],[.48,.32,.22],[.98,.75,.6]],HAIR=[[.1,.07,.05],[.35,.2,.1],[.85,.6,.25],[.6,.3,.12],[.2,.2,.22],[.95,.85,.6]];
+ let visitors=[];let spawnT=0;
+ function neighbors(i){const x=i%ZN,y=(i/ZN)|0,o=[];if(x>0)o.push(i-1);if(x<ZN-1)o.push(i+1);if(y>0)o.push(i-ZN);if(y<ZN-1)o.push(i+ZN);return o}
+ function bfs(from,goals){if(!goals.size)return null;const prev=new Int32Array(ZN*ZN).fill(-2);prev[from]=-1;const q=[from];let h=0;
+  while(h<q.length){const c=q[h++];if(goals.has(c)){const p=[];let k=c;while(k>=0){p.push(k);k=prev[k]}return p.reverse()}
+   for(const n of neighbors(c))if(prev[n]===-2&&G[n]===1){prev[n]=c;q.push(n)}}return null}
+ function viewTiles(x,y,w,h){const s=new Set();for(let R=1;R<=4&&!s.size;R++)for(let i=x-R;i<x+w+R;i++)for(let j=y-R;j<y+h+R;j++){if(i>=x-R+1&&i<x+w+R-1&&j>=y-R+1&&j<y+h+R-1)continue;if(i<0||j<0||i>=ZN||j>=ZN)continue;const k=j*ZN+i;if(G[k]===1)s.add(k)}return s}
+ const ENT=(ZN-1)*ZN+28;
+ function newVisitor(){const r=Math.random,kid=r()<.35;return{x:28+(r()-.5),z:ZN-.5,yaw:Math.PI,path:null,pi:0,st:'pick',tm:0,seen:0,max:3+Math.floor(r()*4),tile:ENT,ox:(r()-.5)*.5,oz:(r()-.5)*.5,ph:r()*20,
+  s:kid?.66:.85+r()*.15,sp:kid?1.25:1,c:[SHIRT[(r()*9)|0],PANTS[(r()*5)|0],SKIN[(r()*5)|0],HAIR[(r()*6)|0]],walk:0,look:null,treat:0}}
+ function stepVisitors(dt){const want=Math.min(DEVQ.weak?32:62,Z.ex.length?4+Z.ex.length*5+Z.b.filter(b=>b.t==='snack'||b.t==='gift').length*2:2);
+  spawnT-=dt;if(visitors.length<want&&spawnT<=0){visitors.push(newVisitor());spawnT=1.2}
+  visitors.forEach(v=>{v.tm-=dt;
+   if(v.st==='pick'){let tgt=null;
+    if(v.seen>=v.max){v.goal=new Set([ENT]);v.st='walk';v.leaving=1}
+    else{const opts=[...Z.ex.map(e=>({k:'e',o:e,w:1})),...Z.b.filter(b=>b.t==='snack'||b.t==='gift').map(b=>({k:'b',o:b,w:.5}))];
+     if(opts.length){tgt=opts[(Math.random()*opts.length)|0];const o=tgt.o,d=tgt.k==='e'?{w:o.w,h:o.h}:ZBUILD[o.t];v.goal=viewTiles(o.x,o.y,d.w,d.h);v.tgt=tgt;v.st='walk'}}
+    if(v.st==='walk'){const cur=Math.round(v.z-.5)*ZN+Math.round(v.x-.5);v.path=bfs(G[cur]===1?cur:v.tile,v.goal);v.pi=0;if(!v.path){v.st='idle';v.tm=2+Math.random()*2}}}
+   if(v.st==='walk'&&v.path){if(v.pi>=v.path.length){if(v.leaving){v.gone=1;return}v.st='look';v.tm=3+Math.random()*4;v.seen++;
+     const o=v.tgt.o,d=v.tgt.k==='e'?{w:o.w,h:o.h}:ZBUILD[o.t];const cx=o.x+d.w/2,cz=o.y+d.h/2;v.face=Math.atan2(cx-v.x,cz-v.z);
+     if(v.tgt.k==='e'){const m=mood(o);react(v.x,1.3*v.s+.2,v.z,m>.6?'heart':m<.35?'sad':null)}else if(o.t==='snack'){v.treat=1;react(v.x,1.3*v.s+.2,v.z,'treat')}else react(v.x,1.3*v.s+.2,v.z,'gift')}
+    else{const k=v.path[v.pi];const tx=k%ZN+.5+v.ox,tz=((k/ZN)|0)+.5+v.oz;const dx=tx-v.x,dz=tz-v.z,d=Math.hypot(dx,dz);
+     if(d<.12){v.pi++;v.tile=k}else{const sp=1.15*v.sp*dt;v.x+=dx/d*Math.min(sp,d);v.z+=dz/d*Math.min(sp,d);let dd=Math.atan2(dx,dz)-v.yaw;dd=Math.atan2(Math.sin(dd),Math.cos(dd));v.yaw+=dd*Math.min(1,dt*8)}}}
+   if(v.st==='look'){let dd=v.face-v.yaw;dd=Math.atan2(Math.sin(dd),Math.cos(dd));v.yaw+=dd*Math.min(1,dt*5);if(v.tm<=0)v.st='pick'}
+   if(v.st==='idle'&&v.tm<=0)v.st='pick';
+   v.walk+=((v.st==='walk'?1:0)-v.walk)*Math.min(1,dt*6)});
+  visitors=visitors.filter(v=>!v.gone);
+  visitors.forEach((v,i)=>{put(VP,i,v.x,0,v.z,v.yaw,v.s,[v.ph,v.walk,0,v.sp]);for(let k=0;k<4;k++)VP.cs[k].setXYZ(i,...v.c[k]);shadow(v.x,v.z,.28*v.s)});
+  done(VP,visitors.length)}
+
+ /* ---------- little floating icons (drawn, no emoji) ---------- */
+ const IC=document.createElement('canvas');IC.width=256;IC.height=64;{const x=IC.getContext('2d');
+  const bub=(cx,fill)=>{x.fillStyle='#fff';x.strokeStyle='#2a2140';x.lineWidth=3;x.beginPath();x.arc(cx,30,26,0,7);x.fill();x.stroke();x.beginPath();x.moveTo(cx-6,54);x.lineTo(cx,63);x.lineTo(cx+6,54);x.fill()};
+  bub(32);x.fillStyle='#ff4f6f';x.beginPath();x.moveTo(32,44);x.bezierCurveTo(10,30,18,12,32,22);x.bezierCurveTo(46,12,54,30,32,44);x.fill();
+  bub(96);x.fillStyle='#8a5a32';x.beginPath();x.ellipse(96,36,16,7,0,0,7);x.fill();x.fillStyle='#e85a3a';x.beginPath();x.arc(90,30,6,0,7);x.arc(100,28,6,0,7);x.fill();x.fillStyle='#7ac850';x.beginPath();x.arc(96,24,5,0,7);x.fill();
+  bub(160);x.fillStyle='#7a4a24';[[160,40,11],[160,31,8],[160,24,5]].forEach(q=>{x.beginPath();x.ellipse(q[0],q[1],q[2],q[2]*.7,0,0,7);x.fill()});x.strokeStyle='#ffd23f';x.lineWidth=3;x.beginPath();x.moveTo(140,14);x.lineTo(146,20);x.moveTo(180,14);x.lineTo(174,20);x.stroke();
+  bub(224);x.fillStyle='#ffb0d0';x.beginPath();x.arc(224,22,10,0,7);x.fill();x.fillStyle='#e8b870';x.beginPath();x.moveTo(214,26);x.lineTo(234,26);x.lineTo(224,48);x.fill()}
+ const ictex=new T.CanvasTexture(IC);ictex.colorSpace=T.SRGBColorSpace;
+ const icMats=[0,1,2,3].map(k=>{const t=ictex.clone();t.repeat.set(.25,1);t.offset.set(k*.25,0);t.needsUpdate=true;return new T.SpriteMaterial({map:t,depthTest:false,transparent:true})});
+ const ICON={heart:0,food:1,dirt:2,treat:3,gift:3,sad:1};
+ const floaters=[];function react(x,y,z,kind){if(!kind||kind==='sad'||floaters.length>24)return;const sp=new T.Sprite(icMats[ICON[kind]]);sp.scale.set(.7,.7,1);sp.position.set(x,y,z);sp.renderOrder=9;S.add(sp);floaters.push({sp,t:1.6})}
+ const exIcons=new Map();
+ function stepIcons(dt){floaters.forEach(f=>{f.t-=dt;f.sp.position.y+=dt*.6;f.sp.material.opacity=Math.min(1,f.t*2)});for(const f of floaters.filter(f=>f.t<=0))S.remove(f.sp);floaters.splice(0,floaters.length,...floaters.filter(f=>f.t>0));
+  const t=performance.now()/1000;
+  Z.ex.forEach(e=>{let k=e.food<.3?'food':e.dirt>.6?'dirt':null;let sp=exIcons.get(e.id);
+   if(k&&!sp){sp=new T.Sprite(icMats[ICON[k]]);sp.renderOrder=9;S.add(sp);exIcons.set(e.id,sp)}if(!k&&sp){S.remove(sp);exIcons.delete(e.id);return}
+   if(sp){sp.material=icMats[ICON[k]];sp.position.set(e.x+e.w/2,(e.tank?2.4:2.2)+Math.sin(t*3+e.id)*.15,e.y+e.h/2);const s=mode==='keeper'?1.1:1.6;sp.scale.set(s,s,1)}});
+  for(const [id,sp] of exIcons)if(!exById(id)){S.remove(sp);exIcons.delete(id)}}
+
+ /* ---------- needs: food, poop, happiness ---------- */
+ function stepNeeds(dt){Z.ex.forEach(e=>{const n=Math.min(e.n,cap(e));e.food=Math.max(0,e.food-dt*(.004+.0012*n));e.dirt=Math.min(1,e.dirt+dt*(.003+.0009*n))})}
+ function drawNeeds(){let nf=0,np=0;
+  Z.ex.forEach(e=>{if(e.tank)return;if(e.food>.12)put(DECO.food,nf++,e.bowl[0],0,e.bowl[1],0,.6+.4*Math.min(1,e.food),[0,0,0,1]);
+   const k=Math.floor(e.dirt*7);const r=rnd(e.id*13+1);for(let i=0;i<k;i++)put(DECO.poop,np++,e.x+.7+r()*(e.w-1.4),0,e.y+.7+r()*(e.h-1.4),r()*6,1,[0,0,0,1])});
+  done(DECO.food,nf);done(DECO.poop,np)}
+ function rating(){if(!Z.ex.length)return 0;const m=Z.ex.reduce((s,e)=>s+mood(e),0)/Z.ex.length;const variety=Math.min(1,new Set(Z.ex.map(e=>e.sp)).size/6);return Math.max(1,Math.min(5,Math.round(1+m*3+variety)))}
+
+ /* ---------- keeper ---------- */
+ const KP=pool('keeper',1,{bob:.02,g:9});const kp={x:28,z:ZN-4,yaw:Math.PI,walk:0,ph:0};
+ function blocked(x,z){if(x<.4||z<.4||x>ZN-.4||z>ZN-.4)return true;const r=.32;
+  for(const [dx,dz] of [[r,0],[-r,0],[0,r],[0,-r]]){const i=Math.floor(z+dz)*ZN+Math.floor(x+dx);if(G[i]<0)return true}return false}
+ const joy={x:0,y:0,on:false};const keys={};
+ function stepKeeper(dt){let ix=joy.x+(keys.ArrowRight||keys.d?1:0)-(keys.ArrowLeft||keys.a?1:0),iy=joy.y+(keys.ArrowDown||keys.s?1:0)-(keys.ArrowUp||keys.w?1:0);
+  const m=Math.min(1,Math.hypot(ix,iy));
+  if(m>.1){const ca=camYaw;const wx=-ix*Math.cos(ca)-iy*Math.sin(ca),wz=ix*Math.sin(ca)-iy*Math.cos(ca);const want=Math.atan2(wx,wz);let d=want-kp.yaw;d=Math.atan2(Math.sin(d),Math.cos(d));kp.yaw+=d*Math.min(1,dt*10);
+   const sp=3.2*m*dt;const nx=kp.x+Math.sin(kp.yaw)*sp,nz=kp.z+Math.cos(kp.yaw)*sp;if(!blocked(nx,kp.z))kp.x=nx;if(!blocked(kp.x,nz))kp.z=nz}
+  kp.walk+=((m>.1?1:0)-kp.walk)*Math.min(1,dt*8);put(KP,0,kp.x,0,kp.z,kp.yaw,.95,[kp.ph,kp.walk,0,1.3]);done(KP,mode==='keeper'?1:0);if(mode==='keeper')shadow(kp.x,kp.z,.3);
+  if(mode==='keeper'){let best=null,bd=1.6;Z.ex.forEach(e=>{const cx=Math.max(e.x,Math.min(e.x+e.w,kp.x)),cz=Math.max(e.y,Math.min(e.y+e.h,kp.z));const d=Math.hypot(cx-kp.x,cz-kp.z);if(d<bd){bd=d;best=e}});
+   if(best!==nearEx){nearEx=best;showKeeperActions()}}}
+ let nearEx=null,camYaw=0;
+
+ /* ---------- camera ---------- */
+ const cs={x:28,z:38,d:30,pitch:.95};
+ function placeCam(dt){if(mode==='keeper'){const back=5.2,up=3.6;const tx=kp.x-Math.sin(camYaw)*back,tz=kp.z-Math.cos(camYaw)*back;
+   let dy=kp.yaw-camYaw;dy=Math.atan2(Math.sin(dy),Math.cos(dy));if(kp.walk>.5&&Math.abs(dy)<2.4)camYaw+=dy*Math.min(1,dt*1.6);
+   cam.position.lerp(V3.set(tx,up,tz),Math.min(1,dt*6));cam.lookAt(kp.x,1.1,kp.z);cam.fov=55}
+  else{cs.x=Math.max(0,Math.min(ZN,cs.x));cs.z=Math.max(0,Math.min(ZN+6,cs.z));cs.d=Math.max(9,Math.min(52,cs.d));
+   cam.position.set(cs.x,Math.sin(cs.pitch)*cs.d,cs.z+Math.cos(cs.pitch)*cs.d);cam.lookAt(cs.x,0,cs.z);cam.fov=38}
+  cam.updateProjectionMatrix()}
+
+ /* ---------- UI ---------- */
+ const ui=document.createElement('div');ui.className='zui';wrap.append(ui);
+ const SVGI={look:'<path d="M12 22c-4 0-7-3-7-7V9a1.5 1.5 0 013 0v4V5a1.5 1.5 0 013 0v7V4a1.5 1.5 0 013 0v8V6a1.5 1.5 0 013 0v9c0 4-3 7-7 7z"/>',
+  exhibit:'<path d="M3 20V8M8 20V6M13 20V6M18 20V8M21 20V9M2 11H22M2 16H22" stroke-width="2.4" fill="none"/>',tank:'<rect x="3" y="5" width="18" height="14" rx="2" fill="none" stroke-width="2.2"/><path d="M6 13q3-4 6 0t6 0" fill="none" stroke-width="2"/><circle cx="10" cy="10" r="1.6"/>',
+  path:'<path d="M8 22L11 2M16 22L13 2" stroke-width="2.4" fill="none"/><path d="M12 6v2M12 11v2M12 16v2" stroke-width="2"/>',remove:'<path d="M5 5L19 19M19 5L5 19" stroke-width="3.4" fill="none"/>',
+  keeper:'<circle cx="12" cy="6" r="3.2"/><path d="M6 22l2-9h8l2 9M4 6h16" stroke-width="2.2" fill="none"/>'};
+ const ico=k=>`<svg viewBox="0 0 24 24" fill="#2a2140" stroke="#2a2140" stroke-linecap="round" stroke-linejoin="round">${SVGI[k]}</svg>`;
+ ui.innerHTML=`<div class="ztop"><button class="zname"></button><span class="zstars"></span><span class="zoovis"></span></div>
+  <div class="ztools">${[['look','Look'],['exhibit','Exhibit'],['tank','Aquarium'],['path','Path']].map(t=>`<button class="ztool" data-t="${t[0]}">${ico(t[0])}<b>${t[1]}</b></button>`).join('')}
+   ${['snack','gift','bench','tree','flowers'].map(t=>`<button class="ztool" data-t="${t}">${zooIcon(t,40)}<b>${ZBUILD[t].n.split(' ')[0]}</b></button>`).join('')}
+   <button class="ztool" data-t="remove">${ico('remove')}<b>Remove</b></button><button class="ztool zkeep" data-t="keeper">${ico('keeper')}<b>Keeper</b></button></div>
+  <div class="zhint"></div><div class="zpanel" hidden></div>
+  <div class="zjoy" hidden><div class="zstick"></div></div><div class="zacts" hidden></div><button class="zexit" hidden>Back to building</button>`;
+ const $=q=>ui.querySelector(q);let mode='look';
+ const HINT={look:'Drag to move around. Tap an exhibit to care for it.',exhibit:'Drag on the grass to draw a new exhibit.',tank:'Drag on the grass to draw a fish tank.',path:'Drag to paint paths for visitors.',remove:'Tap something to remove it.',
+  snack:'Tap the grass to place a snack stand.',gift:'Tap the grass to place a gift shop.',bench:'Tap to place a bench.',tree:'Tap to plant a tree.',flowers:'Tap to plant flowers.',keeper:''};
+ function setMode(m){mode=m;ui.querySelectorAll('.ztool').forEach(b=>b.classList.toggle('on',b.dataset.t===m));$('.zhint').textContent=HINT[m]||'';closePanel();prev.visible=false;
+  const k=m==='keeper';$('.ztools').hidden=k;$('.zjoy').hidden=!k;$('.zacts').hidden=!k;$('.zexit').hidden=!k;$('.ztop').classList.toggle('zk',k);
+  if(k){camYaw=Math.PI;const e=nearestEntrance();kp.x=28;kp.z=ZN-4;kp.yaw=Math.PI;cam.position.set(kp.x,3.6,kp.z+5);nearEx=undefined}}
+ function nearestEntrance(){return null}
+ ui.querySelectorAll('.ztool').forEach(b=>b.onclick=()=>{sfx.tap();setMode(b.dataset.t)});$('.zexit').onclick=()=>{sfx.tap();setMode('look')};
+ $('.zname').onclick=()=>{const v=prompt('Name your zoo',Z.name);if(v&&v.trim()){Z.name=v.trim().slice(0,24);hud();api.save()}};
+ function hud(){$('.zname').textContent=Z.name;const r=rating();$('.zstars').innerHTML=[1,2,3,4,5].map(i=>STAR(i<=r)).join('');$('.zoovis').textContent=visitors.length+' visitors'}
+ function closePanel(){$('.zpanel').hidden=true;openEx=null}
+ let openEx=null;
+ function panel(html){const p=$('.zpanel');p.innerHTML=`<button class="zx" aria-label="Close">x</button>`+html;p.hidden=false;p.querySelector('.zx').onclick=()=>{sfx.tap();closePanel()};return p}
+ function picker(list,cb,title){const p=panel(`<h3>${title}</h3><div class="zgrid">${list.map(k=>`<button class="zpick" data-k="${k}">${zooIcon(k,72)}<b>${ZSP[k].n}</b></button>`).join('')}</div>`);
+  p.querySelectorAll('.zpick').forEach(b=>b.onclick=()=>{sfx.pop();cb(b.dataset.k)})}
+ function bar(lbl,v,col){return `<div class="zbar"><span>${lbl}</span><i><em style="width:${Math.round(v*100)}%;background:${col}"></em></i></div>`}
+ function exPanel(e){openEx=e;const sp=ZSP[e.sp];const n=Math.min(e.n,cap(e));
+  const p=panel(`<div class="zexh">${zooIcon(e.sp,64)}<div><h3>${sp.n}</h3><div class="zcount"><button class="zoomin">-</button><b>${n}</b><button class="zooplus">+</button></div></div></div>
+   ${bar('Food',e.food,'#ff9a3a')}${bar('Clean',1-e.dirt,'#4fc0ff')}${bar('Happy',mood(e),'#ff5f8f')}
+   <div class="zrow"><button class="zbig zfeed">Feed</button><button class="zbig zclean">Clean</button></div>
+   <div class="zrow"><button class="zsmall zswap">Change animal</button><button class="zsmall zdel">Remove exhibit</button></div>`);
+  p.querySelector('.zoomin').onclick=()=>{sfx.tap();e.n=Math.max(1,n-1);fillPops();exPanel(e);api.save()};
+  p.querySelector('.zooplus').onclick=()=>{if(n>=cap(e)){toast('This exhibit is full. Make it bigger for more animals!',2200);return}sfx.pop();e.n=n+1;fillPops();exPanel(e);api.save()};
+  p.querySelector('.zfeed').onclick=()=>{feed(e);exPanel(e)};p.querySelector('.zclean').onclick=()=>{clean(e);exPanel(e)};
+  p.querySelector('.zswap').onclick=()=>{sfx.tap();picker(e.tank?ZAQ:ZLAND,k=>{e.sp=k;e.n=Math.min(e.n,cap(e));relayout();exPanel(e)},'Pick new animals')};
+  p.querySelector('.zdel').onclick=()=>{sfx.tap();const q=panel(`<h3>Remove the ${sp.n} exhibit?</h3><div class="zrow"><button class="zbig zyes">Remove</button><button class="zbig zno">Keep it</button></div>`);
+   q.querySelector('.zyes').onclick=()=>{Z.ex=Z.ex.filter(x=>x!==e);relayout();closePanel();sfx.tap()};q.querySelector('.zno').onclick=()=>exPanel(e)}}
+ function feed(e){e.food=1;sfx.good();for(let i=0;i<3;i++)setTimeout(()=>react(e.x+e.w/2+(Math.random()-.5)*e.w*.5,1.4,e.y+e.h/2,'heart'),i*220);api.save()}
+ function clean(e){e.dirt=0;sfx.good();react(e.x+e.w/2,1.6,e.y+e.h/2,'heart');api.save()}
+ function showKeeperActions(){const a=$('.zacts');if(!nearEx){a.innerHTML='';return}const sp=ZSP[nearEx.sp];
+  a.innerHTML=`<div class="zkn">${zooIcon(nearEx.sp,44)}<b>${sp.n}</b></div><button class="zbig zfeed">Feed</button><button class="zbig zclean">Clean</button>`;
+  a.querySelector('.zfeed').onclick=()=>feed(nearEx);a.querySelector('.zclean').onclick=()=>clean(nearEx)}
+ function relayout(){rebuildGrid();rebuildScene();api.save();hud()}
+
+ /* ---------- pointer input: build tools, pan, pinch ---------- */
+ const prev=new T.Mesh(new T.BoxGeometry(1,.12,1),new T.MeshBasicMaterial({color:0x5fe06f,transparent:true,opacity:.5,depthWrite:false}));prev.visible=false;prev.renderOrder=5;S.add(prev);
+ const ray=new T.Raycaster(),ndc=new T.Vector2(),plane=new T.Plane(new T.Vector3(0,1,0),0),hit=new T.Vector3();
+ function groundAt(cx,cy){const r=cv.getBoundingClientRect();ndc.set((cx-r.left)/r.width*2-1,-((cy-r.top)/r.height)*2+1);ray.setFromCamera(ndc,cam);return ray.ray.intersectPlane(plane,hit)?{x:hit.x,z:hit.z}:null}
+ const ptrs=new Map();let drag=null,pinch=null;
+ function rectOK(x,y,w,h){if(x<0||y<0||x+w>ZN||y+h>ZN-3)return false;for(let j=y;j<y+h;j++)for(let i=x;i<x+w;i++)if(G[j*ZN+i]!==0)return false;return true}
+ function dragRect(a,b){const x=Math.floor(Math.min(a.x,b.x)),y=Math.floor(Math.min(a.z,b.z));let w=Math.floor(Math.max(a.x,b.x))-x+1,h=Math.floor(Math.max(a.z,b.z))-y+1;return{x,y,w,h}}
+ function showPrev(r,ok){prev.visible=true;prev.scale.set(r.w,1,r.h);prev.position.set(r.x+r.w/2,.06,r.y+r.h/2);prev.material.color.set(ok?0x5fe06f:0xff5a5a)}
+ cv.addEventListener('pointerdown',e=>{cv.setPointerCapture(e.pointerId);ptrs.set(e.pointerId,{x:e.clientX,y:e.clientY});
+  if(ptrs.size===2){drag=null;prev.visible=false;const p=[...ptrs.values()];pinch={d:Math.hypot(p[0].x-p[1].x,p[0].y-p[1].y),cx:(p[0].x+p[1].x)/2,cy:(p[0].y+p[1].y)/2,d0:cs.d};return}
+  if(mode==='keeper')return;const g=groundAt(e.clientX,e.clientY);drag={sx:e.clientX,sy:e.clientY,g0:g,moved:false,lx:e.clientX,ly:e.clientY,painted:new Set()}});
+ cv.addEventListener('pointermove',e=>{if(!ptrs.has(e.pointerId))return;ptrs.set(e.pointerId,{x:e.clientX,y:e.clientY});
+  if(pinch&&ptrs.size===2){const p=[...ptrs.values()];const d=Math.hypot(p[0].x-p[1].x,p[0].y-p[1].y);cs.d=pinch.d0*pinch.d/Math.max(20,d);
+   const cx=(p[0].x+p[1].x)/2,cy=(p[0].y+p[1].y)/2;const k=cs.d/cv.clientHeight*.9;cs.x-=(cx-pinch.cx)*k;cs.z-=(cy-pinch.cy)*k;pinch.cx=cx;pinch.cy=cy;return}
+  if(!drag)return;if(Math.hypot(e.clientX-drag.sx,e.clientY-drag.sy)>8)drag.moved=true;const g=groundAt(e.clientX,e.clientY);
+  if(mode==='look'||!drag.g0){const k=cs.d/cv.clientHeight*.9;cs.x-=(e.clientX-drag.lx)*k;cs.z-=(e.clientY-drag.ly)*k*1.2}
+  else if((mode==='exhibit'||mode==='tank')&&g){const r=dragRect(drag.g0,g);const ok=rectOK(r.x,r.y,r.w,r.h)&&r.w>=(mode==='tank'?2:3)&&r.h>=(mode==='tank'?2:3)&&r.w<=14&&r.h<=14;showPrev(r,ok);drag.r=r;drag.ok=ok}
+  else if(mode==='path'&&g){paint(g,drag)}
+  drag.lx=e.clientX;drag.ly=e.clientY});
+ function paint(g,d){const i=Math.floor(g.z)*ZN+Math.floor(g.x);if(g.x<0||g.z<0||g.x>=ZN||g.z>=ZN)return;if(G[i]===0&&!d.painted.has(i)){d.painted.add(i);Z.paths.push(i);G[i]=1;tdata[i*4]=TT.path;ttex.needsUpdate=true;sfx.tap()}}
+ const endPtr=e=>{if(!ptrs.has(e.pointerId))return;ptrs.delete(e.pointerId);if(pinch){if(ptrs.size<2)pinch=null;drag=null;return}
+  const d=drag;drag=null;if(!d)return;const g=d.g0;
+  if(mode==='path'){if(g)paint(g,d);if(d.painted.size){relayout()}return}
+  if((mode==='exhibit'||mode==='tank')&&d.moved){prev.visible=false;if(!d.r)return;if(!d.ok){toast(d.r.w<3||d.r.h<3?'Make it a little bigger!':'That spot is taken. Try open grass.',1800);return}
+   const r=d.r,tank=mode==='tank';picker(tank?ZAQ:ZLAND,k=>{const e={id:Z.nid++,x:r.x,y:r.y,w:r.w,h:r.h,sp:k,n:99,food:1,dirt:0};if(tank)e.tank=1;e.n=Math.min(cap(e),Math.max(2,Math.round(cap(e)*.6)));Z.ex.push(e);relayout();exPanel(e);api.stars&&api.stars(1)},tank?'Which sea animals?':'Which animals live here?');return}
+  if(d.moved||!g)return;const tx=Math.floor(g.x),ty=Math.floor(g.z);if(tx<0||ty<0||tx>=ZN||ty>=ZN)return;const i=ty*ZN+tx;
+  if(ZBUILD[mode]){const B=ZBUILD[mode];const x=tx-Math.floor((B.w-1)/2),y=ty-Math.floor((B.h-1)/2);if(!rectOK(x,y,B.w,B.h)){toast('Pick an empty grassy spot.',1500);return}Z.b.push({t:mode,x,y});sfx.pop();relayout();return}
+  if(mode==='remove'){if(G[i]===1){if(i===ENT||ty>=ZN-3)return;Z.paths=Z.paths.filter(k=>k!==i);sfx.tap();relayout()}else if(G[i]===-2){Z.b.splice(-OWN[i]-1,1);sfx.tap();relayout()}else if(G[i]===-1){const e=exById(OWN[i]);if(e)exPanel(e)}return}
+  if(G[i]===-1){const e=exById(OWN[i]);if(e){sfx.tap();exPanel(e)}}};
+ cv.addEventListener('pointerup',endPtr);cv.addEventListener('pointercancel',endPtr);
+ cv.addEventListener('wheel',e=>{e.preventDefault();cs.d*=Math.exp(e.deltaY*.001)},{passive:false});
+ const kd=e=>{keys[e.key.length===1?e.key.toLowerCase():e.key]=e.type==='keydown'};window.addEventListener('keydown',kd);window.addEventListener('keyup',kd);
+ const jz=$('.zjoy'),st=$('.zstick');let jid=null;
+ jz.addEventListener('pointerdown',e=>{jid=e.pointerId;jz.setPointerCapture(jid);jmove(e)});
+ const jmove=e=>{if(e.pointerId!==jid)return;const r=jz.getBoundingClientRect();let x=(e.clientX-r.left-r.width/2)/(r.width/2),y=(e.clientY-r.top-r.height/2)/(r.height/2);const m=Math.hypot(x,y);if(m>1){x/=m;y/=m}joy.x=x;joy.y=y;st.style.transform=`translate(${x*36}px,${y*36}px)`};
+ jz.addEventListener('pointermove',jmove);const jend=e=>{if(e.pointerId!==jid)return;jid=null;joy.x=joy.y=0;st.style.transform=''};jz.addEventListener('pointerup',jend);jz.addEventListener('pointercancel',jend);
+
+ /* ---------- quality + resize ---------- */
+ const QL=[.6,.8,1,1.25,1.6];let ql=DEVQ.weak?1:DEVQ.mid?2:3;try{const v=localStorage.getItem('zooQ');if(v!=null)ql=+v}catch(e){}
+ const dprMax=Math.min(2,devicePixelRatio||1);let qa=0,qn=0,slow=0,fast=0,qcool=3;
+ function size(){const w=wrap.clientWidth,h=wrap.clientHeight;if(!w||!h)return;R.setPixelRatio(Math.min(dprMax,QL[ql]));R.setSize(w,h,false);cam.aspect=w/h;cam.updateProjectionMatrix()}
+ const ro=new ResizeObserver(size);ro.observe(wrap);size();
+ function qTick(dt){if(dt>.25)return;qa+=dt;qn++;qcool-=dt;if(qa<1)return;const ms=qa/qn*1000;qa=qn=0;
+  if(ms>21)slow++;else slow=0;if(ms<15.5)fast++;else fast=0;
+  if(slow>=2&&ql>0&&qcool<=0){ql--;slow=0;qcool=2.5;size();try{localStorage.setItem('zooQ',ql)}catch(e){}}
+  else if(fast>=12&&ql<QL.length-1&&QL[ql+1]<=dprMax+.01&&qcool<=0){ql++;fast=0;qcool=15;size();try{localStorage.setItem('zooQ',ql)}catch(e){}}}
+
+ /* ---------- run ---------- */
+ rebuildGrid();rebuildScene();setMode('look');hud();
+ let saveT=0,hudT=0,simT=0;
+ const stopLoop=loop(dt=>{U.uT.value+=dt;qTick(dt);nsh=0;simT+=dt;
+  stepNeeds(dt);stepAnimals(dt);stepVisitors(dt);stepKeeper(dt);drawNeeds();stepIcons(dt);
+  shadows.count=nsh;shadows.instanceMatrix.needsUpdate=true;placeCam(dt);R.render(S,cam);
+  hudT-=dt;if(hudT<=0){hudT=1;hud();if(openEx&&!$('.zpanel').hidden&&$('.zpanel .zbar')){const e=openEx;const bs=$('.zpanel').querySelectorAll('.zbar em');if(bs.length===3){bs[0].style.width=Math.round(e.food*100)+'%';bs[1].style.width=Math.round((1-e.dirt)*100)+'%';bs[2].style.width=Math.round(mood(e)*100)+'%'}}}
+  saveT+=dt;if(saveT>15){saveT=0;api.save()}});
+ window.__zoo={Z,S,R,cam,cs,setMode,get mode(){return mode},kp,keys,joy,visitors:()=>visitors,animals:()=>animals,feed,clean,relayout,cap,get q(){return ql}};
+ return()=>{stopLoop();ro.disconnect();window.removeEventListener('keydown',kd);window.removeEventListener('keyup',kd);api.save();R.dispose();R.forceContextLoss&&R.forceContextLoss()}}
 
 
 document.addEventListener('gesturestart',e=>e.preventDefault());
