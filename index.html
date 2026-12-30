@@ -650,7 +650,7 @@ i.coin{display:inline-block;width:.95em;height:.95em;border-radius:50%;backgroun
 .ztool.on{background:#ffd23f;transform:translateY(2px);box-shadow:0 2px 0 #2a2140}
 .zkeep{background:#a8e8a0}
 .zico{display:inline-block;flex:0 0 auto}
-.zhint{position:absolute;left:50%;top:14px;transform:translateX(-50%);background:rgba(42,33,64,.82);color:#fff;font:700 15px var(--body,system-ui);padding:7px 14px;border-radius:14px;white-space:nowrap;max-width:60%;overflow:hidden;text-overflow:ellipsis}
+.zhint{position:absolute;left:50%;top:68px;transform:translateX(-50%);background:rgba(42,33,64,.82);color:#fff;font:700 15px var(--body,system-ui);padding:7px 14px;border-radius:14px;white-space:nowrap;max-width:60%;overflow:hidden;text-overflow:ellipsis}
 .zhint:empty{display:none}
 .zpanel{position:absolute;right:10px;top:64px;bottom:100px;width:min(380px,calc(100% - 20px));background:#fffaf0;border:4px solid #2a2140;border-radius:22px;padding:14px;overflow-y:auto;pointer-events:auto;box-shadow:0 6px 0 #2a2140}
 .zpanel h3{margin:0 30px 10px 0;font:800 22px var(--disp,system-ui);color:#2a2140}
@@ -678,6 +678,9 @@ i.coin{display:inline-block;width:.95em;height:.95em;border-radius:50%;backgroun
 .zchip{display:flex;align-items:center;gap:6px;border:3px solid #2a2140;border-radius:12px;background:#fff;padding:5px 9px 5px 6px;font:800 13px var(--body,system-ui);color:#2a2140}
 .zchip i{width:18px;height:18px;border-radius:6px;border:2px solid #2a2140;display:block}
 .zchip.on{background:#ffd23f;box-shadow:inset 0 -3px 0 rgba(0,0,0,.15)}
+.znew{border:3px solid #2a2140;background:#fff;border-radius:12px;font:800 13px var(--body,system-ui);color:#2a2140;padding:5px 10px}
+.ztop.zk .znew{display:none}.zp1{margin:0 0 6px;font:700 15px var(--body,system-ui);color:#2a2140}.zp2{margin:4px 2px 2px;font:600 13px var(--body,system-ui);color:#5a5070}
+.zempty{background:#5ab040}.zstarter{background:#ff9a3a}
 </style></head>
 <body><div id="app"></div><canvas id="fx"></canvas>
 <script>
@@ -738,7 +741,7 @@ function showPlayers(){clear();tint('#ffc730');const s=el(`<div class="players">
  db.players.forEach(p=>{const b=el(`<button class="seat"><span class="av">${p.av}</span><span class="n"></span></button>`);b.querySelector('.n').textContent=p.name;b.onclick=()=>{db.cur=p.id;save();sfx.good();showStreet()};r.append(b)});
  if(db.players.length<6){const a=el(`<button class="seat add"><span class="av">+</span><span>New player</span></button>`);a.onclick=()=>editPlayer();r.append(a)}
  if(db.players.length){const e=el(`<button class="btn plain">Change a player</button>`);let on=false;e.onclick=()=>{on=!on;e.textContent=on?'Now tap a player':'Change a player';r.querySelectorAll('.seat:not(.add)').forEach((b,i)=>b.onclick=on?()=>editPlayer(db.players[i]):()=>{db.cur=db.players[i].id;save();showStreet()})};s.append(e)}
- s.append(fsBtn(1));s.append(el('<small style="opacity:.6">Version 63</small>'));app.append(s)}
+ s.append(fsBtn(1));s.append(el('<small style="opacity:.6">Version 64</small>'));app.append(s)}
 const AVS=['🦊','🐼','🦄','🐯','🐸','🐙','🦖','🐱','🐶','🦋','🐲','🤖','🐵','🦁','🐧','🐰','👾','🦈'];
 function editPlayer(p){clear();let av=p?p.av:pick(AVS.filter(a=>!db.players.some(q=>q.av===a)));
  const s=el(`<form class="players"><h1>${p?'Change player':'Pick your animal'}</h1><div class="avs"></div><input class="name" maxlength="12" placeholder="Type a nickname" aria-label="Nickname" autocomplete="off" autocorrect="off"><div class="row"><button type="button" class="btn plain bk">Back</button><button type="submit" class="btn go">${p?'Save':"Let's play"}</button></div></form>`);
@@ -13713,7 +13716,7 @@ const ZN=176,ZC=88,ZOX=60,ZOY=120;// map is 176x176; the original 56x56 layout s
 function zooIcon(name,sz=64){const i=ZA.il?ZA.il.indexOf(name):-1;if(i<0)return'';const c=i%8,r=Math.floor(i/8);
  return `<span class="zico" style="width:${sz}px;height:${sz}px;background:url(zoo3d/icons.png) ${-c*sz}px ${-r*sz}px/${sz*8}px auto no-repeat"></span>`}
 
-function zooNew(){const z={v:2,name:'My Zoo',paths:[],ex:[],b:[],nid:1};const P=new Set();
+function zooNew(empty){const z={v:2,name:'My Zoo',paths:[],ex:[],b:[],nid:1};if(empty)return z;const P=new Set();
  const pa=(x,y)=>{x+=ZOX;y+=ZOY;if(x>=0&&y>=0&&x<ZN&&y<ZN)P.add(y*ZN+x)};
  const ON=56;for(let y=12;y<ON;y++){pa(27,y);pa(28,y)}
  for(let x=10;x<=45;x++){pa(x,12);pa(x,32)}
@@ -14046,7 +14049,7 @@ void main(){vec2 c=floor(vW);float t=ty(c);vec3 col=base(t,vW);vec2 f=fract(vW);
   path:'<path d="M8 22L11 2M16 22L13 2" stroke-width="2.4" fill="none"/><path d="M12 6v2M12 11v2M12 16v2" stroke-width="2"/>',remove:'<path d="M5 5L19 19M19 5L5 19" stroke-width="3.4" fill="none"/>',
   keeper:'<circle cx="12" cy="6" r="3.2"/><path d="M6 22l2-9h8l2 9M4 6h16" stroke-width="2.2" fill="none"/>'};
  const ico=k=>`<svg viewBox="0 0 24 24" fill="#2a2140" stroke="#2a2140" stroke-linecap="round" stroke-linejoin="round">${SVGI[k]}</svg>`;
- ui.innerHTML=`<div class="ztop"><button class="zname"></button><span class="zstars"></span><span class="zoovis"></span></div>
+ ui.innerHTML=`<div class="ztop"><button class="zname"></button><span class="zstars"></span><span class="zoovis"></span><button class="znew">New zoo</button></div>
   <div class="ztools">${[['look','Look'],['exhibit','Exhibit'],['tank','Aquarium'],['path','Path']].map(t=>`<button class="ztool" data-t="${t[0]}">${ico(t[0])}<b>${t[1]}</b></button>`).join('')}
    ${['snack','gift','bench','tree','flowers'].map(t=>`<button class="ztool" data-t="${t}">${zooIcon(t,40)}<b>${ZBUILD[t].n.split(' ')[0]}</b></button>`).join('')}
    <button class="ztool" data-t="remove">${ico('remove')}<b>Remove</b></button><button class="ztool zkeep" data-t="keeper">${ico('keeper')}<b>Keeper</b></button></div>
@@ -14061,7 +14064,13 @@ void main(){vec2 c=floor(vW);float t=ty(c);vec3 col=base(t,vW);vec2 f=fract(vW);
  function nearestEntrance(){return null}
  ui.querySelectorAll('.ztool').forEach(b=>b.onclick=()=>{sfx.tap();setMode(b.dataset.t)});$('.zexit').onclick=()=>{sfx.tap();setMode('look')};
  $('.zname').onclick=()=>{const v=prompt('Name your zoo',Z.name);if(v&&v.trim()){Z.name=v.trim().slice(0,24);hud();api.save()}};
- function hud(){$('.zname').textContent=Z.name;const r=rating();$('.zstars').innerHTML=[1,2,3,4,5].map(i=>STAR(i<=r)).join('');$('.zoovis').textContent=visitors.length+' visitors'}
+ $('.znew').onclick=()=>{sfx.tap();setMode('look');const p=panel(`<h3>Start a new zoo?</h3><p class="zp1">This replaces the zoo you have now.</p>
+   <div class="zrow"><button class="zbig zempty">Empty zoo</button></div><p class="zp2">Just grass and the entrance. You build every path yourself.</p>
+   <div class="zrow"><button class="zbig zstarter">Starter zoo</button></div><p class="zp2">A few animals, paths and shops to get going.</p>
+   <div class="zrow"><button class="zsmall zcancel">Keep my zoo</button></div>`);
+  const go=empty=>{const n=zooNew(empty);Object.keys(Z).forEach(k=>delete Z[k]);Object.assign(Z,n);visitors=[];animals=[];exIcons.forEach(sp=>S.remove(sp));exIcons.clear();relayout();closePanel();cs.x=ZC;cs.z=ZN-(empty?9:18);cs.d=empty?26:30;sfx.win&&sfx.win();toast(empty?'A fresh field! Paint paths from the entrance, then build exhibits next to them.':'Your new starter zoo is ready!',3200)};
+  p.querySelector('.zempty').onclick=()=>go(true);p.querySelector('.zstarter').onclick=()=>go(false);p.querySelector('.zcancel').onclick=()=>{sfx.tap();closePanel()}};
+ function hud(){$('.zname').textContent=Z.name;if(mode==='look'||mode==='path'){const stuck=Z.ex.length&&visitors.length>1&&visitors.every(v=>v.st==='idle');$('.zhint').textContent=stuck?'Visitors cannot reach your exhibits. Paint a path from the entrance to them!':HINT[mode]}const r=rating();$('.zstars').innerHTML=[1,2,3,4,5].map(i=>STAR(i<=r)).join('');$('.zoovis').textContent=visitors.length+' visitors'}
  function closePanel(){$('.zpanel').hidden=true;openEx=null}
  let openEx=null;
  function panel(html){const p=$('.zpanel');p.innerHTML=`<button class="zx" aria-label="Close">x</button>`+html;p.hidden=false;p.querySelector('.zx').onclick=()=>{sfx.tap();closePanel()};return p}
