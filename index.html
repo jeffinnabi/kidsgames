@@ -685,6 +685,17 @@ i.coin{display:inline-block;width:.95em;height:.95em;border-radius:50%;backgroun
 .zpb{min-width:46px;height:44px;border:3px solid #2a2140;border-radius:12px;background:#fff;font:800 15px var(--body,system-ui);color:#2a2140;display:flex;align-items:center;justify-content:center;padding:0 10px}
 .zpb.on{background:#ffd23f}.zpw{padding:0;width:46px}.zpw i{display:block;background:#d8c08a;border:2px solid #2a2140;border-radius:3px}
 .zpsep{width:2px;height:30px;background:#2a2140;opacity:.3;margin:0 2px}.zplbl{font:800 14px var(--body,system-ui);color:#2a2140;padding:0 4px}
+.zactui{position:absolute;inset:0;pointer-events:none}
+.zabar{position:absolute;left:50%;top:66px;transform:translateX(-50%);display:flex;align-items:center;gap:12px;background:rgba(255,255,255,.95);border:4px solid #2a2140;border-radius:20px;padding:8px 8px 8px 16px;box-shadow:0 4px 0 #2a2140;pointer-events:auto;max-width:92%}
+.zabar b{font:800 18px var(--disp,system-ui);color:#2a2140}
+.zadone{border:3px solid #2a2140;border-radius:14px;background:#3fbf6a;color:#fff;font:800 18px var(--disp,system-ui);padding:8px 16px;box-shadow:0 3px 0 #2a2140}
+.zbasket{position:absolute;left:50%;bottom:calc(26px + env(safe-area-inset-bottom));transform:translateX(-50%);display:flex;flex-direction:column;align-items:center;background:rgba(255,255,255,.9);border:4px solid #2a2140;border-radius:24px;padding:6px 16px 8px}
+.zbasket span{font:800 15px var(--body,system-ui);color:#2a2140}
+.zarrow{position:absolute;top:-46px;width:0;height:0;border-left:18px solid transparent;border-right:18px solid transparent;border-bottom:28px solid #ffd23f;filter:drop-shadow(0 3px 0 #2a2140);animation:zup 1s ease-in-out infinite}
+@keyframes zup{0%,100%{transform:translateY(8px);opacity:.6}50%{transform:translateY(-6px);opacity:1}}
+.zameter{position:absolute;right:16px;bottom:calc(30px + env(safe-area-inset-bottom));display:flex;align-items:center;gap:8px;background:rgba(255,255,255,.92);border:3px solid #2a2140;border-radius:14px;padding:6px 10px;font:800 15px var(--body,system-ui);color:#2a2140}
+.zameter i{width:120px;height:16px;border:3px solid #2a2140;border-radius:10px;background:#fff;overflow:hidden}.zameter em{display:block;height:100%;width:0;background:#ff9a3a;transition:width .4s}
+.zdrop-ent{background:#3fbf6a}.zdrop-last{background:#8a5ad0}
 </style></head>
 <body><div id="app"></div><canvas id="fx"></canvas>
 <script>
@@ -745,7 +756,7 @@ function showPlayers(){clear();tint('#ffc730');const s=el(`<div class="players">
  db.players.forEach(p=>{const b=el(`<button class="seat"><span class="av">${p.av}</span><span class="n"></span></button>`);b.querySelector('.n').textContent=p.name;b.onclick=()=>{db.cur=p.id;save();sfx.good();showStreet()};r.append(b)});
  if(db.players.length<6){const a=el(`<button class="seat add"><span class="av">+</span><span>New player</span></button>`);a.onclick=()=>editPlayer();r.append(a)}
  if(db.players.length){const e=el(`<button class="btn plain">Change a player</button>`);let on=false;e.onclick=()=>{on=!on;e.textContent=on?'Now tap a player':'Change a player';r.querySelectorAll('.seat:not(.add)').forEach((b,i)=>b.onclick=on?()=>editPlayer(db.players[i]):()=>{db.cur=db.players[i].id;save();showStreet()})};s.append(e)}
- s.append(fsBtn(1));s.append(el('<small style="opacity:.6">Version 65</small>'));app.append(s)}
+ s.append(fsBtn(1));s.append(el('<small style="opacity:.6">Version 66</small>'));app.append(s)}
 const AVS=['🦊','🐼','🦄','🐯','🐸','🐙','🦖','🐱','🐶','🦋','🐲','🤖','🐵','🦁','🐧','🐰','👾','🦈'];
 function editPlayer(p){clear();let av=p?p.av:pick(AVS.filter(a=>!db.players.some(q=>q.av===a)));
  const s=el(`<form class="players"><h1>${p?'Change player':'Pick your animal'}</h1><div class="avs"></div><input class="name" maxlength="12" placeholder="Type a nickname" aria-label="Nickname" autocomplete="off" autocorrect="off"><div class="row"><button type="button" class="btn plain bk">Back</button><button type="submit" class="btn go">${p?'Save':"Let's play"}</button></div></form>`);
@@ -13680,7 +13691,11 @@ function zooAudio(){
   polarbear:{w:'sawtooth',f:[110,90],d:.7,lp:450,tr:18,noise:.25},hippo:{w:'sawtooth',f:[85,70],d:.5,lp:350,tr:12,n:3,gap:.08},kangaroo:{w:'square',f:[300,260],d:.08,lp:900,n:3,gap:.08},
   monkey:{w:'triangle',f:[480,820],d:.15,lp:2500,n:4,gap:.06},penguin:{w:'square',f:[620,880],d:.14,lp:1500,n:4,gap:.05},flamingo:{w:'square',f:[720,640],d:.18,lp:1300,n:2,gap:.08},
   dolphin:{w:'sine',f:[1400,2600,1800],d:.5,lp:6000,n:2,gap:.12},fish:{w:'sine',f:[300,900],d:.08,lp:4000,n:3,gap:.12}};
- function call(sp,vol=1){if(!init()||!ok())return;const c=CALL[sp]||CALL.fish;const t0=A.currentTime+.03;const N=c.n||1;
+ Object.assign(CALL,{wolf:{w:'sine',f:[380,720,560],d:1.4,lp:2000,vib:5},bird:{w:'sine',f:[1800,2600,2000],d:.12,lp:6000,n:3,gap:.05},croc:{w:'sawtooth',f:[70,60],d:.6,lp:300,noise:.6,tr:8},
+  moo:{w:'triangle',f:[160,130],d:.7,lp:700,vib:4},chatter:{w:'triangle',f:[900,1300],d:.06,lp:3500,n:6,gap:.03},bark:{w:'square',f:[340,240],d:.12,lp:1100,n:2,gap:.1},yip:{w:'square',f:[700,1000],d:.08,lp:2400,n:3,gap:.06}});
+ const ALIAS={brownbear:'polarbear',wolf:'wolf',fox:'yip',deer:'giraffe',moose:'moo',rhino:'hippo',gorilla:'hippo',sloth:'giraffe',koala:'panda',lemur:'chatter',camel:'moo',ostrich:'bird',peacock:'bird',parrot:'bird',
+  crocodile:'croc',tortoise:'fish',meerkat:'chatter',redpanda:'chatter',cheetah:'tiger',bison:'moo',llama:'moo',capybara:'chatter',otter:'chatter',seal:'bark',orca:'dolphin'};
+ function call(sp,vol=1){if(!init()||!ok())return;const c=CALL[sp]||CALL[ALIAS[sp]]||CALL.fish;const t0=A.currentTime+.03;const N=c.n||1;
   for(let k=0;k<N;k++){const t=t0+k*(c.d+(c.gap||0));const o=A.createOscillator(),g=A.createGain(),lp=A.createBiquadFilter();lp.type='lowpass';lp.frequency.value=c.lp;o.type=c.w;
    o.frequency.setValueAtTime(c.f[0],t);for(let i=1;i<c.f.length;i++)o.frequency.exponentialRampToValueAtTime(c.f[i],t+c.d*i/(c.f.length-1));
    if(c.vib){const l=A.createOscillator(),lg=A.createGain();l.frequency.value=c.vib;lg.gain.value=18;l.connect(lg).connect(o.frequency);l.start(t);l.stop(t+c.d)}
@@ -13706,16 +13721,29 @@ const ZSP={
  giraffe:{n:'Giraffes',b:'savanna',g:5.5,bob:.04,v:.55,s:1,big:1},zebra:{n:'Zebras',b:'savanna',g:9,bob:.03,v:.8,s:1},panda:{n:'Pandas',b:'bamboo',g:6,bob:.03,v:.4,s:1},
  polarbear:{n:'Polar Bears',b:'snow',g:6,bob:.03,v:.5,s:1,pond:1},hippo:{n:'Hippos',b:'mud',g:5.5,bob:.03,v:.4,s:1,pond:1},kangaroo:{n:'Kangaroos',b:'outback',g:6,bob:.22,v:1.1,s:1},
  monkey:{n:'Monkeys',b:'jungle',g:10,bob:.05,v:.9,s:1},penguin:{n:'Penguins',b:'snow',g:8,bob:.02,v:.45,s:1,wad:.18,pond:1},flamingo:{n:'Flamingos',b:'pond',g:6,bob:.02,v:.5,s:1,pond:1},
+ brownbear:{n:'Brown Bears',b:'rocky',g:6,bob:.03,v:.5,s:1},wolf:{n:'Wolves',b:'rocky',g:9,bob:.03,v:.9,s:1},fox:{n:'Foxes',b:'grass',g:10,bob:.03,v:.9,s:1.1},deer:{n:'Deer',b:'grass',g:7,bob:.04,v:.8,s:1},
+ moose:{n:'Moose',b:'snow',g:5,bob:.03,v:.5,s:1,big:1},rhino:{n:'Rhinos',b:'savanna',g:5,bob:.03,v:.45,s:1,big:1},gorilla:{n:'Gorillas',b:'jungle',g:5,bob:.04,v:.45,s:1},sloth:{n:'Sloths',b:'jungle',g:2.5,bob:.01,v:.12,s:1.1},
+ koala:{n:'Koalas',b:'outback',g:5,bob:.03,v:.25,s:1.2},lemur:{n:'Lemurs',b:'jungle',g:10,bob:.05,v:.8,s:1.2},camel:{n:'Camels',b:'desert',g:5,bob:.04,v:.55,s:1,big:1},ostrich:{n:'Ostriches',b:'savanna',g:8,bob:.04,v:1,s:1},
+ peacock:{n:'Peacocks',b:'grass',g:7,bob:.02,v:.45,s:1.1},parrot:{n:'Parrots',b:'jungle',g:9,bob:.03,v:.5,s:1.5},crocodile:{n:'Crocodiles',b:'mud',g:5,bob:.01,v:.35,s:1,pond:1,wad:.06},tortoise:{n:'Tortoises',b:'desert',g:3,bob:.01,v:.12,s:1.1},
+ meerkat:{n:'Meerkats',b:'desert',g:11,bob:.03,v:.9,s:1.4},redpanda:{n:'Red Pandas',b:'bamboo',g:8,bob:.03,v:.6,s:1.2},cheetah:{n:'Cheetahs',b:'savanna',g:10,bob:.03,v:1.2,s:1},bison:{n:'Bison',b:'grass',g:5,bob:.03,v:.5,s:1,big:1},
+ llama:{n:'Llamas',b:'rocky',g:6,bob:.04,v:.6,s:1},capybara:{n:'Capybaras',b:'mud',g:6,bob:.03,v:.4,s:1,pond:1},otter:{n:'Otters',b:'grass',g:10,bob:.03,v:.9,s:1.2,pond:1},seal:{n:'Seals',b:'snow',g:4,bob:.05,v:.4,s:1,pond:1,wad:.12},
  clownfish:{n:'Clownfish',b:'tank',v:.6,s:2.2,aq:1},tang:{n:'Blue Tangs',b:'tank',v:.6,s:2,aq:1},shark:{n:'Sharks',b:'tank',v:.5,s:1,aq:1,big:1},turtle:{n:'Sea Turtles',b:'tank',v:.3,s:1.1,aq:1},
- jelly:{n:'Jellyfish',b:'tank',v:.12,s:1.3,aq:1},octopus:{n:'Octopuses',b:'tank',v:.15,s:1.1,aq:1,floor:1},dolphin:{n:'Dolphins',b:'tank',v:.8,s:1,aq:1,big:1},ray:{n:'Stingrays',b:'tank',v:.35,s:1.2,aq:1,floor:1}};
+ jelly:{n:'Jellyfish',b:'tank',v:.12,s:1.3,aq:1},octopus:{n:'Octopuses',b:'tank',v:.15,s:1.1,aq:1,floor:1},dolphin:{n:'Dolphins',b:'tank',v:.8,s:1,aq:1,big:1},ray:{n:'Stingrays',b:'tank',v:.35,s:1.2,aq:1,floor:1},
+ seahorse:{n:'Seahorses',b:'tank',v:.12,s:1.6,aq:1},starfish:{n:'Starfish',b:'tank',v:.05,s:1.4,aq:1,floor:1},crab:{n:'Crabs',b:'tank',v:.25,s:1.4,aq:1,floor:1},puffer:{n:'Pufferfish',b:'tank',v:.3,s:1.6,aq:1},
+ orca:{n:'Orcas',b:'tank',v:.6,s:.8,aq:1,big:1},squid:{n:'Squid',b:'tank',v:.35,s:1.4,aq:1},eel:{n:'Eels',b:'tank',v:.35,s:1.2,aq:1},angelfish:{n:'Angelfish',b:'tank',v:.45,s:1.8,aq:1}};
 const ZTER={grass:{n:'Grass',t:14,d:['tree','bush','flowers','fern'],c:'#5ab040'},savanna:{n:'Savanna',t:2,d:['acacia','rock','bush'],c:'#e0bc6a'},jungle:{n:'Jungle',t:3,d:['palm','tree','fern','bush','log'],c:'#2f7a2f'},
  desert:{n:'Desert',t:12,d:['cactus','boulder','deadtree','cactus'],c:'#f2dc9a'},rocky:{n:'Rocky',t:13,d:['boulder','rock','pine','deadtree'],c:'#9a968c'},snow:{n:'Snow',t:4,d:['pine','snowrock'],c:'#eef6fc'},
  mud:{n:'Swamp',t:8,d:['rock','log','fern','deadtree'],c:'#7a5a3a'},outback:{n:'Outback',t:10,d:['acacia','rock','log','cactus'],c:'#d07a44'},bamboo:{n:'Bamboo',t:9,d:['bamboo','bamboo','rock','fern'],c:'#7ab84a'}};
 const ZWALL={fence:{n:'Wood Fence',c:'#b07a44'},glass:{n:'Glass',c:'#bfe8ff'},cage:{n:'Cage',c:'#5a6270'},stone:{n:'Stone Wall',c:'#a8a090'},bamboo:{n:'Bamboo',c:'#b8c860'},hedge:{n:'Hedge',c:'#3f8f38'},ice:{n:'Ice Wall',c:'#cfe8f8'}};
-const ZWDEF={lion:'stone',tiger:'glass',monkey:'cage',panda:'bamboo',polarbear:'ice',penguin:'ice',kangaroo:'fence',flamingo:'hedge'};
+const ZWDEF={lion:'stone',tiger:'glass',monkey:'cage',panda:'bamboo',polarbear:'ice',penguin:'ice',kangaroo:'fence',flamingo:'hedge',brownbear:'stone',wolf:'stone',gorilla:'glass',lemur:'cage',parrot:'cage',crocodile:'glass',cheetah:'glass',moose:'fence',seal:'ice',redpanda:'bamboo',koala:'hedge',peacock:'hedge',meerkat:'glass',otter:'glass'};
 function zTer(e){return e.ter||(ZSP[e.sp].b==='pond'?'grass':ZSP[e.sp].b)}function zWall(e){return e.wall||ZWDEF[e.sp]||'fence'}function zWat(e){return e.wat!=null?e.wat:ZSP[e.sp].pond?1:0}
 const ZLAND=Object.keys(ZSP).filter(k=>!ZSP[k].aq),ZAQ=Object.keys(ZSP).filter(k=>ZSP[k].aq);
 const ZBUILD={snack:{n:'Snack Stand',w:2,h:2},gift:{n:'Gift Shop',w:3,h:3},bench:{n:'Bench',w:1,h:1},tree:{n:'Tree',w:1,h:1},flowers:{n:'Flowers',w:1,h:1},lamp:{n:'Lamp',w:1,h:1}};
+const ZFOOD={lion:'f_meat',tiger:'f_meat',polarbear:'f_fish',penguin:'f_fish',elephant:'f_hay',giraffe:'f_leaves',zebra:'f_hay',kangaroo:'f_carrot',hippo:'f_melon',monkey:'f_banana',panda:'f_shoot',flamingo:'f_shrimp',clownfish:'f_pellet',tang:'f_pellet',jelly:'f_pellet',shark:'f_fish',dolphin:'f_fish',turtle:'f_leaves',octopus:'f_shrimp',ray:'f_shrimp',
+ brownbear:'f_fish',wolf:'f_meat',fox:'f_meat',deer:'f_apple',moose:'f_leaves',rhino:'f_hay',gorilla:'f_banana',sloth:'f_leaves',koala:'f_leaves',lemur:'f_banana',camel:'f_hay',ostrich:'f_pellet',peacock:'f_pellet',parrot:'f_apple',
+ crocodile:'f_meat',tortoise:'f_leaves',meerkat:'f_shrimp',redpanda:'f_shoot',cheetah:'f_meat',bison:'f_hay',llama:'f_hay',capybara:'f_melon',otter:'f_fish',seal:'f_fish',
+ seahorse:'f_pellet',starfish:'f_shrimp',crab:'f_shrimp',puffer:'f_pellet',orca:'f_fish',squid:'f_shrimp',eel:'f_fish',angelfish:'f_pellet'};
+const ZFN={f_apple:'apples',f_meat:'meat',f_fish:'fish',f_hay:'hay',f_leaves:'leaves',f_carrot:'carrots',f_melon:'melon',f_banana:'bananas',f_shoot:'bamboo',f_shrimp:'shrimp',f_pellet:'fish food'};
 const ZN=176,ZC=88,ZOX=60,ZOY=120;// map is 176x176; the original 56x56 layout sits at the bottom middle
 function zooIcon(name,sz=64){const i=ZA.il?ZA.il.indexOf(name):-1;if(i<0)return'';const c=i%8,r=Math.floor(i/8);
  return `<span class="zico" style="width:${sz}px;height:${sz}px;background:url(zoo3d/icons.png) ${-c*sz}px ${-r*sz}px/${sz*8}px auto no-repeat"></span>`}
@@ -13851,7 +13879,7 @@ void main(){vec2 c=floor(vW);float t=ty(c);vec3 col=base(t,vW);vec2 f=fract(vW);
   for(let x=ZC-6;x<=ZC+5;x++)for(let y=ZN-5;y<ZN;y++){G[y*ZN+x]=1}
   Z.ex.forEach(e=>{for(let y=e.y;y<e.y+e.h;y++)for(let x=e.x;x<e.x+e.w;x++){G[y*ZN+x]=-1;OWN[y*ZN+x]=e.id}});
   Z.b.forEach((b,k)=>{const d=ZBUILD[b.t];for(let y=b.y;y<b.y+d.h;y++)for(let x=b.x;x<b.x+d.w;x++){G[y*ZN+x]=-2;OWN[y*ZN+x]=-(k+1)}});
-  for(let i=0;i<ZN*ZN;i++)tdata[i*4]=G[i]===1?(i%ZN>=ZC-6&&i%ZN<=ZC+5&&i/ZN>=ZN-5?TT.plaza:TT.path):0;
+  const PS=new Set(Z.paths);for(let i=0;i<ZN*ZN;i++){const x=i%ZN,y=(i/ZN)|0,pl=x>=ZC-6&&x<=ZC+5&&y>=ZN-5;tdata[i*4]=pl?TT.plaza:PS.has(i)?TT.path:0}
   Z.ex.forEach(e=>{const sp=ZSP[e.sp];const t=e.tank?TT.tank:ZTER[zTer(e)].t;
    for(let y=e.y;y<e.y+e.h;y++)for(let x=e.x;x<e.x+e.w;x++)tdata[(y*ZN+x)*4]=t;
    if(!e.tank&&zWat(e)){const pw=Math.max(2,Math.floor(e.w*.45)),ph=Math.max(2,Math.floor(e.h*.4));e.pond={x:e.x+e.w-pw-1,y:e.y+1,w:pw,h:ph};for(let y=e.pond.y;y<e.pond.y+ph;y++)for(let x=e.pond.x;x<e.pond.x+pw;x++)tdata[(y*ZN+x)*4]=TT.water}else e.pond=null});
@@ -13931,12 +13959,12 @@ void main(){vec2 c=floor(vW);float t=ty(c);vec3 col=base(t,vW);vec2 f=fract(vW);
  function stepBubbles(){let n=0;const t=U.uT.value;Z.ex.forEach(e=>{if(!e.tank)return;const r=rnd(e.id*31);for(let c=0;c<3;c++){const bx=e.x+.6+r()*(e.w-1.2),bz=e.y+.6+r()*(e.h-1.2),sp=.25+r()*.2;
   for(let k=0;k<5&&n<DECO.bubbles.max;k++){const ph=((t*sp+k/5+c*.37)%1);put(DECO.bubbles,n++,bx+Math.sin(t*3+k)*.05,.08+ph*1.45,bz,0,.6+ph*.8,[0,0,0,1])}}});done(DECO.bubbles,n)}
  /* ---------- animals ---------- */
- const APOOL={};Object.keys(ZSP).forEach(k=>{const s=ZSP[k];APOOL[k]=pool(k,48,{bob:s.bob||0,wad:s.wad||0,g:s.g||8})});
+ const APOOL={};Object.keys(ZSP).forEach(k=>{const s=ZSP[k];APOOL[k]=pool(k,64,{bob:s.bob||0,wad:s.wad||0,g:s.g||8})});
  let animals=[];
  function fillPops(){const old=animals;animals=[];
   Z.ex.forEach(e=>{const n=Math.min(e.n,cap(e));for(let i=0;i<n;i++){const o=old.find(a=>a.e===e.id&&a.k===i&&a.sp===e.sp);
    animals.push(o||{e:e.id,k:i,sp:e.sp,x:e.x+1+Math.random()*(e.w-2),y:ZSP[e.sp].aq?.4+Math.random()*.9:0,z:e.y+1+Math.random()*(e.h-2),yaw:Math.random()*6,tx:0,tz:0,ty:.8,st:0,tm:Math.random()*3,walk:0,eat:0,ph:Math.random()*20,sp2:.8+Math.random()*.4})}})}
- function cap(e){const a=e.w*e.h,s=ZSP[e.sp];return Math.max(1,Math.min(12,Math.floor(a/(s.big?(s.aq?6:13):s.aq?3:6))))}
+ function cap(e){const a=e.w*e.h,s=ZSP[e.sp];return Math.max(1,Math.min(30,Math.floor(a/(s.big?(s.aq?6:13):s.aq?3:6))))}
  const exById=id=>Z.ex.find(e=>e.id===id);
  function stepAnimals(dt){const cnt={};
   animals.forEach(a=>{const e=exById(a.e);if(!e)return;const s=ZSP[a.sp];const happy=mood(e);a.tm-=dt;
@@ -13944,7 +13972,14 @@ void main(){vec2 c=floor(vW);float t=ty(c);vec3 col=base(t,vW);vec2 f=fract(vW);
     const dx=a.tx-a.x,dz=a.tz-a.z,want=Math.atan2(dx,dz);let d=want-a.yaw;d=Math.atan2(Math.sin(d),Math.cos(d));a.yaw+=d*Math.min(1,dt*1.5);
     const v=s.v*(.6+.4*happy)*a.sp2;a.x+=Math.sin(a.yaw)*v*dt;a.z+=Math.cos(a.yaw)*v*dt;a.y+=(a.ty-a.y)*dt*.6;a.walk=1;
     a.x=Math.max(e.x+.4,Math.min(e.x+e.w-.4,a.x));a.z=Math.max(e.y+.4,Math.min(e.y+e.h-.4,a.z));}
-   else{if(a.st===0&&a.tm<=0){const r=Math.random();
+   if(s.aq&&a.food){const f=a.food;if(f.gone){a.food=null}else{a.tx=f.x;a.tz=f.z;a.ty=Math.max(.2,f.y);a.tm=2;if(Math.hypot(f.x-a.x,f.z-a.z)<.35&&Math.abs(f.y-a.y)<.35){f.st='eat';f.t=0;a.food=null;snd.munch();react(a.x,a.y+.8,a.z,'heart')}}}
+   if(!s.aq&&a.food){const f=a.food;if(f.gone){a.food=null;a.st=0}else if(f.st==='down'&&a.st<4){a.st=4;a.tx=f.x;a.tz=f.z}}
+   if(!s.aq&&a.st===4){const dx=a.tx-a.x,dz=a.tz-a.z,d=Math.hypot(dx,dz);const reach=s.big?.95:.5;
+    if(d<reach){a.st=5;a.tm=2.2;const f=a.food;if(f){f.st='eat';f.t=0;f.eater=a}snd.munch()}
+    else{const want=Math.atan2(dx,dz);let dd=want-a.yaw;dd=Math.atan2(Math.sin(dd),Math.cos(dd));a.yaw+=dd*Math.min(1,dt*6);const v=Math.max(.6,s.v*1.3)*a.sp2*(Math.abs(dd)>1.2?.3:1);a.x+=Math.sin(a.yaw)*v*dt;a.z+=Math.cos(a.yaw)*v*dt}}
+   if(!s.aq&&a.st===5&&a.tm<=0){a.st=0;a.tm=1;a.food=null;react(a.x,(s.big?2.2:1.3),a.z,'heart')}
+   if(!s.aq&&a.st>=4){a.walk+=((a.st===4?1:0)-a.walk)*Math.min(1,dt*6);a.eat+=((a.st===5?1:0)-a.eat)*Math.min(1,dt*5);a.y=0}
+   else if(!s.aq){if(a.st===0&&a.tm<=0){const r=Math.random();
      if(e.food>.08&&r<.25){a.st=2;a.tx=e.bowl[0]+.5+Math.random()*.3;a.tz=e.bowl[1]-.6-Math.random()*.3}
      else if(r<.75){a.st=1;a.tx=e.x+.8+Math.random()*(e.w-1.6);a.tz=e.y+.8+Math.random()*(e.h-1.6)}else{a.st=0;a.tm=1+Math.random()*3}}
     if(a.st===1||a.st===2){const dx=a.tx-a.x,dz=a.tz-a.z,d=Math.hypot(dx,dz);
@@ -13959,6 +13994,17 @@ void main(){vec2 c=floor(vW);float t=ty(c);vec3 col=base(t,vW);vec2 f=fract(vW);
    const P=APOOL[a.sp];const i=cnt[a.sp]=(cnt[a.sp]||0);cnt[a.sp]++;
    put(P,i,a.x,a.y,a.z,a.yaw,s.s,[a.ph,a.walk,a.eat,s.aq?1:(.6+.4*happy)]);if(!s.aq)shadow(a.x,a.z,.45*(s.big?1.6:1))});
   Object.keys(APOOL).forEach(k=>done(APOOL[k],cnt[k]||0))}
+ /* thrown food */
+ const FP2={};Object.values(ZFOOD).forEach(k=>{if(!FP2[k])FP2[k]=pool(k,24)});const thrown=[];
+ function stepFood(dt){const n={};
+  thrown.forEach(f=>{f.t+=dt;const e=exById(f.e);if(!e){f.gone=1;return}
+   if(f.st==='fly'){const u=Math.min(1,f.t/f.dur);f.x=f.sx+(f.tx-f.sx)*u;f.z=f.sz+(f.tz-f.sz)*u;f.y=f.sy+(f.ty-f.sy)*u+f.arc*4*u*(1-u);f.rot+=dt*9;
+    if(u>=1){f.st='down';f.t=0;sfx.tap();if(!e.tank){f.y=.06}else f.sink=1;e.food=Math.min(1,e.food+.2);giveFood(f,e)}}
+   else if(f.st==='down'){if(f.sink&&f.y>.18)f.y-=dt*.25;f.rot+=f.sink?dt*1.5:0;if(f.t>14){f.st='eat';f.t=0}}
+   else if(f.st==='eat'){if(f.t>(f.eater?2:.6))f.gone=1}
+   const P=FP2[f.k];const sc=f.st==='eat'?Math.max(.01,1-f.t/(f.eater?2:.6)):1;const i=n[f.k]=(n[f.k]||0);n[f.k]++;put(P,i,f.x,f.y,f.z,f.rot,2.6*sc,[0,0,0,1]);if(f.st!=='fly'&&!f.sink)shadow(f.x,f.z,.12)});
+  for(let i=thrown.length-1;i>=0;i--)if(thrown[i].gone)thrown.splice(i,1);Object.keys(FP2).forEach(k=>done(FP2[k],n[k]||0))}
+ function giveFood(f,e){let best=null,bd=1e9;animals.forEach(a=>{if(a.e!==e.id||a.food||a.st===5)return;const d=Math.hypot(a.x-f.x,a.z-f.z);if(d<bd){bd=d;best=a}});if(best)best.food=f}
  function mood(e){return Math.max(0,Math.min(1,Math.min(1,e.food*1.6)*.55+(1-e.dirt)*.45))}
 
  /* ---------- visitors ---------- */
@@ -14015,9 +14061,10 @@ void main(){vec2 c=floor(vW);float t=ty(c);vec3 col=base(t,vW);vec2 f=fract(vW);
 
  /* ---------- needs: food, poop, happiness ---------- */
  function stepNeeds(dt){Z.ex.forEach(e=>{const n=Math.min(e.n,cap(e));e.food=Math.max(0,e.food-dt*(.004+.0012*n));e.dirt=Math.min(1,e.dirt+dt*(.003+.0009*n))})}
+ function poops(e){const k=Math.floor(e.dirt*7+.999*(e.dirt>.02));const r=rnd(e.id*13+1);const o=[];for(let i=0;i<k;i++){const p={x:e.x+.7+r()*(e.w-1.4),z:e.y+.7+r()*(e.h-1.4),yaw:r()*6,s:1,i};if(act&&act.e===e&&act.swept.has(i)){p.gone=1}if(act&&act.e===e&&act.fade[i]!=null){p.s=Math.max(.01,act.fade[i]);p.gone=0}o.push(p)}return o}
  function drawNeeds(){let nf=0,np=0;
   Z.ex.forEach(e=>{if(e.tank)return;if(e.food>.12)put(DECO.food,nf++,e.bowl[0],0,e.bowl[1],0,.6+.4*Math.min(1,e.food),[0,0,0,1]);
-   const k=Math.floor(e.dirt*7);const r=rnd(e.id*13+1);for(let i=0;i<k;i++)put(DECO.poop,np++,e.x+.7+r()*(e.w-1.4),0,e.y+.7+r()*(e.h-1.4),r()*6,1,[0,0,0,1])});
+   poops(e).forEach(p=>{if(!p.gone)put(DECO.poop,np++,p.x,0,p.z,p.yaw,p.s,[0,0,0,1])})});
   done(DECO.food,nf);done(DECO.poop,np)}
  function rating(){if(!Z.ex.length)return 0;const m=Z.ex.reduce((s,e)=>s+mood(e),0)/Z.ex.length;const variety=Math.min(1,new Set(Z.ex.map(e=>e.sp)).size/6);return Math.max(1,Math.min(5,Math.round(1+m*3+variety)))}
 
@@ -14061,16 +14108,27 @@ void main(){vec2 c=floor(vW);float t=ty(c);vec3 col=base(t,vW);vec2 f=fract(vW);
   <div class="zjoy" hidden><div class="zstick"></div></div><div class="zacts" hidden></div><button class="zexit" hidden>Back to building</button>`;
  const $=q=>ui.querySelector(q);let mode='look';
  const HINT={look:'Drag to move around. Tap an exhibit to care for it.',exhibit:'Drag on the grass to draw a new exhibit.',tank:'Drag on the grass to draw a fish tank.',path:'Drag to paint paths for visitors.',remove:'Tap something to remove it, or drag over paths to erase them.',
-  snack:'Tap the grass to place a snack stand.',gift:'Tap the grass to place a gift shop.',bench:'Tap to place a bench.',tree:'Tap to plant a tree.',flowers:'Tap to plant flowers.',keeper:''};
- function setMode(m){mode=m;if(m==='path')PO.erase=false;setTimeout(pathBar,0);ui.querySelectorAll('.ztool').forEach(b=>b.classList.toggle('on',b.dataset.t===m));$('.zhint').textContent=HINT[m]||'';closePanel();prev.visible=false;
+  snack:'Tap grass or a path to place a snack stand.',gift:'Tap grass or a path to place a gift shop.',bench:'Tap grass or a path to place a bench.',tree:'Tap grass or a path to plant a tree.',flowers:'Tap grass or a path to plant flowers.',keeper:''};
+ function setMode(m){mode=m;if(m!=='look')dropping=false;if(m==='path')PO.erase=false;setTimeout(pathBar,0);ui.querySelectorAll('.ztool').forEach(b=>b.classList.toggle('on',b.dataset.t===m));$('.zhint').textContent=HINT[m]||'';closePanel();prev.visible=false;
   const k=m==='keeper';$('.ztools').hidden=k;$('.zjoy').hidden=!k;$('.zacts').hidden=!k;$('.zexit').hidden=!k;$('.ztop').classList.toggle('zk',k);
-  if(k){camYaw=Math.PI;const e=nearestEntrance();kp.x=ZC;kp.z=ZN-4;kp.yaw=Math.PI;cam.position.set(kp.x,3.6,kp.z+5);nearEx=undefined}}
+}
  function nearestEntrance(){return null}
+ let dropping=false;
+ function dropPick(){setMode('look');dropping=true;$('.zhint').textContent='Tap anywhere on a path or grass to drop in the zookeeper';
+  const p=panel(`<h3>Where should the zookeeper start?</h3><p class="zp1">Tap a spot on the map, or pick one here.</p>
+   <div class="zrow"><button class="zbig zdrop-ent">At the entrance</button></div>${Z.kp?'<div class="zrow"><button class="zbig zdrop-last">Where I left off</button></div>':''}
+   ${Z.ex.length?`<p class="zp2">Next to an exhibit:</p><div class="zgrid">${Z.ex.slice(0,40).map(e=>`<button class="zpick zdrop-ex" data-id="${e.id}">${zooIcon(e.sp,56)}<b>${ZSP[e.sp].n}</b></button>`).join('')}</div>`:''}`);
+  p.querySelector('.zx').onclick=()=>{sfx.tap();dropping=false;closePanel();setMode('look')};
+  p.querySelector('.zdrop-ent').onclick=()=>enterKeeper(ZC,ZN-4,Math.PI);
+  const l=p.querySelector('.zdrop-last');if(l)l.onclick=()=>enterKeeper(Z.kp.x,Z.kp.z,Z.kp.yaw||Math.PI);
+  p.querySelectorAll('.zdrop-ex').forEach(b=>b.onclick=()=>{const e=exById(+b.dataset.id);const sp=freeSpotNear(e.x+e.w/2,e.y+e.h+.8);enterKeeper(sp.x,sp.z,Math.atan2(e.x+e.w/2-sp.x,e.y+e.h/2-sp.z))})}
+ function freeSpotNear(x,z){for(let r=0;r<20;r+=.5)for(let a=0;a<6.3;a+=.4){const px=x+Math.cos(a)*r,pz=z+Math.sin(a)*r;if(!blocked(px,pz))return{x:px,z:pz}}return{x:ZC,z:ZN-4}}
+ function enterKeeper(x,z,yaw){dropping=false;closePanel();const sp=freeSpotNear(x,z);setMode('keeper');kp.x=sp.x;kp.z=sp.z;kp.yaw=yaw;camYaw=yaw;cam.position.set(kp.x-Math.sin(yaw)*5.2,3.6,kp.z-Math.cos(yaw)*5.2);nearEx=undefined;sfx.pop()}
  function pathBar(){const b=$('.zpbar');b.hidden=!(mode==='path'||mode==='remove');if(b.hidden)return;
   b.innerHTML=(mode==='path'?`<button class="zpb${PO.erase?'':' on'}" data-e="0">Paint</button><button class="zpb${PO.erase?' on':''}" data-e="1">Erase</button><span class="zpsep"></span>`:'<span class="zplbl">Drag over paths to erase</span><span class="zpsep"></span>')+
    `<span class="zplbl">Size</span>${[1,2,3,4].map(w=>`<button class="zpb zpw${PO.w===w?' on':''}" data-w="${w}"><i style="width:${6+w*5}px;height:${6+w*5}px"></i></button>`).join('')}`;
   b.querySelectorAll('.zpb').forEach(x=>x.onclick=()=>{sfx.tap();if(x.dataset.e!=null)PO.erase=x.dataset.e==='1';if(x.dataset.w)PO.w=+x.dataset.w;pathBar();$('.zhint').textContent=mode==='path'?(PO.erase?'Drag over paths to erase them.':'Drag to paint paths for visitors.'):HINT.remove})}
- ui.querySelectorAll('.ztool').forEach(b=>b.onclick=()=>{sfx.tap();setMode(b.dataset.t)});$('.zexit').onclick=()=>{sfx.tap();setMode('look')};
+ ui.querySelectorAll('.ztool').forEach(b=>b.onclick=()=>{sfx.tap();if(b.dataset.t==='keeper'){dropPick();return}setMode(b.dataset.t)});$('.zexit').onclick=()=>{sfx.tap();Z.kp={x:kp.x,z:kp.z,yaw:kp.yaw};cs.x=kp.x;cs.z=kp.z+4;setMode('look');api.save()};
  $('.zname').onclick=()=>{const v=prompt('Name your zoo',Z.name);if(v&&v.trim()){Z.name=v.trim().slice(0,24);hud();api.save()}};
  $('.znew').onclick=()=>{sfx.tap();setMode('look');const p=panel(`<h3>Start a new zoo?</h3><p class="zp1">This replaces the zoo you have now.</p>
    <div class="zrow"><button class="zbig zempty">Empty zoo</button></div><p class="zp2">Just grass and the entrance. You build every path yourself.</p>
@@ -14096,12 +14154,48 @@ void main(){vec2 c=floor(vW);float t=ty(c);vec3 col=base(t,vW);vec2 f=fract(vW);
   p.querySelector('.zoomin').onclick=()=>{sfx.tap();e.n=Math.max(1,n-1);fillPops();exPanel(e);api.save()};
   p.querySelector('.zooplus').onclick=()=>{if(n>=cap(e)){toast('This exhibit is full. Make it bigger for more animals!',2200);return}sfx.pop();e.n=n+1;fillPops();exPanel(e);api.save()};
   p.querySelectorAll('.zchip').forEach(b=>b.onclick=()=>{sfx.pop();if(b.dataset.ter)e.ter=b.dataset.ter;if(b.dataset.wall)e.wall=b.dataset.wall;if(b.dataset.wat)e.wat=+b.dataset.wat;const st=p.scrollTop;relayout();exPanel(e,1);$('.zpanel').scrollTop=st});
-  p.querySelector('.zfeed').onclick=()=>{feed(e);exPanel(e)};p.querySelector('.zclean').onclick=()=>{clean(e);exPanel(e)};
+  p.querySelector('.zfeed').onclick=()=>{sfx.tap();feed(e)};p.querySelector('.zclean').onclick=()=>{sfx.tap();clean(e)};
   p.querySelector('.zswap').onclick=()=>{sfx.tap();picker(e.tank?ZAQ:ZLAND,k=>{e.sp=k;e.n=Math.min(e.n,cap(e));relayout();exPanel(e)},'Pick new animals')};
   p.querySelector('.zdel').onclick=()=>{sfx.tap();const q=panel(`<h3>Remove the ${sp.n} exhibit?</h3><div class="zrow"><button class="zbig zyes">Remove</button><button class="zbig zno">Keep it</button></div>`);
    q.querySelector('.zyes').onclick=()=>{Z.ex=Z.ex.filter(x=>x!==e);relayout();closePanel();sfx.tap()};q.querySelector('.zno').onclick=()=>exPanel(e)}}
- function feed(e){e.food=1;sfx.good();snd.munch();setTimeout(()=>snd.call(e.sp,.8),600);for(let i=0;i<3;i++)setTimeout(()=>react(e.x+e.w/2+(Math.random()-.5)*e.w*.5,1.4,e.y+e.h/2,'heart'),i*220);api.save()}
- function clean(e){e.dirt=0;sfx.good();snd.sweep();react(e.x+e.w/2,1.6,e.y+e.h/2,'heart');api.save()}
+ function feedInstant(e){e.food=1;sfx.good();snd.munch();setTimeout(()=>snd.call(e.sp,.8),600);for(let i=0;i<3;i++)setTimeout(()=>react(e.x+e.w/2+(Math.random()-.5)*e.w*.5,1.4,e.y+e.h/2,'heart'),i*220);api.save()}
+ function cleanInstant(e){e.dirt=0;sfx.good();snd.sweep();react(e.x+e.w/2,1.6,e.y+e.h/2,'heart');api.save()}
+ /* ---------- swipe to feed, scrub to clean ---------- */
+ let act=null;const actUI=document.createElement('div');actUI.className='zactui';actUI.hidden=true;ui.append(actUI);
+ const BRP=pool('broom',1),SPP=pool('sponge',1);
+ function feed(e){startAct('feed',e)}function clean(e){startAct('clean',e)}
+ function startAct(kind,e){closePanel();act={kind,e,swept:new Set(),fade:{},prog:0,cam:mode==='keeper'?null:{x:cs.x,z:cs.z,d:cs.d},tool:null,lastP:null,sweepSnd:0};
+  const fk=ZFOOD[e.sp];
+  actUI.innerHTML=kind==='feed'?`<div class="zabar"><b>Swipe up to throw ${ZFN[fk]} to the ${ZSP[e.sp].n.toLowerCase()}!</b><button class="zadone">Done</button></div>
+   <div class="zbasket">${zooIcon(fk,84)}<div class="zarrow"></div><span>Swipe up</span></div><div class="zameter"><span>Food</span><i><em></em></i></div>`
+   :`<div class="zabar"><b>${e.tank?'Scrub the tank glass clean!':'Sweep up the mess! Drag over it.'}</b><button class="zadone">Done</button></div><div class="zameter"><span>Clean</span><i><em style="background:#3fb0ff"></em></i></div>`;
+  actUI.hidden=false;actUI.querySelector('.zadone').onclick=()=>{sfx.tap();endAct()};$('.ztools').hidden=true;$('.zhint').hidden=true;$('.zpbar').hidden=true;
+  if(mode==='keeper'){$('.zacts').hidden=true;$('.zjoy').hidden=true}
+  snd.call(e.sp,.7);actMeter()}
+ function actMeter(){if(!act)return;const em=actUI.querySelector('.zameter em');if(em)em.style.width=Math.round((act.kind==='feed'?act.e.food:1-act.e.dirt)*100)+'%'}
+ function endAct(){if(!act)return;const a=act;if(a.kind==='clean'){const left=poops(a.e).filter(p=>!p.gone).length;if(a.prog>=1||left===0&&a.prog>.25){a.e.dirt=0}else{a.e.dirt=Math.min(a.e.dirt,left/7)}}
+  if(a.cam){cs.x=a.cam.x;cs.z=a.cam.z;cs.d=a.cam.d}act=null;actUI.hidden=true;$('.zhint').hidden=false;done(BRP,0);done(SPP,0);
+  if(mode==='keeper'){$('.zacts').hidden=false;$('.zjoy').hidden=false}else{$('.ztools').hidden=false;pathBar()}api.save();hud()}
+ function throwFood(sx,sy,ex,ey){const e=act.e;if(e.food>=.999){toast('They are full! Tap Done.',1400);return}
+  const k=ZFOOD[e.sp];const r=cv.getBoundingClientRect();const tx=ex,ty=ey;let g=groundAt(Math.max(r.left,Math.min(r.right,tx)),Math.max(r.top,Math.min(r.bottom,ty)));
+  if(!g)g={x:e.x+e.w/2,z:e.y+e.h/2};const m=.7;g.x=Math.max(e.x+m,Math.min(e.x+e.w-m,g.x));g.z=Math.max(e.y+m,Math.min(e.y+e.h-m,g.z));
+  let s0;if(mode==='keeper')s0={x:kp.x+Math.sin(kp.yaw)*.3,y:1.2,z:kp.z+Math.cos(kp.yaw)*.3};else{const fz=e.y+e.h+.8;s0={x:Math.max(e.x,Math.min(e.x+e.w,g.x+(cs.x-g.x)*.2)),y:1.3,z:fz}}
+  const dist=Math.hypot(g.x-s0.x,g.z-s0.z);thrown.push({k,e:e.id,sx:s0.x,sy:s0.y,sz:s0.z,tx:g.x,ty:e.tank?1.55:.06,tz:g.z,x:s0.x,y:s0.y,z:s0.z,t:0,dur:.55+dist*.05,arc:1.2+dist*.12,rot:Math.random()*6,st:'fly'});
+  snd.sweep&&sfx.pop();setTimeout(actMeter,800)}
+ function scrub(p){const e=act.e;const inside=p.x>e.x-.2&&p.x<e.x+e.w+.2&&p.z>e.y-.2&&p.z<e.y+e.h+.2;if(!inside)return;
+  if(act.lastP){const d=Math.hypot(p.x-act.lastP.x,p.z-act.lastP.z);act.prog=Math.min(1,act.prog+d/Math.max(8,e.w*e.h*.35));if(d>.05&&performance.now()-act.sweepSnd>260){act.sweepSnd=performance.now();snd.sweep()}}
+  act.lastP=p;act.tool={x:p.x,z:p.z};
+  poops(e).forEach(q=>{if(q.gone||act.fade[q.i]!=null)return;if(Math.hypot(q.x-p.x,q.z-p.z)<.75){act.fade[q.i]=1;react(q.x,.7,q.z,null);puff(q.x,q.z)}});
+  const total=poops(e).length,left=poops(e).filter(q=>!q.gone).length;const pr=total?Math.min(1,(total-left)/total*.7+act.prog*.3):act.prog;
+  const em=actUI.querySelector('.zameter em');if(em)em.style.width=Math.round(pr*100)+'%';
+  if((total&&left===0&&act.prog>.15)||(!total&&act.prog>=1)){act.e.dirt=0;sfx.good();react(e.x+e.w/2,1.8,e.y+e.h/2,'heart');snd.call(e.sp,.8);const em2=actUI.querySelector('.zabar b');if(em2)em2.textContent='Sparkling clean!';setTimeout(()=>{if(act&&act.kind==='clean')endAct()},1100)}}
+ const puffs=[];const puffMat=new T.SpriteMaterial({map:new T.CanvasTexture(shC),color:0xf0e6d0,transparent:true,depthWrite:false});
+ function puff(x,z){for(let i=0;i<4;i++){const sp=new T.Sprite(puffMat.clone());sp.position.set(x+(Math.random()-.5)*.4,.3,z+(Math.random()-.5)*.4);sp.scale.set(.5,.5,1);sp.renderOrder=8;S.add(sp);puffs.push({sp,t:0,vx:(Math.random()-.5)*.8,vz:(Math.random()-.5)*.8})}}
+ function stepAct(dt){for(let i=puffs.length-1;i>=0;i--){const p=puffs[i];p.t+=dt;p.sp.position.x+=p.vx*dt;p.sp.position.z+=p.vz*dt;p.sp.position.y+=dt*.6;const s=.5+p.t*1.2;p.sp.scale.set(s,s,1);p.sp.material.opacity=Math.max(0,.9-p.t*1.3);if(p.t>.7){S.remove(p.sp);puffs.splice(i,1)}}
+  if(!act){return}const e=act.e;
+  for(const k in act.fade){if(act.fade[k]!=null){act.fade[k]-=dt*3;if(act.fade[k]<=0){delete act.fade[k];act.swept.add(+k)}}}
+  if(act.cam){const tx=e.x+e.w/2,tz=e.y+e.h/2+.6,td=Math.min(80,Math.max(e.w,e.h)*1.35+8);cs.x+=(tx-cs.x)*Math.min(1,dt*4);cs.z+=(tz-cs.z)*Math.min(1,dt*4);cs.d+=(td-cs.d)*Math.min(1,dt*4)}
+  if(act.kind==='clean'&&act.tool){const t=U.uT.value;const P=e.tank?SPP:BRP;put(P,0,act.tool.x,e.tank?1.62:0,act.tool.z,Math.sin(t*14)*.35,e.tank?2.2:1.4,[0,0,0,1]);done(P,1)}}
  function showKeeperActions(){const a=$('.zacts');if(!nearEx){a.innerHTML='';return}const sp=ZSP[nearEx.sp];
   a.innerHTML=`<div class="zkn">${zooIcon(nearEx.sp,44)}<b>${sp.n}</b></div><button class="zbig zfeed">Feed</button><button class="zbig zclean">Clean</button>`;
   a.querySelector('.zfeed').onclick=()=>feed(nearEx);a.querySelector('.zclean').onclick=()=>clean(nearEx)}
@@ -14112,18 +14206,21 @@ void main(){vec2 c=floor(vW);float t=ty(c);vec3 col=base(t,vW);vec2 f=fract(vW);
  const ray=new T.Raycaster(),ndc=new T.Vector2(),plane=new T.Plane(new T.Vector3(0,1,0),0),hit=new T.Vector3();
  function groundAt(cx,cy){const r=cv.getBoundingClientRect();ndc.set((cx-r.left)/r.width*2-1,-((cy-r.top)/r.height)*2+1);ray.setFromCamera(ndc,cam);return ray.ray.intersectPlane(plane,hit)?{x:hit.x,z:hit.z}:null}
  const ptrs=new Map();let drag=null,pinch=null;
+ function bldOK(x,y,w,h){if(x<0||y<0||x+w>ZN||y+h>ZN)return false;for(let j=y;j<y+h;j++)for(let i=x;i<x+w;i++){const g=G[j*ZN+i];if(g<0)return false;if(j>=ZN-2&&Math.abs(i-ZC+.5)<2.6)return false}return true}
  function rectOK(x,y,w,h){if(x<0||y<0||x+w>ZN||y+h>ZN-5)return false;for(let j=y;j<y+h;j++)for(let i=x;i<x+w;i++)if(G[j*ZN+i]!==0)return false;return true}
  function dragRect(a,b){const x=Math.floor(Math.min(a.x,b.x)),y=Math.floor(Math.min(a.z,b.z));let w=Math.floor(Math.max(a.x,b.x))-x+1,h=Math.floor(Math.max(a.z,b.z))-y+1;return{x,y,w,h}}
  function showPrev(r,ok){prev.visible=true;prev.scale.set(r.w,1,r.h);prev.position.set(r.x+r.w/2,.06,r.y+r.h/2);prev.material.color.set(ok?0x5fe06f:0xff5a5a)}
  cv.addEventListener('pointerdown',e=>{cv.setPointerCapture(e.pointerId);ptrs.set(e.pointerId,{x:e.clientX,y:e.clientY});
+  if(act){act.down={x:e.clientX,y:e.clientY,t:performance.now()};act.lastP=null;if(act.kind==='clean'){const g=groundAt(e.clientX,e.clientY);if(g)scrub(g)}return}
   if(ptrs.size===2){drag=null;prev.visible=false;const p=[...ptrs.values()];pinch={d:Math.hypot(p[0].x-p[1].x,p[0].y-p[1].y),cx:(p[0].x+p[1].x)/2,cy:(p[0].y+p[1].y)/2,d0:cs.d};return}
   if(mode==='keeper')return;const g=groundAt(e.clientX,e.clientY);drag={sx:e.clientX,sy:e.clientY,g0:g,moved:false,lx:e.clientX,ly:e.clientY,last:g?{x:g.x,z:g.z}:null};if(g&&mode==='path')paint(g,drag,PO.w,PO.erase)});
  cv.addEventListener('pointermove',e=>{if(!ptrs.has(e.pointerId))return;ptrs.set(e.pointerId,{x:e.clientX,y:e.clientY});
+  if(act){if(act.kind==='clean'&&act.down){const g=groundAt(e.clientX,e.clientY);if(g)scrub(g)}return}
   if(pinch&&ptrs.size===2){const p=[...ptrs.values()];const d=Math.hypot(p[0].x-p[1].x,p[0].y-p[1].y);cs.d=pinch.d0*pinch.d/Math.max(20,d);
    const cx=(p[0].x+p[1].x)/2,cy=(p[0].y+p[1].y)/2;const k=cs.d/cv.clientHeight*.9;cs.x-=(cx-pinch.cx)*k;cs.z-=(cy-pinch.cy)*k;pinch.cx=cx;pinch.cy=cy;return}
   if(!drag)return;if(Math.hypot(e.clientX-drag.sx,e.clientY-drag.sy)>8)drag.moved=true;const g=groundAt(e.clientX,e.clientY);
   if(mode==='look'||!drag.g0){const k=cs.d/cv.clientHeight*.9;cs.x-=(e.clientX-drag.lx)*k;cs.z-=(e.clientY-drag.ly)*k*1.2}
-  else if((mode==='exhibit'||mode==='tank')&&g){const r=dragRect(drag.g0,g);const ok=rectOK(r.x,r.y,r.w,r.h)&&r.w>=(mode==='tank'?2:3)&&r.h>=(mode==='tank'?2:3)&&r.w<=24&&r.h<=24;showPrev(r,ok);drag.r=r;drag.ok=ok}
+  else if((mode==='exhibit'||mode==='tank')&&g){const r=dragRect(drag.g0,g);const ok=rectOK(r.x,r.y,r.w,r.h)&&r.w>=(mode==='tank'?2:3)&&r.h>=(mode==='tank'?2:3)&&true;showPrev(r,ok);drag.r=r;drag.ok=ok}
   else if(mode==='path'&&g){paint(g,drag,PO.w,PO.erase)}
   else if(mode==='remove'&&g&&drag.moved){paint(g,drag,PO.w,true)}
   drag.lx=e.clientX;drag.ly=e.clientY});
@@ -14137,13 +14234,15 @@ void main(){vec2 c=floor(vW);float t=ty(c);vec3 col=base(t,vW);vec2 f=fract(vW);
  function paint(g,d,w,erase){d.add=d.add||new Set();d.del=d.del||new Set();const L=d.last||g;const n=Math.max(1,Math.ceil(Math.hypot(g.x-L.x,g.z-L.z)/.3));
   for(let k=1;k<=n;k++)brush(L.x+(g.x-L.x)*k/n,L.z+(g.z-L.z)*k/n,w,erase,d);d.last={x:g.x,z:g.z}}
  function commitPaint(d){if(!d||(!d.add&&!d.del))return false;const P=new Set(Z.paths);(d.add||[]).forEach(i=>P.add(i));(d.del||[]).forEach(i=>P.delete(i));Z.paths=[...P];return (d.add&&d.add.size)||(d.del&&d.del.size)}
- const endPtr=e=>{if(!ptrs.has(e.pointerId))return;ptrs.delete(e.pointerId);if(pinch){if(ptrs.size<2)pinch=null;drag=null;return}
+ const endPtr=e=>{if(!ptrs.has(e.pointerId))return;ptrs.delete(e.pointerId);
+  if(act){const d=act.down;act.down=null;if(act.kind==='feed'&&d){const dy=e.clientY-d.y,dx=e.clientX-d.x;if(dy<-35&&-dy>Math.abs(dx)*.5)throwFood(d.x,d.y,e.clientX,e.clientY);else if(Math.hypot(dx,dy)<10)toast('Swipe UP to throw!',1000)}return}if(pinch){if(ptrs.size<2)pinch=null;drag=null;return}
   const d=drag;drag=null;if(!d)return;const g=d.g0;
   if(mode==='path'||(mode==='remove'&&d.moved)){if(commitPaint(d))relayout();return}
   if((mode==='exhibit'||mode==='tank')&&d.moved){prev.visible=false;if(!d.r)return;if(!d.ok){toast(d.r.w<3||d.r.h<3?'Make it a little bigger!':'That spot is taken. Try open grass.',1800);return}
    const r=d.r,tank=mode==='tank';picker(tank?ZAQ:ZLAND,k=>{const e={id:Z.nid++,x:r.x,y:r.y,w:r.w,h:r.h,sp:k,n:99,food:1,dirt:0};if(tank)e.tank=1;e.n=Math.min(cap(e),Math.max(2,Math.round(cap(e)*.6)));Z.ex.push(e);relayout();exPanel(e);api.stars&&api.stars(1)},tank?'Which sea animals?':'Which animals live here?');return}
+  if(dropping&&!d.moved&&g){enterKeeper(g.x,g.z,Math.PI);return}
   if(d.moved||!g)return;const tx=Math.floor(g.x),ty=Math.floor(g.z);if(tx<0||ty<0||tx>=ZN||ty>=ZN)return;const i=ty*ZN+tx;
-  if(ZBUILD[mode]){const B=ZBUILD[mode];const x=tx-Math.floor((B.w-1)/2),y=ty-Math.floor((B.h-1)/2);if(!rectOK(x,y,B.w,B.h)){toast('Pick an empty grassy spot.',1500);return}Z.b.push({t:mode,x,y});sfx.pop();relayout();return}
+  if(ZBUILD[mode]){const B=ZBUILD[mode];const x=tx-Math.floor((B.w-1)/2),y=ty-Math.floor((B.h-1)/2);if(!bldOK(x,y,B.w,B.h)){toast('That spot is taken. Try grass or a path.',1500);return}Z.b.push({t:mode,x,y});sfx.pop();relayout();return}
   if(mode==='remove'){if(G[i]===1){if(i===ENT||ty>=ZN-5)return;Z.paths=Z.paths.filter(k=>k!==i);sfx.tap();relayout()}else if(G[i]===-2){Z.b.splice(-OWN[i]-1,1);sfx.tap();relayout()}else if(G[i]===-1){const e=exById(OWN[i]);if(e)exPanel(e)}return}
   if(G[i]===-1){const e=exById(OWN[i]);if(e){sfx.tap();exPanel(e)}}};
  cv.addEventListener('pointerup',endPtr);cv.addEventListener('pointercancel',endPtr);
@@ -14174,12 +14273,12 @@ void main(){vec2 c=floor(vW);float t=ty(c);vec3 col=base(t,vW);vec2 f=fract(vW);
  rebuildGrid();rebuildScene();setMode('look');hud();
  let saveT=0,hudT=0,simT=0;
  const stopLoop=loop(dt=>{U.uT.value+=dt;qTick(dt);nsh=0;simT+=dt;
-  stepNeeds(dt);stepAnimals(dt);stepVisitors(dt);stepKeeper(dt);drawNeeds();stepIcons(dt);stepClouds(dt);stepBirds(dt);stepFlies(dt);stepBubbles();soundTick(dt);sky.position.copy(cam.position);
+  stepNeeds(dt);stepAnimals(dt);stepVisitors(dt);stepKeeper(dt);drawNeeds();stepIcons(dt);stepFood(dt);stepAct(dt);stepClouds(dt);stepBirds(dt);stepFlies(dt);stepBubbles();soundTick(dt);sky.position.copy(cam.position);
   shadows.count=nsh;shadows.instanceMatrix.needsUpdate=true;placeCam(dt);R.render(S,cam);
   hudT-=dt;if(hudT<=0){hudT=1;hud();if(openEx&&!$('.zpanel').hidden&&$('.zpanel .zbar')){const e=openEx;const bs=$('.zpanel').querySelectorAll('.zbar em');if(bs.length===3){bs[0].style.width=Math.round(e.food*100)+'%';bs[1].style.width=Math.round((1-e.dirt)*100)+'%';bs[2].style.width=Math.round(mood(e)*100)+'%'}}}
   saveT+=dt;if(saveT>15){saveT=0;api.save()}});
- window.__zoo={Z,S,R,cam,cs,setMode,get mode(){return mode},kp,keys,joy,visitors:()=>visitors,animals:()=>animals,feed,clean,relayout,cap,get q(){return ql}};
- return()=>{stopLoop();snd.stop();ro.disconnect();window.removeEventListener('keydown',kd);window.removeEventListener('keyup',kd);api.save();R.dispose();R.forceContextLoss&&R.forceContextLoss()}}
+ window.__zoo={APOOL,FP2,get act(){return act},throwFood:(a,b,c,d)=>throwFood(a,b,c,d),thrown:()=>thrown,endAct,Z,S,R,cam,cs,setMode,get mode(){return mode},kp,keys,joy,visitors:()=>visitors,animals:()=>animals,feed,clean,relayout,cap,get q(){return ql}};
+ return()=>{stopLoop();snd.stop();puffs.forEach(p=>S.remove(p.sp));ro.disconnect();window.removeEventListener('keydown',kd);window.removeEventListener('keyup',kd);api.save();R.dispose();R.forceContextLoss&&R.forceContextLoss()}}
 
 
 document.addEventListener('gesturestart',e=>e.preventDefault());
