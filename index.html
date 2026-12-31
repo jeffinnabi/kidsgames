@@ -715,6 +715,8 @@ i.coin{display:inline-block;width:.95em;height:.95em;border-radius:50%;backgroun
 .zduty{position:relative;overflow:hidden}.zduty b{position:relative}.zduty .zhold{position:absolute;left:0;top:0;bottom:0;width:0;background:rgba(255,255,255,.45)}
 .zduty:disabled{opacity:.9}
 .ztop.zk~.zevents{top:60px}
+.zdrive{position:absolute;right:10px;top:62px;border:3px solid #2a2140;border-radius:14px;background:#3fbf6a;color:#fff;font:800 16px var(--disp,system-ui);padding:9px 14px;box-shadow:0 3px 0 #2a2140;pointer-events:auto}
+.zlookhint{position:absolute;right:30px;bottom:200px;font:700 13px var(--body,system-ui);color:#fff;text-shadow:0 1px 2px #000;pointer-events:none}
 </style></head>
 <body><div id="app"></div><canvas id="fx"></canvas>
 <script>
@@ -775,7 +777,7 @@ function showPlayers(){clear();tint('#ffc730');const s=el(`<div class="players">
  db.players.forEach(p=>{const b=el(`<button class="seat"><span class="av">${p.av}</span><span class="n"></span></button>`);b.querySelector('.n').textContent=p.name;b.onclick=()=>{db.cur=p.id;save();sfx.good();showStreet()};r.append(b)});
  if(db.players.length<6){const a=el(`<button class="seat add"><span class="av">+</span><span>New player</span></button>`);a.onclick=()=>editPlayer();r.append(a)}
  if(db.players.length){const e=el(`<button class="btn plain">Change a player</button>`);let on=false;e.onclick=()=>{on=!on;e.textContent=on?'Now tap a player':'Change a player';r.querySelectorAll('.seat:not(.add)').forEach((b,i)=>b.onclick=on?()=>editPlayer(db.players[i]):()=>{db.cur=db.players[i].id;save();showStreet()})};s.append(e)}
- s.append(fsBtn(1));s.append(el('<small style="opacity:.6">Version 68</small>'));app.append(s)}
+ s.append(fsBtn(1));s.append(el('<small style="opacity:.6">Version 69</small>'));app.append(s)}
 const AVS=['🦊','🐼','🦄','🐯','🐸','🐙','🦖','🐱','🐶','🦋','🐲','🤖','🐵','🦁','🐧','🐰','👾','🦈'];
 function editPlayer(p){clear();let av=p?p.av:pick(AVS.filter(a=>!db.players.some(q=>q.av===a)));
  const s=el(`<form class="players"><h1>${p?'Change player':'Pick your animal'}</h1><div class="avs"></div><input class="name" maxlength="12" placeholder="Type a nickname" aria-label="Nickname" autocomplete="off" autocorrect="off"><div class="row"><button type="button" class="btn plain bk">Back</button><button type="submit" class="btn go">${p?'Save':"Let's play"}</button></div></form>`);
@@ -13732,7 +13734,7 @@ function zooAudio(){
   stop(){if(timer)clearInterval(timer);timer=null;if(A&&master){master.gain.setTargetAtTime(0,A.currentTime,.15);const m=master,c=crowd,f=fount;setTimeout(()=>{try{c.stop();f.stop();m.disconnect()}catch(e){}},600)}A=null}}}
 
 /* ---------- Pawsome Zoo: build a zoo, care for the animals, walk around as the keeper ---------- */
-const ZA={ready:null};const ZOOV='68';
+const ZA={ready:null};const ZOOV='69';
 function zooLoad(){if(ZA.ready)return ZA.ready;
  ZA.ready=Promise.all([fetch('zoo3d/zoo.json?v='+ZOOV).then(r=>r.json()),fetch('zoo3d/zoo.bin?v='+ZOOV).then(r=>r.arrayBuffer()),fetch('zoo3d/icons.json?v='+ZOOV).then(r=>r.json())]).then(([m,b,il])=>{ZA.meta=m;ZA.bin=b;ZA.il=il}).catch(e=>{ZA.ready=null;throw e});return ZA.ready}
 const ZSP={
@@ -14118,24 +14120,34 @@ void main(){vec2 c=floor(vW);float t=ty(c);vec3 col=base(t,vW);vec2 f=fract(vW);
  function rating(){if(!Z.ex.length)return 0;const m=Z.ex.reduce((s,e)=>s+mood(e),0)/Z.ex.length;const variety=Math.min(1,new Set(Z.ex.map(e=>e.sp)).size/6);return Math.max(1,Math.min(5,Math.round(1+m*3+variety)))}
 
  /* ---------- keeper ---------- */
- const KP=pool('keeper',1,{bob:.02,g:9});const kp={x:ZC,z:ZN-4,yaw:Math.PI,walk:0,ph:0};
+ const KP=pool('keeper',1,{bob:.02,g:9});const CARTP=pool('cart',1);const kp={x:ZC,z:ZN-4,yaw:Math.PI,walk:0,ph:0,drive:false,vel:0};
+ const camK={hold:0,up:3.6,back:5.2};
  function blocked(x,z){if(x<.4||z<.4||x>ZN-.4||z>ZN-.4)return true;const r=.32;
   for(const [dx,dz] of [[r,0],[-r,0],[0,r],[0,-r]]){const i=Math.floor(z+dz)*ZN+Math.floor(x+dx);if(G[i]<0)return true}return false}
  const joy={x:0,y:0,on:false};const keys={};
  function stepKeeper(dt){let ix=joy.x+(keys.ArrowRight||keys.d?1:0)-(keys.ArrowLeft||keys.a?1:0),iy=joy.y+(keys.ArrowDown||keys.s?1:0)-(keys.ArrowUp||keys.w?1:0);
   const m=Math.min(1,Math.hypot(ix,iy));
+  if(kp.drive&&mode==='keeper'){const thr=Math.max(-1,Math.min(1,-iy)),st=Math.max(-1,Math.min(1,ix));const top=thr>=0?8.5:3.5;
+   kp.vel+=(thr*top-kp.vel)*Math.min(1,dt*(Math.abs(thr)>.1?1.6:2.4));const turn=st*dt*2.1*Math.max(-1,Math.min(1,kp.vel/2.5));kp.yaw-=turn;
+   const nx=kp.x+Math.sin(kp.yaw)*kp.vel*dt,nz=kp.z+Math.cos(kp.yaw)*kp.vel*dt;
+   const hit=(x,z)=>{const c=Math.cos(kp.yaw),s_=Math.sin(kp.yaw);for(const [a,b] of [[.5,1],[-.5,1],[.5,-1],[-.5,-1],[0,1.1]]){if(blocked(x+a*c+b*s_,z-a*s_+b*c))return true}return false};
+   if(!hit(nx,nz)){kp.x=nx;kp.z=nz}else if(!hit(nx,kp.z)){kp.x=nx;kp.vel*=.7}else if(!hit(kp.x,nz)){kp.z=nz;kp.vel*=.7}else{kp.vel*=-.25;if(Math.abs(kp.vel)>1)sfx.tap()}
+   kp.walk=0;const bob=Math.abs(kp.vel)>.5?Math.sin(U.uT.value*18)*.015:0;put(CARTP,0,kp.x,bob,kp.z,kp.yaw,1,[0,0,0,1]);done(CARTP,1);
+   const sx=.22,sz=-.08,c=Math.cos(kp.yaw),s2=Math.sin(kp.yaw);put(KP,0,kp.x+sx*c+sz*s2,.3+bob,kp.z-sx*s2+sz*c,kp.yaw,.95,[kp.ph,0,0,1.3]);done(KP,1);shadow(kp.x,kp.z,1.1);
+   driveSnd(dt);
+  }else{done(CARTP,0);kp.vel=0;
   if(m>.1){const ca=camYaw;const wx=-ix*Math.cos(ca)-iy*Math.sin(ca),wz=ix*Math.sin(ca)-iy*Math.cos(ca);const want=Math.atan2(wx,wz);let d=want-kp.yaw;d=Math.atan2(Math.sin(d),Math.cos(d));kp.yaw+=d*Math.min(1,dt*10);
    const sp=(duties.some(d=>d.type==='thief'&&d.st==='run')?4:3.2)*m*dt;const nx=kp.x+Math.sin(kp.yaw)*sp,nz=kp.z+Math.cos(kp.yaw)*sp;if(!blocked(nx,kp.z))kp.x=nx;if(!blocked(kp.x,nz))kp.z=nz}
-  kp.walk+=((m>.1?1:0)-kp.walk)*Math.min(1,dt*8);put(KP,0,kp.x,0,kp.z,kp.yaw,.95,[kp.ph,kp.walk,0,1.3]);done(KP,mode==='keeper'?1:0);if(mode==='keeper')shadow(kp.x,kp.z,.3);
-  if(mode==='keeper'){let best=null,bd=1.6;Z.ex.forEach(e=>{const cx=Math.max(e.x,Math.min(e.x+e.w,kp.x)),cz=Math.max(e.y,Math.min(e.y+e.h,kp.z));const d=Math.hypot(cx-kp.x,cz-kp.z);if(d<bd){bd=d;best=e}});
+  kp.walk+=((m>.1?1:0)-kp.walk)*Math.min(1,dt*8);put(KP,0,kp.x,0,kp.z,kp.yaw,.95,[kp.ph,kp.walk,0,1.3]);done(KP,mode==='keeper'?1:0);if(mode==='keeper')shadow(kp.x,kp.z,.3);}
+  if(mode==='keeper'){let best=null,bd=kp.drive?2.4:1.6;Z.ex.forEach(e=>{const cx=Math.max(e.x,Math.min(e.x+e.w,kp.x)),cz=Math.max(e.y,Math.min(e.y+e.h,kp.z));const d=Math.hypot(cx-kp.x,cz-kp.z);if(d<bd){bd=d;best=e}});
    if(best!==nearEx){nearEx=best;showKeeperActions();if(best)snd.call(best.sp,.8)}}}
  let nearEx=null,camYaw=0;
 
  /* ---------- camera ---------- */
  const cs={x:ZC,z:ZN-18,d:30,pitch:.95};
- function placeCam(dt){if(mode==='keeper'){const back=5.2,up=3.6;const tx=kp.x-Math.sin(camYaw)*back,tz=kp.z-Math.cos(camYaw)*back;
-   let dy=kp.yaw-camYaw;dy=Math.atan2(Math.sin(dy),Math.cos(dy));if(kp.walk>.5&&Math.abs(dy)<2.4)camYaw+=dy*Math.min(1,dt*1.6);
-   cam.position.lerp(V3.set(tx,up,tz),Math.min(1,dt*6));cam.lookAt(kp.x,1.1,kp.z);cam.fov=55}
+ function placeCam(dt){if(mode==='keeper'){camK.hold-=dt;const back=camK.back*(kp.drive?1.45:1),up=camK.up*(kp.drive?1.2:1);const tx=kp.x-Math.sin(camYaw)*back,tz=kp.z-Math.cos(camYaw)*back;
+   let dy=kp.yaw-camYaw;dy=Math.atan2(Math.sin(dy),Math.cos(dy));if(camK.hold<=0&&(kp.drive?Math.abs(kp.vel)>.6:(kp.walk>.5&&Math.abs(dy)<2.4)))camYaw+=dy*Math.min(1,dt*(kp.drive?2.4:1.6));
+   cam.position.lerp(V3.set(tx,up,tz),Math.min(1,dt*(camK.hold>0?14:6)));cam.lookAt(kp.x,1.1,kp.z);cam.fov=kp.drive?60:55}
   else{cs.x=Math.max(0,Math.min(ZN,cs.x));cs.z=Math.max(0,Math.min(ZN+6,cs.z));cs.d=Math.max(9,Math.min(330,cs.d));
    cam.position.set(cs.x,Math.sin(cs.pitch)*cs.d,cs.z+Math.cos(cs.pitch)*cs.d);cam.lookAt(cs.x,0,cs.z);cam.fov=38}
   const fn=mode==='keeper'?62:cs.d*1.25+30,ff=mode==='keeper'?140:Math.min(1050,cs.d*2.4+80);S.fog.near=fn;S.fog.far=ff;hills.visible=mode==='keeper'||cs.d<55;gmat.uniforms.fogNear.value=fn;gmat.uniforms.fogFar.value=ff;cam.far=ff+60;
@@ -14154,14 +14166,19 @@ void main(){vec2 c=floor(vW);float t=ty(c);vec3 col=base(t,vW);vec2 f=fract(vW);
    ${['snack','gift','bench','tree','flowers'].map(t=>`<button class="ztool" data-t="${t}">${zooIcon(t,40)}<b>${ZBUILD[t].n.split(' ')[0]}</b></button>`).join('')}
    <button class="ztool" data-t="remove">${ico('remove')}<b>Remove</b></button><button class="ztool zkeep" data-t="keeper">${ico('keeper')}<b>Keeper</b></button></div>
   <div class="zhint"></div><div class="zpbar" hidden></div><div class="zpanel" hidden></div>
-  <div class="zjoy" hidden><div class="zstick"></div></div><div class="zacts" hidden></div><button class="zexit" hidden>Back to building</button>`;
+  <div class="zjoy" hidden><div class="zstick"></div></div><div class="zacts" hidden></div><button class="zexit" hidden>Back to building</button><button class="zdrive" hidden></button>`;
  const $=q=>ui.querySelector(q);let mode='look';
  const HINT={look:'Drag to move around. Tap an exhibit to care for it.',exhibit:'Drag on the grass to draw a new exhibit.',tank:'Drag on the grass to draw a fish tank.',path:'Drag to paint paths for visitors.',remove:'Tap something to remove it, or drag over paths to erase them.',
   snack:'Tap grass or a path to place a snack stand.',gift:'Tap grass or a path to place a gift shop.',bench:'Tap grass or a path to place a bench.',tree:'Tap grass or a path to plant a tree.',flowers:'Tap grass or a path to plant flowers.',keeper:''};
  function setMode(m){mode=m;if(m!=='look')dropping=false;if(m==='path')PO.erase=false;setTimeout(pathBar,0);ui.querySelectorAll('.ztool').forEach(b=>b.classList.toggle('on',b.dataset.t===m));$('.zhint').textContent=HINT[m]||'';closePanel();prev.visible=false;
-  const k=m==='keeper';$('.ztools').hidden=k;$('.zjoy').hidden=!k;$('.zacts').hidden=!k;$('.zexit').hidden=!k;$('.ztop').classList.toggle('zk',k);
+  const k=m==='keeper';$('.ztools').hidden=k;$('.zjoy').hidden=!k;$('.zacts').hidden=!k;$('.zexit').hidden=!k;$('.zdrive').hidden=!k;if(!k)kp.drive=false;driveLabel();$('.ztop').classList.toggle('zk',k);
 }
  function nearestEntrance(){return null}
+ function driveLabel(){const b=$('.zdrive');if(b)b.innerHTML=kp.drive?'Get out and walk':'Drive the cart'}
+ let engine=null;function driveSnd(dt){try{if(typeof ac==='undefined'||!ac||ac.state!=='running'||(typeof db!=='undefined'&&db.mute)){return}
+  if(!engine){const o=ac.createOscillator(),f=ac.createBiquadFilter(),g=ac.createGain();o.type='sawtooth';f.type='lowpass';f.frequency.value=380;g.gain.value=0;o.connect(f).connect(g).connect(ac.destination);o.start();engine={o,g}}
+  const v=Math.abs(kp.vel);engine.o.frequency.setTargetAtTime(48+v*11,ac.currentTime,.1);engine.g.gain.setTargetAtTime(kp.drive&&mode==='keeper'?.025+v*.004:0,ac.currentTime,.15)}catch(e){}}
+ function engineOff(){if(engine)engine.g.gain.setTargetAtTime(0,ac.currentTime,.1)}
  let dropping=false;
  function dropPick(){setMode('look');dropping=true;$('.zhint').textContent='Tap anywhere on a path or grass to drop in the zookeeper';
   const p=panel(`<h3>Where should the zookeeper start?</h3><p class="zp1">Tap a spot on the map, or pick one here.</p>
@@ -14177,7 +14194,8 @@ void main(){vec2 c=floor(vW);float t=ty(c);vec3 col=base(t,vW);vec2 f=fract(vW);
   b.innerHTML=(mode==='path'?`<button class="zpb${PO.erase?'':' on'}" data-e="0">Paint</button><button class="zpb${PO.erase?' on':''}" data-e="1">Erase</button><span class="zpsep"></span>`:'<span class="zplbl">Drag over paths to erase</span><span class="zpsep"></span>')+
    `<span class="zplbl">Size</span>${[1,2,3,4].map(w=>`<button class="zpb zpw${PO.w===w?' on':''}" data-w="${w}"><i style="width:${6+w*5}px;height:${6+w*5}px"></i></button>`).join('')}`;
   b.querySelectorAll('.zpb').forEach(x=>x.onclick=()=>{sfx.tap();if(x.dataset.e!=null)PO.erase=x.dataset.e==='1';if(x.dataset.w)PO.w=+x.dataset.w;pathBar();$('.zhint').textContent=mode==='path'?(PO.erase?'Drag over paths to erase them.':'Drag to paint paths for visitors.'):HINT.remove})}
- ui.querySelectorAll('.ztool').forEach(b=>b.onclick=()=>{sfx.tap();if(b.dataset.t==='keeper'){dropPick();return}setMode(b.dataset.t)});$('.zexit').onclick=()=>{sfx.tap();Z.kp={x:kp.x,z:kp.z,yaw:kp.yaw};cs.x=kp.x;cs.z=kp.z+4;setMode('look');api.save()};
+ ui.querySelectorAll('.ztool').forEach(b=>b.onclick=()=>{sfx.tap();if(b.dataset.t==='keeper'){dropPick();return}setMode(b.dataset.t)});$('.zdrive').onclick=()=>{sfx.pop();kp.drive=!kp.drive;kp.vel=0;if(!kp.drive){engineOff();const sp=freeSpotNear(kp.x+Math.cos(kp.yaw)*1.1,kp.z-Math.sin(kp.yaw)*1.1);kp.x=sp.x;kp.z=sp.z}else{const sp=freeSpotNear(kp.x,kp.z);kp.x=sp.x;kp.z=sp.z}driveLabel()};
+ $('.zexit').onclick=()=>{sfx.tap();engineOff();Z.kp={x:kp.x,z:kp.z,yaw:kp.yaw};cs.x=kp.x;cs.z=kp.z+4;setMode('look');api.save()};
  $('.zname').onclick=()=>{const v=prompt('Name your zoo',Z.name);if(v&&v.trim()){Z.name=v.trim().slice(0,24);hud();api.save()}};
  function loadZoo(n,fresh){if(act)endAct();clearDuties();thrown.length=0;Object.keys(Z).forEach(k=>delete Z[k]);Object.assign(Z,n);api.d.zoos[api.d.zslot]=Z;visitors=[];animals=[];exIcons.forEach(sp=>S.remove(sp));exIcons.clear();relayout();closePanel();
   const e0=Z.ex[0];if(fresh||!e0){cs.x=ZC;cs.z=ZN-(Z.paths.length?18:9);cs.d=Z.paths.length?30:26}else{cs.x=e0.x+e0.w/2;cs.z=e0.y+e0.h/2+4;cs.d=30}scatter.x=-999;hud();api.save()}
@@ -14274,12 +14292,13 @@ void main(){vec2 c=floor(vW);float t=ty(c);vec3 col=base(t,vW);vec2 f=fract(vW);
  cv.addEventListener('pointerdown',e=>{cv.setPointerCapture(e.pointerId);ptrs.set(e.pointerId,{x:e.clientX,y:e.clientY});
   if(act){act.down={x:e.clientX,y:e.clientY,t:performance.now()};act.lastP=null;if(act.kind==='clean'){const g=groundAt(e.clientX,e.clientY);if(g)scrub(g)}return}
   if(ptrs.size===2){drag=null;prev.visible=false;const p=[...ptrs.values()];pinch={d:Math.hypot(p[0].x-p[1].x,p[0].y-p[1].y),cx:(p[0].x+p[1].x)/2,cy:(p[0].y+p[1].y)/2,d0:cs.d};return}
-  if(mode==='keeper')return;const g=groundAt(e.clientX,e.clientY);drag={sx:e.clientX,sy:e.clientY,g0:g,moved:false,lx:e.clientX,ly:e.clientY,last:g?{x:g.x,z:g.z}:null};if(g&&mode==='path')paint(g,drag,PO.w,PO.erase)});
+  if(mode==='keeper'){drag={look:1,lx:e.clientX,ly:e.clientY};return}const g=groundAt(e.clientX,e.clientY);drag={sx:e.clientX,sy:e.clientY,g0:g,moved:false,lx:e.clientX,ly:e.clientY,last:g?{x:g.x,z:g.z}:null};if(g&&mode==='path')paint(g,drag,PO.w,PO.erase)});
  cv.addEventListener('pointermove',e=>{if(!ptrs.has(e.pointerId))return;ptrs.set(e.pointerId,{x:e.clientX,y:e.clientY});
   if(act){if(act.kind==='clean'&&act.down){const g=groundAt(e.clientX,e.clientY);if(g)scrub(g)}return}
   if(pinch&&ptrs.size===2){const p=[...ptrs.values()];const d=Math.hypot(p[0].x-p[1].x,p[0].y-p[1].y);cs.d=pinch.d0*pinch.d/Math.max(20,d);
    const cx=(p[0].x+p[1].x)/2,cy=(p[0].y+p[1].y)/2;const k=cs.d/cv.clientHeight*.9;cs.x-=(cx-pinch.cx)*k;cs.z-=(cy-pinch.cy)*k;pinch.cx=cx;pinch.cy=cy;return}
-  if(!drag)return;if(Math.hypot(e.clientX-drag.sx,e.clientY-drag.sy)>8)drag.moved=true;const g=groundAt(e.clientX,e.clientY);
+  if(!drag)return;if(drag.look){camYaw-=(e.clientX-drag.lx)*.009;camK.up=Math.max(1.4,Math.min(9,camK.up+(e.clientY-drag.ly)*.02));camK.hold=2.5;drag.lx=e.clientX;drag.ly=e.clientY;return}
+  if(Math.hypot(e.clientX-drag.sx,e.clientY-drag.sy)>8)drag.moved=true;const g=groundAt(e.clientX,e.clientY);
   if(mode==='look'||!drag.g0){const k=cs.d/cv.clientHeight*.9;cs.x-=(e.clientX-drag.lx)*k;cs.z-=(e.clientY-drag.ly)*k*1.2}
   else if((mode==='exhibit'||mode==='tank')&&g){const r=dragRect(drag.g0,g);const ok=rectOK(r.x,r.y,r.w,r.h)&&r.w>=(mode==='tank'?2:3)&&r.h>=(mode==='tank'?2:3)&&true;showPrev(r,ok);drag.r=r;drag.ok=ok}
   else if(mode==='path'&&g){paint(g,drag,PO.w,PO.erase)}
@@ -14297,7 +14316,7 @@ void main(){vec2 c=floor(vW);float t=ty(c);vec3 col=base(t,vW);vec2 f=fract(vW);
  function commitPaint(d){if(!d||(!d.add&&!d.del))return false;const P=new Set(Z.paths);(d.add||[]).forEach(i=>P.add(i));(d.del||[]).forEach(i=>P.delete(i));Z.paths=[...P];return (d.add&&d.add.size)||(d.del&&d.del.size)}
  const endPtr=e=>{if(!ptrs.has(e.pointerId))return;ptrs.delete(e.pointerId);
   if(act){const d=act.down;act.down=null;if(act.kind==='feed'&&d){const dy=e.clientY-d.y,dx=e.clientX-d.x;if(dy<-35&&-dy>Math.abs(dx)*.5)throwFood(d.x,d.y,e.clientX,e.clientY);else if(Math.hypot(dx,dy)<10)toast('Swipe UP to throw!',1000)}return}if(pinch){if(ptrs.size<2)pinch=null;drag=null;return}
-  const d=drag;drag=null;if(!d)return;const g=d.g0;
+  const d=drag;drag=null;if(!d||d.look)return;const g=d.g0;
   if(mode==='path'||(mode==='remove'&&d.moved)){if(commitPaint(d))relayout();return}
   if((mode==='exhibit'||mode==='tank')&&d.moved){prev.visible=false;if(!d.r)return;if(!d.ok){toast(d.r.w<3||d.r.h<3?'Make it a little bigger!':'That spot is taken. Try open grass.',1800);return}
    const r=d.r,tank=mode==='tank';picker(tank?ZAQ:ZLAND,k=>{const e={id:Z.nid++,x:r.x,y:r.y,w:r.w,h:r.h,sp:k,n:99,food:1,dirt:0};if(tank)e.tank=1;e.n=Math.min(cap(e),Math.max(2,Math.round(cap(e)*.6)));Z.ex.push(e);relayout();exPanel(e);api.stars&&api.stars(1)},tank?'Which sea animals?':'Which animals live here?');return}
@@ -14483,8 +14502,8 @@ void main(){vec2 c=floor(vW);float t=ty(c);vec3 col=base(t,vW);vec2 f=fract(vW);
   shadows.count=nsh;shadows.instanceMatrix.needsUpdate=true;placeCam(dt);R.render(S,cam);
   hudT-=dt;if(hudT<=0){hudT=1;hud();if(openEx&&!$('.zpanel').hidden&&$('.zpanel .zbar')){const e=openEx;const bs=$('.zpanel').querySelectorAll('.zbar em');if(bs.length===3){bs[0].style.width=Math.round(e.food*100)+'%';bs[1].style.width=Math.round((1-e.dirt)*100)+'%';bs[2].style.width=Math.round(mood(e)*100)+'%'}}}
   saveT+=dt;if(saveT>15){saveT=0;api.save()}});
- window.__zoo={duties,trySpawn,DUTY,APOOL,FP2,enterKeeper,get act(){return act},throwFood:(a,b,c,d)=>throwFood(a,b,c,d),thrown:()=>thrown,endAct,Z,S,R,cam,cs,setMode,get mode(){return mode},kp,keys,joy,visitors:()=>visitors,animals:()=>animals,feed,clean,relayout,cap,get q(){return ql}};
- return()=>{stopLoop();snd.stop();puffs.forEach(p=>S.remove(p.sp));ro.disconnect();window.removeEventListener('keydown',kd);window.removeEventListener('keyup',kd);api.save();R.dispose();R.forceContextLoss&&R.forceContextLoss()}}
+ window.__zoo={camK,get camYaw(){return camYaw},duties,trySpawn,DUTY,APOOL,FP2,enterKeeper,get act(){return act},throwFood:(a,b,c,d)=>throwFood(a,b,c,d),thrown:()=>thrown,endAct,Z,S,R,cam,cs,setMode,get mode(){return mode},kp,keys,joy,visitors:()=>visitors,animals:()=>animals,feed,clean,relayout,cap,get q(){return ql}};
+ return()=>{stopLoop();snd.stop();try{if(engine){engine.o.stop();engine.g.disconnect()}}catch(e){}puffs.forEach(p=>S.remove(p.sp));ro.disconnect();window.removeEventListener('keydown',kd);window.removeEventListener('keyup',kd);api.save();R.dispose();R.forceContextLoss&&R.forceContextLoss()}}
 
 
 document.addEventListener('gesturestart',e=>e.preventDefault());
